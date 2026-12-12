@@ -156,6 +156,10 @@ places=[
   "카피바라가 돌아다니는 실내 카페. 기니피그나 토끼를 테이블로 데려다주고, 먹이를 줄 수 있습니다. 예약은 안 되고 현장 접수만 받아요. 오후에는 기다릴 수 있어 오전이 한가합니다. 아이들 색칠 놀이는 따로 돈을 받습니다.",
   "An indoor cafe where capybaras roam free. Staff bring guinea pigs or rabbits to your table, and you can feed the animals. No bookings, walk-in only. Afternoons can mean a wait, so mornings are quieter. A coloring activity for kids costs extra.","Capybara Cafe 34 Âu Cơ Nha Trang",vn="Capybara Cafe",
   menu=("입장 + 동물 먹이, 음료 포함 입장","Entry with animal feed, or entry with feed and a drink"),price=("입장+먹이 7만 동, 음료까지 9만 동 (약 3,800~4,900원). 매일 08:00~21:30","70,000 dong with feed, 90,000 dong with a drink too (3 to 4 US dollars). Daily 08:00 to 21:30")),
+ place("snack","카페 · 시내","Cafe · City","CCCP 커피","CCCP Coffee",
+  "콩카페와 함께 많이 가는 나트랑 현지 카페 체인. 시내에 세 곳 있습니다: 22 Tô Hiến Thành(1호점, 줄이 길 수 있음), 112 Hồng Bàng, 골드코스트몰 안(롯데마트와 같은 건물). 밖에서 산 반미를 가져가 먹어도 된다고 합니다. 손님이 많아 시끄러울 수 있고, 현금을 챙기면 편합니다.",
+  "A local Nha Trang cafe chain, as popular as Cong Caphe. Three branches in the city: 22 To Hien Thanh (the first one, can have a line), 112 Hong Bang, and inside Gold Coast Mall (same building as Lotte Mart). You can reportedly bring in a banh mi bought elsewhere. It can be busy and loud, and cash is easier.","CCCP Coffee Nha Trang",
+  menu=("코코넛 커피, 망고 스무디","Coconut coffee, mango smoothie"),vn="CCCP Coffee",price=("한 잔 4만~6만 동 안팎, 06:00~23:00 (가기 전 확인)","About 40,000 to 60,000 dong a drink, 06:00 to 23:00 (check before going)")),
  place("snack","카페 · 시내","Cafe · City","콩카페","Cong Caphe",
   "코코넛 커피로 유명한 베트남 카페 체인. 시내 구경하다 쉬어 가기 좋습니다.",
   "A Vietnamese cafe chain famous for coconut coffee. A good rest stop while walking around the city.","Cộng Cà Phê Nha Trang",
@@ -493,7 +497,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </ul></section>
   <section class="card"><h3>{t("음료와 디저트","Drinks and desserts")}</h3>
   <ul class="eats">
-    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
+    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-cccp-coffee","CCCP 커피","CCCP Coffee"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
     <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
     <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
     <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
