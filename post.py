@@ -15,7 +15,7 @@ KO_EN_PLAN=[
  ("센스파","p-sen-spa"),("Sen Spa","p-sen-spa"),
  ("몽억","p-mong-uoc"),("Mong Uoc","p-mong-uoc"),("쏨비엔","p-xom-bien"),("Xom Bien","p-xom-bien"),("타오티엔","p-thao-thien"),("Thao Thien","p-thao-thien"),
  ("분짜까","eat"),("Bun cha ca","eat"),("넴느엉","eat"),("nem nuong","eat"),("반깐","eat"),("banh can","eat"),
- ("할 것 목록","ideas"),("list of things to do","ideas"),
+ ("자유일 추천 코스","ideas"),("free-day ideas","ideas"),
  ("쿠킹클래스","r-todo"),("Cooking class","r-todo"),("해변 요가","r-todo"),("beach yoga","r-todo"),("Ô Spa","r-todo"),("키즈클럽","r-todo"),("kids club","r-todo"),
  ("룸서비스","r-room"),("Room service","r-room"),("room service","r-room"),
  ("La Baia","r-food"),("Kitchen by the Sea","r-food"),
@@ -39,7 +39,8 @@ def section(page,a,b,terms):
     i=page.index(a); j=page.index(b,i)
     return page[:i]+linkify(page[i:j],terms)+page[j:]
 page=section(page,'<h2 id="plan">','<h2 id="resort">',KO_EN_PLAN)
-page=section(page,'<h2 id="eat">','<h2 id="places">',EAT)
+page=section(page,'<h2 id="ideas">','<h2 id="places">',KO_EN_PLAN)
+page=section(page,'<h2 id="eat">','<h2 id="ideas">',EAT)
 page=section(page,'<h2 id="shop">','<h2 id="tips">',SHOP)
 ids=set(re.findall(r'id="([^"]+)"',page))
 missing=sorted(set(re.findall(r'href="#([^"]+)"',page))-ids)

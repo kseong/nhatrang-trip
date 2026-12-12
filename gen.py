@@ -168,11 +168,11 @@ days=[
    li("plan","저녁 크리스마스 이브 뷔페. Kitchen by the Sea, 18:30~21:30, 라이브 밴드","Christmas Eve buffet dinner. Kitchen by the Sea, 18:30 to 21:30, live band")]),
  day("12/25","금","Fri",[li("plan","오전 나트랑 대성당 성탄 미사 (예년 기준 09:30, 올해 시간표는 발표 전)","Morning Christmas Mass at Nha Trang Cathedral (09:30 in past years; the 2026 schedule is not out yet)"),
    li("idea","미사 후 시내에서 장보기. 베트남은 성탄절이 공휴일이 아니라 가게가 정상 영업합니다.","Shopping in the city after Mass. Christmas is not a public holiday in Vietnam, so shops are open.")]),
- day("12/26","토","Sat",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 할 것 목록에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the list of things to do.")]),
+ day("12/26","토","Sat",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 자유일 추천 코스에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the free-day ideas.")]),
  day("12/27","일","Sun",[li("plan","저녁 빌라 프라이빗 BBQ와 생신 파티","Evening private BBQ and birthday party at the villa"),
    li("open","주일 미사는 토요일 17:00 특전미사와 일요일 09:50 영어 미사 중에서 정합니다.","Sunday Mass: to be chosen between the Saturday 17:00 vigil and the Sunday 09:50 English Mass.")]),
- day("12/28","월","Mon",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 할 것 목록에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the list of things to do.")]),
- day("12/29","화","Tue",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 할 것 목록에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the list of things to do.")]),
+ day("12/28","월","Mon",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 자유일 추천 코스에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the free-day ideas.")]),
+ day("12/29","화","Tue",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 자유일 추천 코스에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the free-day ideas.")]),
  day("12/30","수","Wed",[li("ok","11:00 체크아웃, 짐은 리조트에 보관","11:00 check out, bags stay at the resort"),
    li("idea","공항 안 식당들은 맛이 없으므로 리조트에서 이른 저녁 식사를 하고 공항으로 출발","The airport restaurants aren't good, so have an early dinner at the resort before leaving for the airport"),
    li("open","19:30쯤 리조트 출발 → 공항 (차량 예약 필요)","Around 19:30 leave the resort → airport (ride still to be booked)"),
@@ -251,7 +251,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <span id="dday" aria-live="polite"></span>
 </header>
 <nav class="tabs" id="menu" aria-label="바로가기 Sections"><div>
-  <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#ideas">{t("할 것 목록","To-do ideas")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a>
+  <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#ideas">{t("추천 코스","Day ideas")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a>
 </div></nav>
 
 <a class="totop" href="#menu">{t("↑ 목차","↑ Menu")}</a>
@@ -397,45 +397,6 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .idea .meta{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}}
 .chip{{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}}
 </style>
-<h2 id="ideas">{t("할 것 목록","Things we could do")}</h2>
-<p class="muted" style="margin-bottom:10px">{t("12/26(토), 12/28(월), 12/29(화)는 정해진 일정이 없는 날입니다. 리조트에서 쉬어도 되고, 하고 싶은 것이 있으면 아래에서 고르세요. 밑줄 친 글자를 누르면 장소 설명으로 이동합니다.","Dec 26 (Sat), Dec 28 (Mon) and Dec 29 (Tue) have nothing fixed. Resting at the resort is fine, or pick something below. Tap any underlined word to jump to that place.")}</p>
-<div class="stack">
-  <section class="card idea"><h3>{t("시내 먹거리·쇼핑 데이","City food and shopping day")}</h3>
-    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("모두 함께","Everyone")}</span><span class="chip">{t("밴 대절","Hired van")}</span></div>
-    <p>{t("분짜까 아침 → 담시장 → 롯데마트 → 넴느엉·반깐 간식 → 저녁 해산물 → 야시장. 토요일(12/26)에 가면 17:00 대성당 특전미사를 함께 넣을 수 있습니다.","Bun cha ca breakfast → Dam Market → Lotte Mart → nem nuong and banh can snacks → seafood dinner → night market. On Saturday (Dec 26) the 17:00 vigil Mass at the cathedral fits in too.")}</p></section>
-  <section class="card idea"><h3>{t("북쪽 코스: 사원과 머드온천","North loop: temple and mud bath")}</h3>
-    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("걷는 구간 적음","Little walking")}</span><span class="chip">{t("비가 와도 가능","Works in rain")}</span></div>
-    <p>{t("포나가르 사원 → 혼총곶 → 해산물 점심 → 아이리조트 머드온천. 머드온천은 1~2일 전에 예약합니다.","Po Nagar towers → Hon Chong → seafood lunch → I-Resort mud bath. Book the mud bath one or two days ahead.")}</p></section>
-  <section class="card idea"><h3>{t("혼땀섬 데이패스","Hon Tam Island day pass")}</h3>
-    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("날씨 좋은 날만","Fine weather only")}</span></div>
-    <p>{t("보트로 섬에 들어가 해변과 수영장에서 쉽니다. 43만 동, 머드 포함 54만 동 안팎.","A boat to the island for a day at its beach and pools. About 430,000 dong, or 540,000 with mud bath.")}</p></section>
-  <section class="card idea"><h3>{t("100에그 머드온천","100 Egg mud bath")}</h3>
-    <div class="meta"><span class="chip">{t("반나절","Half day")}</span><span class="chip">{t("숙소에서 가까움","Close to the resort")}</span></div>
-    <p>{t("숙소에서 15~25분. 오전에 다녀오고 오후는 리조트에서 쉬는 날로 좋습니다.","15 to 25 minutes from the resort. Good for a morning out and an afternoon back at the resort.")}</p></section>
-  <section class="card idea"><h3>{t("빈원더스","VinWonders")}</h3>
-    <div class="meta"><span class="chip">{t("오후~저녁","Afternoon to evening")}</span><span class="chip">{t("원하는 사람만","Optional")}</span><span class="chip">{t("아이들","Kids")}</span></div>
-    <p>{t("놀이공원과 워터파크. 16시 이후 입장권이 저렴하고 저녁 공연과 묶기 좋습니다.","Theme park and water park. The after-16:00 ticket is cheaper and pairs with the evening show.")}</p></section>
-  <section class="card idea"><h3>{t("스파·마사지","Spa and massage")}</h3>
-    <div class="meta"><span class="chip">{t("2~3시간","2 to 3 hours")}</span><span class="chip">{t("나눠서","Small groups")}</span></div>
-    <p>{t("리조트 Ô Spa, 가까운 오션스파 깜란, 시내 센스파. 시내 스파가 리조트의 절반 이하 가격입니다.","Ô Spa at the resort, Ocean Spa Cam Ranh nearby, or Sen Spa in the city. City spas cost less than half the resort price.")}</p></section>
-  <section class="card idea"><h3>{t("리조트 근처 해산물 저녁","Seafood dinner near the resort")}</h3>
-    <div class="meta"><span class="chip">{t("저녁","Evening")}</span><span class="chip">{t("차로 10~20분","10 to 20 min by car")}</span></div>
-    <p>{t("몽억, 쏨비엔, 타오티엔. 픽업해 주는 곳이 많아 시내까지 안 나가도 됩니다. 타오티엔은 옆에 마트가 있어 장보기와 묶기 좋습니다.","Mong Uoc, Xom Bien, Thao Thien. Many offer pickup, so no trip into the city is needed. Thao Thien has a mart next door, handy for groceries.")}</p></section>
-  <section class="card idea"><h3>{t("호핑투어","Island-hopping tour")}</h3>
-    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("날씨 좋은 날만","Fine weather only")}</span></div>
-    <p>{t("배로 섬을 돌며 스노클링. 12월에는 파도로 취소될 수 있어 예보를 보고 전날 정합니다.","Snorkeling by boat around the islands. December trips can be cancelled for waves, so decide the day before from the forecast.")}</p></section>
-  <section class="card idea"><h3>{t("리조트에서 쉬는 날","A rest day at the resort")}</h3>
-    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("모두 함께","Everyone")}</span></div>
-    <p>{t("빌라 풀, 해변 요가(수·금 16:30), 카약, 키즈클럽, 테니스. 아무것도 안 하는 날도 필요합니다.","Villa pool, beach yoga (Wed and Fri 16:30), kayaks, kids club, tennis. A do-nothing day is worth having too.")}</p></section>
-</div>
-
-<style>
-.list{{margin:10px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}}
-.rate{{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}}
-.rate th,.rate td{{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}}
-.rate th{{font-size:.85rem;color:var(--muted)}}
-.rate td:first-child,.rate th:first-child{{text-align:left;font-weight:600}}
-</style>
 <h2 id="resort">{t("리조트 안에서","At the resort")}</h2>
 <div class="stack">
   <p class="note">{t("<b>계단 주의</b><br>리조트 전체가 언덕 지형이고 엘리베이터가 없습니다. 전기 버기(카트)를 24시간 부를 수 있으니 이용하면 좋습니다. 해변 물가에는 자갈이 있어 아쿠아슈즈가 있으면 좋습니다.","<b>Mind the steps</b><br>The whole resort is on a hillside and has no elevators. Electric buggies can be called 24 hours a day, so feel free to use them. The beach entry is pebbly, so water shoes help.")}</p>
@@ -545,6 +506,45 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 
 .two .btn{{margin-top:0;width:auto}}
 .place[hidden]{{display:none}}
+</style>
+<h2 id="ideas">{t("자유일 추천 코스","Ideas for free days")}</h2>
+<p class="muted" style="margin-bottom:10px">{t("12/26(토), 12/28(월), 12/29(화)는 정해진 일정이 없는 날입니다. 리조트에서 쉬어도 되고, 하고 싶은 것이 있으면 아래에서 고르세요. 밑줄 친 글자를 누르면 장소 설명으로 이동합니다.","Dec 26 (Sat), Dec 28 (Mon) and Dec 29 (Tue) have nothing fixed. Resting at the resort is fine, or pick something below. Tap any underlined word to jump to that place.")}</p>
+<div class="stack">
+  <section class="card idea"><h3>{t("시내 먹거리·쇼핑 데이","City food and shopping day")}</h3>
+    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("모두 함께","Everyone")}</span><span class="chip">{t("밴 대절","Hired van")}</span></div>
+    <p>{t("분짜까 아침 → 담시장 → 롯데마트 → 넴느엉·반깐 간식 → 저녁 해산물 → 야시장. 토요일(12/26)에 가면 17:00 대성당 특전미사를 함께 넣을 수 있습니다.","Bun cha ca breakfast → Dam Market → Lotte Mart → nem nuong and banh can snacks → seafood dinner → night market. On Saturday (Dec 26) the 17:00 vigil Mass at the cathedral fits in too.")}</p></section>
+  <section class="card idea"><h3>{t("북쪽 코스: 사원과 머드온천","North loop: temple and mud bath")}</h3>
+    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("걷는 구간 적음","Little walking")}</span><span class="chip">{t("비가 와도 가능","Works in rain")}</span></div>
+    <p>{t("포나가르 사원 → 혼총곶 → 해산물 점심 → 아이리조트 머드온천. 머드온천은 1~2일 전에 예약합니다.","Po Nagar towers → Hon Chong → seafood lunch → I-Resort mud bath. Book the mud bath one or two days ahead.")}</p></section>
+  <section class="card idea"><h3>{t("혼땀섬 데이패스","Hon Tam Island day pass")}</h3>
+    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("날씨 좋은 날만","Fine weather only")}</span></div>
+    <p>{t("보트로 섬에 들어가 해변과 수영장에서 쉽니다. 43만 동, 머드 포함 54만 동 안팎.","A boat to the island for a day at its beach and pools. About 430,000 dong, or 540,000 with mud bath.")}</p></section>
+  <section class="card idea"><h3>{t("100에그 머드온천","100 Egg mud bath")}</h3>
+    <div class="meta"><span class="chip">{t("반나절","Half day")}</span><span class="chip">{t("숙소에서 가까움","Close to the resort")}</span></div>
+    <p>{t("숙소에서 15~25분. 오전에 다녀오고 오후는 리조트에서 쉬는 날로 좋습니다.","15 to 25 minutes from the resort. Good for a morning out and an afternoon back at the resort.")}</p></section>
+  <section class="card idea"><h3>{t("빈원더스","VinWonders")}</h3>
+    <div class="meta"><span class="chip">{t("오후~저녁","Afternoon to evening")}</span><span class="chip">{t("원하는 사람만","Optional")}</span><span class="chip">{t("아이들","Kids")}</span></div>
+    <p>{t("놀이공원과 워터파크. 16시 이후 입장권이 저렴하고 저녁 공연과 묶기 좋습니다.","Theme park and water park. The after-16:00 ticket is cheaper and pairs with the evening show.")}</p></section>
+  <section class="card idea"><h3>{t("스파·마사지","Spa and massage")}</h3>
+    <div class="meta"><span class="chip">{t("2~3시간","2 to 3 hours")}</span><span class="chip">{t("나눠서","Small groups")}</span></div>
+    <p>{t("리조트 Ô Spa, 가까운 오션스파 깜란, 시내 센스파. 시내 스파가 리조트의 절반 이하 가격입니다.","Ô Spa at the resort, Ocean Spa Cam Ranh nearby, or Sen Spa in the city. City spas cost less than half the resort price.")}</p></section>
+  <section class="card idea"><h3>{t("리조트 근처 해산물 저녁","Seafood dinner near the resort")}</h3>
+    <div class="meta"><span class="chip">{t("저녁","Evening")}</span><span class="chip">{t("차로 10~20분","10 to 20 min by car")}</span></div>
+    <p>{t("몽억, 쏨비엔, 타오티엔. 픽업해 주는 곳이 많아 시내까지 안 나가도 됩니다. 타오티엔은 옆에 마트가 있어 장보기와 묶기 좋습니다.","Mong Uoc, Xom Bien, Thao Thien. Many offer pickup, so no trip into the city is needed. Thao Thien has a mart next door, handy for groceries.")}</p></section>
+  <section class="card idea"><h3>{t("호핑투어","Island-hopping tour")}</h3>
+    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("날씨 좋은 날만","Fine weather only")}</span></div>
+    <p>{t("배로 섬을 돌며 스노클링. 12월에는 파도로 취소될 수 있어 예보를 보고 전날 정합니다.","Snorkeling by boat around the islands. December trips can be cancelled for waves, so decide the day before from the forecast.")}</p></section>
+  <section class="card idea"><h3>{t("리조트에서 쉬는 날","A rest day at the resort")}</h3>
+    <div class="meta"><span class="chip">{t("하루","Full day")}</span><span class="chip">{t("모두 함께","Everyone")}</span></div>
+    <p>{t("빌라 풀, 해변 요가(수·금 16:30), 카약, 키즈클럽, 테니스. 아무것도 안 하는 날도 필요합니다.","Villa pool, beach yoga (Wed and Fri 16:30), kayaks, kids club, tennis. A do-nothing day is worth having too.")}</p></section>
+</div>
+
+<style>
+.list{{margin:10px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}}
+.rate{{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}}
+.rate th,.rate td{{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}}
+.rate th{{font-size:.85rem;color:var(--muted)}}
+.rate td:first-child,.rate th:first-child{{text-align:left;font-weight:600}}
 </style>
 <h2 id="places">{t("갈 곳과 식당","Places and food")}</h2>
 <p class="muted" style="margin-bottom:10px">{t("가격은 대략적인 참고치이고, 영업시간은 가기 전에 확인하세요. 버튼을 누르면 구글맵이 열리고, 장소 화면 맨 위의 사진을 누르면 사진을 더 볼 수 있습니다. 이름 아래 회색 글씨는 현지 이름이라 기사님께 보여 주면 됩니다.","Prices are rough guides, and please check opening hours before you go. The button opens Google Maps. Tap the picture at the top of the place screen to see more photos. The grey line under each name is the local name, handy to show a driver.")}</p>
