@@ -12,7 +12,7 @@ def day(d,wk,we,items):
     return f'<div class="day"><div class="d">{d}<small>{t(wk,we)}</small></div><ul>{"".join(items)}</ul></div>'
 def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e in items)+'</ul>'
 EMO={"see":"🏛️","eat":"🍜","shop":"🛍️","relax":"♨️"}
-def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None):
+def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None,badge=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
     if menu: ex=f'<p class="menu"><b>{t("대표 메뉴","What to order")}</b><br>{t(*menu)}</p>'+ex
     href=link or gmap(q); lab=linklab or MAPBTN
@@ -22,9 +22,11 @@ def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=
     btns=(f'<a class="btn" href="{gmap(q)}" target="_blank" rel="noopener">{t("지도·사진 (구글맵)","Map and photos (Google Maps)")}</a>') if (q and not link) else f'<a class="btn" href="{href}" target="_blank" rel="noopener">{lab}</a>'
     ph=f'<a class="btn alt" href="{photo}" target="_blank" rel="noopener">{t("사진 보기","See a photo")}</a>' if photo else ''
     vnh=f'<p class="vnname" lang="vi">{vn}</p>' if vn else ''
+    bdg=f'<p class="bib"><span>{t(*badge)}</span></p>' if badge else ''
     if price: ex=ex+f'<p class="price"><b>{t("가격대","Price")}</b> {t(*price)}</p>'
-    return f'''<article class="card place" id="{pid}" data-c="{cat}"><span class="tag"><span aria-hidden="true">{EMO[cat.split()[0]]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
+    return f'''<article class="card place" id="{pid}" data-c="{cat}"><span class="tag"><span aria-hidden="true">{EMO[cat.split()[0]]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{bdg}{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
 
+BIB=("🍽️ 미슐랭은 아직, 줄은 이미*","🍽️ No Michelin yet, but already a queue*")
 places=[
  place("see","구경 · 시내","Sights · City","나트랑 대성당","Nha Trang Cathedral",
   "1934년에 지은 화강암 고딕 성당. 언덕 위에 있어 계단을 조금 오릅니다. 미사 중에는 내부 관람이 제한됩니다.",
@@ -108,11 +110,11 @@ places=[
  place("eat","현지 음식 · 시내","Local food · City","넴느엉 당반꾸옌","Nem Nuong Dang Van Quyen",
   "나트랑 대표 음식 넴느엉 전문점. 숯불 돼지고기를 채소와 함께 라이스페이퍼에 싸 먹습니다.",
   "The go-to place for nem nuong, Nha Trang's signature dish: charcoal-grilled pork rolled in rice paper with herbs.","Nem Nuong Dang Van Quyen Nha Trang",vn="Nem nướng Đặng Văn Quyên",
-  menu=("넴느엉 세트","Nem nuong set"),price=("세트 5만~13만 동","Sets 50,000 to 130,000 dong")),
+  badge=BIB,menu=("넴느엉 세트","Nem nuong set"),price=("세트 5만~13만 동","Sets 50,000 to 130,000 dong")),
  place("eat","현지 음식 · 시내 (아침)","Local food · City (breakfast)","분짜까 응우옌로안","Bun Ca Nguyen Loan",
   "아침에 먹는 생선어묵 국수. 국물이 담백합니다.",
   "Fish-cake noodle soup for breakfast, with a light broth.","Bun Ca Nguyen Loan Nha Trang",vn="Bún cá Nguyên Loan",
-  menu=("분짜까 (생선어묵 국수)","Bun cha ca (fish-cake noodle soup)"),price=("한 그릇 3.5만~4.5만 동","35,000 to 45,000 dong a bowl")),
+  badge=BIB,menu=("분짜까 (생선어묵 국수)","Bun cha ca (fish-cake noodle soup)"),price=("한 그릇 3.5만~4.5만 동","35,000 to 45,000 dong a bowl")),
  place("eat","간식 · 시내","Snack · City","반미판","Banh Mi Phan",
   "여행자들이 많이 찾는 반미 가게. 포장해서 들고 먹기 좋습니다.",
   "A banh mi shop popular with travelers. Easy to take away.","Bánh Mì Phan Nha Trang",
@@ -499,6 +501,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 롯데마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at Lotte Mart or a market and eat at the villa.")}</li>
   </ul></section>
 </div>
+<p class="michelin" id="michelin">{t("* 미슐랭 별은 어디에? 미슐랭 가이드 베트남(2026년판)은 하노이, 호치민, 다낭 세 도시만 다룹니다. 나트랑은 아직 미슐랭 도시가 아니어서 별도, 빕구르망도 없어요. 그래서 이 페이지의 기준은 '현지인이 줄 서는 집'입니다. 한 가지 메뉴로 승부하는 넴느엉 당반꾸옌과 분짜까 응우옌로안을 '우리 가족 빕구르망'으로 골랐어요.","* Where are the Michelin stars? The Michelin Guide Vietnam (2026) covers only Hanoi, Ho Chi Minh City and Da Nang. Nha Trang is not a Michelin city yet, so no stars and no Bib Gourmand. Our rule here is simple: where the locals queue. Two one-dish specialists, Nem Nuong Dang Van Quyen and Bun Ca Nguyen Loan, are our family's own Bib Gourmand.")}</p>
+
 
 <style>
 .filters{{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}}
@@ -507,6 +511,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .vnname{{color:var(--muted);font-size:.9rem;margin-top:2px!important}}
 .price{{font-size:.95rem}}
 .place .tag{{font-size:.85rem;font-weight:600;color:var(--accent)}}
+.bib{{margin:6px 0 2px}}.bib>span{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}
+.michelin{{margin-top:12px;font-size:.92rem;color:var(--muted)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
 .ph img{{display:block;width:100%;height:auto;border-radius:10px}}
