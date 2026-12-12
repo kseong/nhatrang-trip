@@ -15,7 +15,7 @@ def go(*shops):
     return '<span class="go"><span class="golab">'+t("먹을 수 있는 곳","Where to eat it")+'</span>'+''.join(f'<a href="#{i}">{t(k,e)}</a>' for i,k,e in shops)+'</span>'
 def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e in items)+'</ul>'
 # 장소 카드 꼬리표: "종류 · 지역". 지역은 AREA 네 가지 중 하나. 종류 이모지는 EMO.
-AREA={"숙소 근처":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
+AREA={"숙소 근처·깜란":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
 EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆",
      "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","시장":"🧺","마트":"🛒"}
 def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None):
@@ -39,7 +39,7 @@ places=[
   "Nha Trang Cathedral",
   ("미사: 월~토 04:45, 17:00 (토요일 17:00은 주일 특전미사) / 주일 05:00, 07:00, 09:30, 16:30, 18:30. 주일 09:50 영어 미사가 있고 나머지는 베트남어입니다. 한국어 미사는 없습니다. 성탄절(12/25)은 예년에 09:30, 16:30, 18:30 미사가 있었고, 12/24 밤에는 20:00쯤 성탄 공연에 이어 21:00쯤 전야 미사를 드렸습니다. 2026년 시간표는 아직 발표 전이라 가기 전에 다시 확인합니다. 민소매와 짧은 옷은 피하고, 자리를 잡으려면 일찍 가세요.",
    "Mass: Mon to Sat 04:45, 17:00 (Saturday 17:00 is the Sunday vigil) / Sundays 05:00, 07:00, 09:30, 16:30, 18:30. There is an English Mass at 09:50 on Sundays; the rest are in Vietnamese. In past years Christmas Day (Dec 25) had Masses at 09:30, 16:30 and 18:30, and on Dec 24 a nativity pageant around 20:00 was followed by the night Mass around 21:00. The 2026 schedule is not out yet, so we will recheck before going. Avoid sleeveless tops and short clothes, and arrive early to find seats."),vn="Nhà thờ Núi (Nhà thờ Chánh Tòa Kitô Vua)"),
- place("see","성당 · 숙소 근처","Church · Near the resort","꾸힌 성당","Cu Hin Church",
+ place("see","성당 · 숙소 근처·깜란","Church · Near the resort, Cam Ranh","꾸힌 성당","Cu Hin Church",
   "리조트와 같은 깜하이동 마을(투이찌에우 해안 쪽)에 있는 성당. 2016년에 짓기 시작한 고딕풍 성당으로, 리조트에서 차로 약 12분(10km)으로, 리조트에서 가장 가까운 성당입니다. 시내 대성당은 약 30분 걸립니다. 미사는 베트남어입니다.",
   "A parish church in Cam Hai Dong, the same commune as the resort, on the Thuy Trieu coast. A Gothic-style church begun in 2016, about 12 minutes (10 km) by car, the closest church to the resort. The city cathedral is about 30 minutes away. Mass is in Vietnamese.","Giáo xứ Cù Hin Cam Hải Đông Cam Lâm",vn="Nhà thờ Giáo xứ Cù Hin",
   extra=("평소 미사: 주일(일) 06:00, 토 05:00·19:00, 월·화·목 17:30, 수 05:00, 금 19:30. 성탄 미사 시간은 아직 확인하지 못했습니다. 가기 전에 다시 확인합니다.","Usual Mass times: Sunday 06:00, Saturday 05:00 and 19:00, Monday, Tuesday and Thursday 17:30, Wednesday 05:00, Friday 19:30. Christmas Mass times are not confirmed yet; we will check before going.")),
@@ -55,7 +55,7 @@ places=[
  place("see shop","야시장 · 시내","Night market · City","나트랑 야시장","Nha Trang Night Market",
   "해변 근처의 저녁 시장, 17:00~23:00. 기념품, 건과일, 길거리 간식. 간식 위주로 1인 10만~20만 동이면 충분합니다. 해산물 식사는 관광객 가격이라 권하지 않습니다.",
   "An evening market near the beach, 17:00 to 23:00. Souvenirs, dried fruit and street snacks. 100,000 to 200,000 dong per person covers snacks. Full seafood meals here are tourist-priced, so skip those.","Nha Trang Night Market",vn="Chợ đêm Nha Trang"),
- place("see","해변 · 숙소 근처","Beach · Near the resort","바이다이 해변","Bai Dai Beach",
+ place("see","해변 · 숙소 근처·깜란","Beach · Near the resort, Cam Ranh","바이다이 해변","Bai Dai Beach",
   "숙소에서 차로 7분쯤. 길고 한적한 모래사장. 12월에는 파도가 셀 수 있어 물놀이보다 산책용입니다.",
   "About 7 minutes by car from the resort. A long, quiet stretch of sand. Waves can be strong in December, so think of it as a walk more than a swim.","Bai Dai Beach Cam Ranh",vn="Bãi Dài"),
  place("spa","머드온천 · 시내 북쪽","Mud bath · North of city","아이리조트 머드온천","I-Resort mud bath",
@@ -71,7 +71,7 @@ places=[
   "배를 타고 섬을 돌며 스노클링. 12월에는 파도 때문에 취소되거나 물이 탁할 수 있어서, 날짜를 미리 못 박지 말고 예보를 본 뒤 예약하세요. 멀미약 준비.",
   "A boat trip around the islands with snorkeling. In December, trips can be cancelled for waves and the water can be cloudy, so book after checking the forecast instead of fixing a date early. Bring motion-sickness pills.",
   link="https://mianhatrang.com/activities/",linklab=t("리조트 액티비티 보기","See resort activities")),
- place("spa","머드온천 · 숙소 근처","Mud bath · Near the resort","100에그 머드온천","100 Egg mud bath",
+ place("spa","머드온천 · 숙소 근처·깜란","Mud bath · Near the resort, Cam Ranh","100에그 머드온천","100 Egg mud bath",
   "달걀 모양 머드탕으로 유명한 곳. 숙소에서 15~25분 거리입니다.",
   "Known for its egg-shaped mud tubs. Only 15 to 25 minutes from the resort.","Tram Trung 100 Egg Mud Bath Nha Trang",vn="Tắm bùn Trăm Trứng"),
  place("see","섬 · 섬·바다","Island · Islands and sea","혼땀섬 데이패스","Hon Tam Island day pass",
@@ -81,21 +81,21 @@ places=[
   "정원이 있는 스파. 개인 샤워실과 사우나가 있고 평점이 높습니다. 포나가르 사원 일정과 묶기 좋습니다.",
   "A garden spa with private showers and a sauna, and very high ratings. Pairs well with the Po Nagar visit.","Sen Spa Nha Trang",
   price=("시내 스파는 아로마 90분 51만~65만 동, 팁 5만~7만 동이 보통","City spas usually charge 510,000 to 650,000 dong for a 90-minute aroma massage, plus a 50,000 to 70,000 dong tip"),vn="Sen Spa"),
- place("spa","스파 · 숙소 근처","Spa · Near the resort","오션스파 깜란","Ocean Spa Cam Ranh",
+ place("spa","스파 · 숙소 근처·깜란","Spa · Near the resort, Cam Ranh","오션스파 깜란","Ocean Spa Cam Ranh",
   "숙소에서 가장 가까운 스파. 깜란 지역 무료 셔틀이 있습니다.",
   "The closest spa to the resort, with a free shuttle around Cam Ranh.","Ocean Spa Cam Ranh",
   price=("오전 10~12시에 2명 이상이면 할인, 90분 50만 동 안팎","Discount for two or more between 10:00 and 12:00, about 500,000 dong for 90 minutes"),vn="Ocean Spa Cam Ranh"),
- place("food","베트남 음식 · 숙소 근처","Vietnamese · Near the resort","엠어이 깜란","Em Oi Cam Ranh",
+ place("food","베트남 음식 · 숙소 근처·깜란","Vietnamese · Near the resort, Cam Ranh","엠어이 깜란","Em Oi Cam Ranh",
   "한국인이 운영하는 베트남 식당. 향신료가 강하지 않고 자리가 넓습니다. 픽업이 없어 Grab으로 가야 합니다.",
   "A Korean-run Vietnamese restaurant. Mild seasoning and plenty of room. No pickup service, so take a Grab.","Nhà Hàng Hải Sản Em Ơi Cam Ranh",menu=("반쎄오, 매운 곱창 쌀국수, 분짜","Banh xeo (crispy pancake), spicy tripe pho, bun cha"),vn="Nhà Hàng Hải Sản Em Ơi",price=("메뉴당 10만~20만 동","100,000 to 200,000 dong per dish")),
- place("food","해산물 · 숙소 근처","Seafood · Near the resort","몽억","Mong Uoc",
+ place("food","해산물 · 숙소 근처·깜란","Seafood · Near the resort, Cam Ranh","몽억","Mong Uoc",
   "수조에서 고르는 해산물과 숯불구이. 에어컨 룸이 있고 카드와 원화도 받습니다. 카카오톡으로 픽업을 예약할 수 있는데, 우리 숙소까지 오는지 먼저 물어보세요.",
   "Tank seafood and charcoal grill. Air-conditioned rooms, and cards are accepted. Pickup can be booked by KakaoTalk; ask first whether they come to our resort.","Mong Uoc seafood restaurant Cam Ranh",
   menu=("치즈 랍스터, 숯불 해산물 구이","Cheese lobster, charcoal-grilled seafood"),vn="Hải sản Mộng Ước (Mong Uoc)"),
- place("food","해산물 · 숙소 근처","Seafood · Near the resort","쏨비엔","Xom Bien",
+ place("food","해산물 · 숙소 근처·깜란","Seafood · Near the resort, Cam Ranh","쏨비엔","Xom Bien",
   "수조에 가격이 적혀 있어 여럿이 가도 계산이 편합니다.",
   "Prices are posted on the tanks, which keeps the bill simple for a big group.","Xom Bien seafood restaurant Cam Ranh",vn="Hải sản Xóm Biển (Xom Bien)"),
- place("food","해산물 · 숙소 근처","Seafood · Near the resort","타오티엔","Thao Thien",
+ place("food","해산물 · 숙소 근처·깜란","Seafood · Near the resort, Cam Ranh","타오티엔","Thao Thien",
   "바로 옆에 K마트가 있어 식사와 장보기를 한 번에 할 수 있습니다.",
   "There is a K-Mart next door, so one trip covers a meal and groceries.","Thao Thien seafood restaurant Cam Ranh",vn="Thao Thien"),
  place("food","베트남 음식 · 시내","Vietnamese · City","촌촌킴","Chuon Chuon Kim",
@@ -672,7 +672,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <p class="flab">{t("어디서","Where")}</p>
 <div class="filters" data-g="a" role="group" aria-label="어디서 Where">
   <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
-  <button type="button" data-f="near" aria-pressed="false">{t("숙소 근처","Near resort")}</button>
+  <button type="button" data-f="near" aria-pressed="false">{t("숙소 근처·깜란","Near resort · Cam Ranh")}</button>
   <button type="button" data-f="city" aria-pressed="false">{t("시내","City")}</button>
   <button type="button" data-f="north" aria-pressed="false">{t("시내 북쪽","North")}</button>
   <button type="button" data-f="sea" aria-pressed="false">{t("섬·바다","Islands")}</button>
