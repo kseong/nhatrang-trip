@@ -17,7 +17,7 @@ def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e i
 # 장소 카드 꼬리표: "종류 · 지역". 지역은 AREA 네 가지 중 하나. 종류 이모지는 EMO.
 AREA={"숙소 근처·깜란":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
 EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆",
-     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","시장":"🧺","마트":"🛒"}
+     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒"}
 def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
     if menu: ex=f'<p class="menu"><b>{t("대표 메뉴","What to order")}</b><br>{t(*menu)}</p>'+ex
@@ -156,6 +156,10 @@ places=[
   "카피바라가 돌아다니는 실내 카페. 기니피그나 토끼를 테이블로 데려다주고, 먹이를 줄 수 있습니다. 예약은 안 되고 현장 접수만 받아요. 오후에는 기다릴 수 있어 오전이 한가합니다. 아이들 색칠 놀이는 따로 돈을 받습니다.",
   "An indoor cafe where capybaras roam free. Staff bring guinea pigs or rabbits to your table, and you can feed the animals. No bookings, walk-in only. Afternoons can mean a wait, so mornings are quieter. A coloring activity for kids costs extra.","Capybara Cafe 34 Âu Cơ Nha Trang",vn="Capybara Cafe",
   menu=("입장 + 동물 먹이, 음료 포함 입장","Entry with animal feed, or entry with feed and a drink"),price=("입장+먹이 7만 동, 음료까지 9만 동 (약 3,800~4,900원). 매일 08:00~21:30","70,000 dong with feed, 90,000 dong with a drink too (3 to 4 US dollars). Daily 08:00 to 21:30")),
+ place("snack","과일 · 시내","Fruit · City","미미프루츠 (손질 과일)","MYMY Fruit (cut fruit)",
+  "껍질을 벗기고 먹기 좋게 잘라 통에 담아 주는 과일 가게. 포크로 바로 먹을 수 있어 숙소에 사 가기 좋습니다. 더빙빙과 같은 박당 길에 있습니다. 12월에는 망고스틴이 제철이 아니라 없을 수 있습니다.",
+  "A fruit shop that peels and cuts fruit into boxes, ready to eat with a fork. Handy to take back to the villa. On the same street as The Bing Bing. Mangosteen is out of season in December and may not be available.","MYMY FRUIT 148A Bạch Đằng Nha Trang",
+  menu=("망고, 애플망고, 손질 과일 모둠","Mango, apple mango, mixed cut fruit"),vn="MYMY FRUIT, 148A Bạch Đằng",price=("망고 한 팩 9만 동 안팎 (블로그 기준), 매일 09:00~23:00","About 90,000 dong a box of mango (from a blog), daily 09:00 to 23:00")),
  place("snack","카페 · 시내","Cafe · City","CCCP 커피","CCCP Coffee",
   "콩카페와 함께 많이 가는 나트랑 현지 카페 체인. 시내에 세 곳 있습니다: 22 Tô Hiến Thành(1호점, 줄이 길 수 있음), 112 Hồng Bàng, 골드코스트몰 안(롯데마트와 같은 건물). 밖에서 산 반미를 가져가 먹어도 된다고 합니다. 손님이 많아 시끄러울 수 있고, 현금을 챙기면 편합니다.",
   "A local Nha Trang cafe chain, as popular as Cong Caphe. Three branches in the city: 22 To Hien Thanh (the first one, can have a line), 112 Hong Bang, and inside Gold Coast Mall (same building as Lotte Mart). You can reportedly bring in a banh mi bought elsewhere. It can be busy and loud, and cash is easier.","CCCP Coffee Nha Trang",
@@ -164,6 +168,10 @@ places=[
   "코코넛 커피로 유명한 베트남 카페 체인. 시내 구경하다 쉬어 가기 좋습니다.",
   "A Vietnamese cafe chain famous for coconut coffee. A good rest stop while walking around the city.","Cộng Cà Phê Nha Trang",
   menu=("코코넛 커피, 코코넛 스무디, 연유 커피","Coconut coffee, coconut smoothie, coffee with condensed milk"),vn="Cộng Cà Phê",price=("코코넛 커피 5만~7만 동 (약 3,000~3,500원)","Coconut coffee 50,000 to 70,000 dong (about 2 to 3 US dollars)")),
+ place("shop","시장 · 시내","Market · City","쏨모이 시장","Xom Moi Market",
+  "현지 사람들이 장 보는 시장으로, 나트랑에서 과일 종류가 가장 많고 값이 쌉니다. 망고, 람부탄, 용과, 코코넛, 잭프루트. 아침에 가장 활기차고, 담시장에서 걸어서 10분쯤입니다. 작은 가게는 현금만 받는 곳이 많습니다.",
+  "Where locals shop, with the widest choice of fruit in Nha Trang at the lowest prices: mango, rambutan, dragon fruit, coconut, jackfruit. Busiest in the morning, about a 10-minute walk from Dam Market. Many small stalls take cash only.","Chợ Xóm Mới Nha Trang",
+  vn="Chợ Xóm Mới (Ngô Gia Tự)",price=("06:00~17:00쯤","Roughly 06:00 to 17:00")),
  place("shop","시장 · 시내","Market · City","담시장","Dam Market",
   "현지 재래시장. 건어물, 커피, 캐슈넛, 말린 망고, 원피스, 라탄백. 처음에 2~3배를 부르니 부른 값의 40~50%부터 흥정하세요. 오전이 좋습니다.",
   "A local market. Dried seafood, coffee, cashews, dried mango, dresses, rattan bags. Opening prices are two to three times too high, so start at 40 to 50% of the asking price. Mornings are best.","Chợ Đầm Nha Trang",vn="Chợ Đầm"),
@@ -501,7 +509,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
     <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
     <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
-    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
+    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-mymy-fruit-cut-fruit","미미프루츠 (손질 과일)","MYMY Fruit (cut)"),("p-xom-moi-market","쏨모이 시장","Xom Moi Market"),("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
   </ul></section>
   <section class="card"><h3>{t("맥주","Beer")}</h3>
   <p class="muted" style="margin-top:6px">{t("마트에서 캔 하나에 1만 5천 동부터. 식당에서는 얼음을 넣어 마시기도 합니다.","From about 15,000 dong a can at a mart. Restaurants often serve it over ice.")}</p>
