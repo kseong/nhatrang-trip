@@ -2,6 +2,8 @@ import re
 KO_EN_PLAN=[
  ("나트랑 대성당","p-nha-trang-cathedral"),("대성당","p-nha-trang-cathedral"),("Nha Trang Cathedral","p-nha-trang-cathedral"),("cathedral","p-nha-trang-cathedral"),
  ("담시장","p-dam-market"),("Dam Market","p-dam-market"),
+ ("코코네일앤스파","p-coco-nail-spa"),("Coco Nail &amp; Spa","p-coco-nail-spa"),("올라 카페","p-ola-cafe"),("Ola Cafe","p-ola-cafe"),("카피바라 카페","p-capybara-cafe"),("Capybara Cafe","p-capybara-cafe"),
+ ("스파럭스 라이트","p-spa-lux-lite"),("Spa Lux Lite","p-spa-lux-lite"),("갈리나 호텔 스파","p-galina-hotel-spa"),("Galina Hotel Spa","p-galina-hotel-spa"),("그린 이발소","p-green-barbershop"),("Green Barbershop","p-green-barbershop"),
  ("롯데마트","p-lotte-mart-gold-coast-mall"),("Lotte Mart","p-lotte-mart-gold-coast-mall"),
  ("야시장","p-nha-trang-night-market"),("night market","p-nha-trang-night-market"),
  ("포나가르 사원","p-po-nagar-cham-towers"),("Po Nagar towers","p-po-nagar-cham-towers"),

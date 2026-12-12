@@ -16,7 +16,7 @@ def go(*shops):
 def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e in items)+'</ul>'
 # 장소 카드 꼬리표: "종류 · 지역". 지역은 AREA 네 가지 중 하나. 종류 이모지는 EMO.
 AREA={"숙소 근처·깜란":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
-EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆",
+EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆","네일":"💅","헤드스파":"🧖","이발소":"💈",
      "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒"}
 def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
@@ -81,6 +81,30 @@ places=[
   "정원이 있는 스파. 개인 샤워실과 사우나가 있고 평점이 높습니다. 포나가르 사원 일정과 묶기 좋습니다.",
   "A garden spa with private showers and a sauna, and very high ratings. Pairs well with the Po Nagar visit.","Sen Spa Nha Trang",
   price=("시내 스파는 아로마 90분 51만~65만 동, 팁 5만~7만 동이 보통","City spas usually charge 510,000 to 650,000 dong for a 90-minute aroma massage, plus a 50,000 to 70,000 dong tip"),vn="Sen Spa"),
+ place("spa","네일 · 시내","Nails · City","코코네일앤스파","Coco Nail & Spa",
+  "가격이 좋은 네일 가게. 아이 네일도 많이 하는 곳이고, 13살은 보통 어른 젤 가격을 받습니다. 네일 받는 동안 옆에서 발마사지를 받을 수 있습니다. 카카오톡으로 예약하고 한국어가 조금 통한다는 후기가 있습니다.",
+  "Good-value nail salon that does a lot of kids' nails; a 13-year-old usually pays the adult gel price. Others can have a foot massage alongside. Bookings by KakaoTalk, and some Korean is spoken, reviewers say.","COCO NAIL&SPA 108 Hồng Bàng Nha Trang",
+  menu=("젤 컬러, 네일 아트, 발마사지","Gel color, nail art, foot massage"),vn="COCO NAIL&SPA, 108 Hồng Bàng",price=("젤 컬러 18만 동(2컬러까지), 아트 무제한 55만 동, 발마사지 60분 22만 동","Gel color 180,000 dong (up to 2 colors), unlimited art 550,000, foot massage 60 min 220,000")),
+ place("spa","네일 · 시내","Nails · City","루나스파앤네일","Luna Spa & Nail",
+  "네일과 전신 마사지를 한 곳에서 받을 수 있습니다. 아이 마사지 메뉴도 있어 어른과 아이가 같이 가기 좋습니다. 깜란 리조트 픽업이 된다고 하는데, 미아 리조트까지 오는지는 먼저 물어봐야 합니다.",
+  "Nails and full-body massage in one place, with a kids' massage menu too, so adults and children can go together. They say they pick up from Cam Ranh resorts; ask first whether that includes Mia.","LUNA SPA & NAIL 06 Ngô Đức Kế Nha Trang",
+  menu=("젤 네일, 전신 마사지, 아이 마사지","Gel nails, full-body massage, kids' massage"),vn="Luna Spa & Nail, 06 Ngô Đức Kế",price=("젤 45만 동","Gel 450,000 dong")),
+ place("spa","헤드스파 · 시내","Head spa · City","스파럭스","Spa Lux",
+  "한국인이 운영하는 곳으로 네일과 헤드스파를 같이 합니다. 베트남식 헤드스파는 누워서 허브 샴푸, 두피 마사지, 얼굴 클렌징·팩, 목·어깨 마사지까지 받는 것입니다. 수영한 날이나 마지막 날에 좋습니다.",
+  "Korean-run, doing both nails and head spa. A Vietnamese head spa means lying back for an herbal shampoo, scalp massage, face cleanse and mask, and a neck and shoulder massage. Nice after a swim or on the last day.","Spa Lux 73/12 Trần Quang Khải Nha Trang",
+  menu=("헤드스파, 네일","Head spa, nails"),vn="Spa Lux, 73/12 Trần Quang Khải"),
+ place("spa","헤드스파 · 시내","Head spa · City","스파럭스 라이트","Spa Lux Lite",
+  "스파럭스의 헤드스파 매장. 한국어로 안내받을 수 있습니다.",
+  "Spa Lux's head spa branch, with Korean-speaking staff.","Spa Lux Lite 172/23 Bạch Đằng Nha Trang",
+  vn="Spa Lux Lite, 172/23 Bạch Đằng",price=("헤드스파 60분 28만 동","Head spa 60 min 280,000 dong")),
+ place("spa","헤드스파 · 시내","Head spa · City","갈리나 호텔 스파","Galina Hotel Spa",
+  "호텔 안의 스파로, 헤드스파 메뉴가 있습니다.",
+  "A hotel spa with a head spa menu.","Galina Hotel & Spa 31 Hùng Vương Nha Trang",
+  vn="Galina Hotel & Spa, 31 Hùng Vương",price=("헤드스파 60분 31.9만 동, 90분 시그니처 44.9만 동","Head spa 60 min 319,000 dong, 90-min signature 449,000")),
+ place("spa","이발소 · 시내","Barber · City","그린 이발소","Green Barbershop",
+  "베트남식 이발소. 남자들은 머리 감기와 함께 귀 청소, 면도까지 받을 수 있습니다.",
+  "A Vietnamese-style barber. Men can add ear cleaning and a shave to the hair wash.","그린 이발소 89C Bạch Đằng Nha Trang",
+  menu=("머리 감기, 귀 청소, 면도","Hair wash, ear cleaning, shave"),vn="89C Bạch Đằng"),
  place("spa","스파 · 숙소 근처·깜란","Spa · Near the resort, Cam Ranh","오션스파 깜란","Ocean Spa Cam Ranh",
   "숙소에서 가장 가까운 스파. 깜란 지역 무료 셔틀이 있습니다.",
   "The closest spa to the resort, with a free shuttle around Cam Ranh.","Ocean Spa Cam Ranh",
@@ -160,6 +184,14 @@ places=[
   "껍질을 벗기고 먹기 좋게 잘라 통에 담아 주는 과일 가게. 포크로 바로 먹을 수 있어 숙소에 사 가기 좋습니다. 더빙빙과 같은 박당 길에 있습니다. 12월에는 망고스틴이 제철이 아니라 없을 수 있습니다.",
   "A fruit shop that peels and cuts fruit into boxes, ready to eat with a fork. Handy to take back to the villa. On the same street as The Bing Bing. Mangosteen is out of season in December and may not be available.","MYMY FRUIT 148A Bạch Đằng Nha Trang",
   menu=("망고, 애플망고, 손질 과일 모둠","Mango, apple mango, mixed cut fruit"),vn="MYMY FRUIT, 148A Bạch Đằng",price=("망고 한 팩 9만 동 안팎 (블로그 기준), 매일 09:00~23:00","About 90,000 dong a box of mango (from a blog), daily 09:00 to 23:00")),
+ place("snack","카페 · 시내","Cafe · City","올라 카페","Ola Cafe",
+  "분홍색 모로코풍 인테리어로 유명한 사진 찍기 좋은 카페. 사람이 적은 오전에 가면 좋습니다.",
+  "A cafe known for its pink, Moroccan-style interior, popular for photos. Go in the morning when it is quieter.","Ola Cafe 31 Nguyễn Hữu Huân Nha Trang",
+  menu=("코코넛 커피, 코코넛 칩","Coconut coffee, coconut chips"),vn="Ola Cafe, 31 Nguyễn Hữu Huân",price=("코코넛 커피 5.5만 동","Coconut coffee 55,000 dong")),
+ place("snack","카페 · 시내","Cafe · City","정글 커피","Jungle Coffee",
+  "실내 정원처럼 꾸민 카페. 소금 크림 커피가 유명합니다.",
+  "A cafe decorated like an indoor garden, known for its salted cream coffee.","Jungle Coffee Nha Trang 8 Lê Quý Đôn",
+  menu=("솔티드 크림 커피, 스무디","Salted cream coffee, smoothies"),vn="Jungle Coffee, 8 Lê Quý Đôn"),
  place("snack","카페 · 시내","Cafe · City","CCCP 커피","CCCP Coffee",
   "콩카페와 함께 많이 가는 나트랑 현지 카페 체인. 시내에 세 곳 있습니다: 22 Tô Hiến Thành(1호점, 줄이 길 수 있음), 112 Hồng Bàng, 골드코스트몰 안(롯데마트와 같은 건물). 밖에서 산 반미를 가져가 먹어도 된다고 합니다. 손님이 많아 시끄러울 수 있고, 현금을 챙기면 편합니다.",
   "A local Nha Trang cafe chain, as popular as Cong Caphe. Three branches in the city: 22 To Hien Thanh (the first one, can have a line), 112 Hong Bang, and inside Gold Coast Mall (same building as Lotte Mart). You can reportedly bring in a banh mi bought elsewhere. It can be busy and loud, and cash is easier.","CCCP Coffee Nha Trang",
@@ -505,7 +537,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </ul></section>
   <section class="card"><h3>{t("음료와 디저트","Drinks and desserts")}</h3>
   <ul class="eats">
-    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-cccp-coffee","CCCP 커피","CCCP Coffee"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
+    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-cccp-coffee","CCCP 커피","CCCP Coffee"),("p-ola-cafe","올라 카페","Ola Cafe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
     <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
     <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
     <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
@@ -566,6 +598,9 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <section class="card idea"><h3>{t("스파·마사지","Spa and massage")}</h3>
     <div class="meta"><span class="chip">{t("2~3시간","2 to 3 hours")}</span><span class="chip">{t("나눠서","Small groups")}</span></div>
     <p>{t("리조트 Ô Spa, 가까운 오션스파 깜란, 시내 센스파. 시내 스파가 리조트의 절반 이하 가격입니다.","Ô Spa at the resort, Ocean Spa Cam Ranh nearby, or Sen Spa in the city. City spas cost less than half the resort price.")}</p></section>
+  <section class="card idea"><h3>{t("시내 네일·헤드스파와 카페","Nails, head spa and a cafe in the city")}</h3>
+    <div class="meta"><span class="chip">{t("반나절","Half day")}</span><span class="chip">{t("나눠서","Small groups")}</span><span class="chip">{t("아이들","Kids")}</span></div>
+    <p>{t("아이들이 코코네일앤스파에서 네일을 받는 동안 어른들은 옆에서 발마사지. 끝나고 올라 카페나 카피바라 카페에 들릅니다. 헤드스파는 스파럭스 라이트나 갈리나 호텔 스파, 남자들은 그린 이발소.","The kids get their nails done at Coco Nail &amp; Spa while the adults have a foot massage alongside, then stop at Ola Cafe or Capybara Cafe. For a head spa, Spa Lux Lite or Galina Hotel Spa; for the men, Green Barbershop.")}</p></section>
   <section class="card idea"><h3>{t("리조트 근처 해산물 저녁","Seafood dinner near the resort")}</h3>
     <div class="meta"><span class="chip">{t("저녁","Evening")}</span><span class="chip">{t("차로 10~20분","10 to 20 min by car")}</span></div>
     <p>{t("몽억, 쏨비엔, 타오티엔. 픽업해 주는 곳이 많아 시내까지 안 나가도 됩니다. 타오티엔은 옆에 마트가 있어 장보기와 묶기 좋습니다.","Mong Uoc, Xom Bien, Thao Thien. Many offer pickup, so no trip into the city is needed. Thao Thien has a mart next door, handy for groceries.")}</p></section>
@@ -601,7 +636,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <button type="button" data-f="food" aria-pressed="false">{t("식당","Meals")}</button>
   <button type="button" data-f="snack" aria-pressed="false">{t("간식·카페","Snacks, cafes")}</button>
   <button type="button" data-f="see" aria-pressed="false">{t("구경·놀이","Sights, fun")}</button>
-  <button type="button" data-f="spa" aria-pressed="false">{t("온천·스파","Mud bath, spa")}</button>
+  <button type="button" data-f="spa" aria-pressed="false">{t("온천·스파·네일","Mud bath, spa, nails")}</button>
   <button type="button" data-f="shop" aria-pressed="false">{t("쇼핑","Shopping")}</button>
 </div>
 <p class="fcount" id="fcount" aria-live="polite"></p>
