@@ -598,9 +598,6 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <section class="card idea"><h3>{t("스파·마사지","Spa and massage")}</h3>
     <div class="meta"><span class="chip">{t("2~3시간","2 to 3 hours")}</span><span class="chip">{t("나눠서","Small groups")}</span></div>
     <p>{t("리조트 Ô Spa, 가까운 오션스파 깜란, 시내 센스파. 시내 스파가 리조트의 절반 이하 가격입니다.","Ô Spa at the resort, Ocean Spa Cam Ranh nearby, or Sen Spa in the city. City spas cost less than half the resort price.")}</p></section>
-  <section class="card idea"><h3>{t("시내 네일·헤드스파와 카페","Nails, head spa and a cafe in the city")}</h3>
-    <div class="meta"><span class="chip">{t("반나절","Half day")}</span><span class="chip">{t("나눠서","Small groups")}</span><span class="chip">{t("아이들","Kids")}</span></div>
-    <p>{t("아이들이 코코네일앤스파에서 네일을 받는 동안 어른들은 옆에서 발마사지. 끝나고 올라 카페나 카피바라 카페에 들릅니다. 헤드스파는 스파럭스 라이트나 갈리나 호텔 스파, 남자들은 그린 이발소.","The kids get their nails done at Coco Nail &amp; Spa while the adults have a foot massage alongside, then stop at Ola Cafe or Capybara Cafe. For a head spa, Spa Lux Lite or Galina Hotel Spa; for the men, Green Barbershop.")}</p></section>
   <section class="card idea"><h3>{t("리조트 근처 해산물 저녁","Seafood dinner near the resort")}</h3>
     <div class="meta"><span class="chip">{t("저녁","Evening")}</span><span class="chip">{t("차로 10~20분","10 to 20 min by car")}</span></div>
     <p>{t("몽억, 쏨비엔, 타오티엔. 픽업해 주는 곳이 많아 시내까지 안 나가도 됩니다. 타오티엔은 옆에 마트가 있어 장보기와 묶기 좋습니다.","Mong Uoc, Xom Bien, Thao Thien. Many offer pickup, so no trip into the city is needed. Thao Thien has a mart next door, handy for groceries.")}</p></section>
