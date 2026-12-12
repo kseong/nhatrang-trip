@@ -18,7 +18,7 @@ def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e i
 AREA={"숙소 근처·깜란":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
 EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆","네일":"💅","헤드스파":"🧖","이발소":"💈",
      "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒"}
-def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None):
+def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None,badge=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
     if menu: ex=f'<p class="menu"><b>{t("대표 메뉴","What to order")}</b><br>{t(*menu)}</p>'+ex
     href=link or gmap(q); lab=linklab or MAPBTN
@@ -28,10 +28,13 @@ def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=
     btns=(f'<a class="btn" href="{gmap(q)}" target="_blank" rel="noopener">{t("지도·사진 (구글맵)","Map and photos (Google Maps)")}</a>') if (q and not link) else f'<a class="btn" href="{href}" target="_blank" rel="noopener">{lab}</a>'
     ph=f'<a class="btn alt" href="{photo}" target="_blank" rel="noopener">{t("사진 보기","See a photo")}</a>' if photo else ''
     vnh=f'<p class="vnname" lang="vi">{vn}</p>' if vn else ''
+    bdg=f'<p class="bib"><span>{t(*badge)}</span></p>' if badge else ''
     if price: ex=ex+f'<p class="price"><b>{t("가격대","Price")}</b> {t(*price)}</p>'
     typ,area=tagk.split(' · ')
-    return f'''<article class="card place" id="{pid}" data-c="{cat}" data-a="{AREA[area]}"><span class="tag"><span aria-hidden="true">{EMO[typ]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
+    return f'''<article class="card place" id="{pid}" data-c="{cat}" data-a="{AREA[area]}"><span class="tag"><span aria-hidden="true">{EMO[typ]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{bdg}{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
 
+# 미슐랭 가이드 베트남(2026)은 하노이·호치민·다낭만. 나트랑은 아직 미슐랭 도시가 아니다 → 아래 #michelin 주석
+BIB=("🍽️ 미슐랭은 아직, 줄은 이미*","🍽️ No Michelin yet, but already a queue*")
 places=[
  place("see","성당 · 시내","Church · City","나트랑 대성당","Nha Trang Cathedral",
   "1934년에 지은 화강암 고딕 성당. 언덕 위에 있어 계단을 조금 오릅니다. 미사 중에는 내부 관람이 제한됩니다.",
@@ -147,18 +150,18 @@ places=[
  place("food","넴느엉 · 시내","Nem nuong · City","넴느엉 당반꾸옌","Nem Nuong Dang Van Quyen",
   "나트랑 대표 음식 넴느엉 전문점. 숯불 돼지고기를 채소와 함께 라이스페이퍼에 싸 먹습니다.",
   "The go-to place for nem nuong, Nha Trang's signature dish: charcoal-grilled pork rolled in rice paper with herbs.","Nem Nuong Dang Van Quyen Nha Trang",vn="Nem nướng Đặng Văn Quyên",
-  menu=("넴느엉 세트","Nem nuong set"),price=("세트 5만~13만 동","Sets 50,000 to 130,000 dong")),
+  badge=BIB,menu=("넴느엉 세트","Nem nuong set"),price=("세트 5만~13만 동","Sets 50,000 to 130,000 dong")),
  place("food","어묵 국수 · 시내","Fish-cake noodles · City","분짜까 응우옌로안","Bun Ca Nguyen Loan",
   "아침에 먹는 생선어묵 국수. 국물이 담백합니다.",
   "Fish-cake noodle soup for breakfast, with a light broth.","Bun Ca Nguyen Loan Nha Trang",vn="Bún cá Nguyên Loan",
-  menu=("분짜까 (생선어묵 국수)","Bun cha ca (fish-cake noodle soup)"),price=("한 그릇 3.5만~4.5만 동","35,000 to 45,000 dong a bowl")),
+  badge=BIB,menu=("분짜까 (생선어묵 국수)","Bun cha ca (fish-cake noodle soup)"),price=("한 그릇 3.5만~4.5만 동","35,000 to 45,000 dong a bowl")),
  place("food","어묵 국수 · 시내","Fish-cake noodles · City","하이까","Hai Ca",
   "현지 사람이 많은 오징어어묵·생선어묵 쌀국수 집. 국물이 시원하고 아침부터 밤까지 엽니다. 가까이에 2호점도 있습니다.",
   "A busy local spot for squid-cake and fish-cake noodle soup with a clean, light broth. Open from breakfast to late evening, with a second branch a short walk away.","Quán Bánh Canh Bún Cá Hai Cá Nha Trang",vn="Quán Bánh Canh - Bún Cá Hai Cá",
   menu=("오징어어묵 쌀국수 (분짜므억), 생선어묵 쌀국수","Squid-cake noodle soup (bun cha muc), fish-cake noodle soup"),price=("한 그릇 약 5만~6.5만 동 (약 3,000~3,500원)","About 50,000 to 65,000 dong a bowl (2 to 3 US dollars)")),
  place("food","쌀국수 · 시내","Pho · City","포한푹 (뚝배기 쌀국수)","Pho Hanh Phuc (clay-pot pho)",
   "나트랑에서 가장 유명한 뚝배기 쌀국수 집. 펄펄 끓는 뚝배기에 국물이 나오고, 면과 소고기는 따로 나와 샤부샤부처럼 넣어 먹습니다. 국물이 끝까지 뜨겁고 맑아 한국 사람 입맛에도 잘 맞아요. 숙주와 채소는 테이블에서 마음껏 덜어 먹습니다. 현금만 받습니다.",
-  "Nha Trang's best-known clay-pot pho. The broth comes boiling in a clay pot, with noodles and beef on the side to add yourself, like hot pot. The clear broth stays hot to the end. Bean sprouts and herbs are on the table. Cash only.","Phở Hạnh Phúc 19 Ngô Gia Tự Nha Trang",vn="Phở Hạnh Phúc",
+  "Nha Trang's best-known clay-pot pho. The broth comes boiling in a clay pot, with noodles and beef on the side to add yourself, like hot pot. The clear broth stays hot to the end. Bean sprouts and herbs are on the table. Cash only.","Phở Hạnh Phúc 19 Ngô Gia Tự Nha Trang",badge=BIB,vn="Phở Hạnh Phúc",
   menu=("뚝배기 쌀국수, 사태 추가 쌀국수","Clay-pot pho, or with extra beef shank"),price=("한 그릇 7.5만 동, 사태 추가 8.5만 동 (약 4,000~4,600원). 매일 06:00~21:00","75,000 dong a bowl, 85,000 with extra shank (about 3 US dollars). Daily 06:00 to 21:00")),
  place("snack","반미 · 시내","Banh mi · City","반미판","Banh Mi Phan",
   "여행자들이 많이 찾는 반미 가게. 포장해서 들고 먹기 좋습니다.",
@@ -557,6 +560,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("수제 맥주","Craft beer")}</b><br>{t("시내 해변의 루이지애나 브루하우스는 직접 만든 맥주와 피자, 해산물을 파는 곳입니다.","Louisiane Brewhouse on the city beach brews its own beer and serves pizza and seafood.")}</li>
   </ul></section>
 </div>
+<p class="michelin" id="michelin">{t("* 미슐랭 별은 어디에? 미슐랭 가이드 베트남(2026년판)은 하노이, 호치민, 다낭 세 도시만 다룹니다. 나트랑은 아직 미슐랭 도시가 아니어서 별도, 빕구르망도 없어요. 그래서 이 페이지의 기준은 '현지인이 줄 서는 집'입니다. 한 가지 메뉴로 승부하는 넴느엉 당반꾸옌, 분짜까 응우옌로안, 뚝배기 쌀국수 포한푹을 '우리 가족 빕구르망'으로 골랐어요.","* Where are the Michelin stars? The Michelin Guide Vietnam (2026) covers only Hanoi, Ho Chi Minh City and Da Nang. Nha Trang is not a Michelin city yet, so no stars and no Bib Gourmand. Our rule here is simple: where the locals queue. Three one-dish specialists, Nem Nuong Dang Van Quyen, Bun Ca Nguyen Loan and clay-pot pho at Pho Hanh Phuc, are our family's own Bib Gourmand.")}</p>
 
 <style>
 .fbox{{background:var(--surface);border-radius:16px;padding:12px 12px 4px;margin-bottom:12px}}
@@ -570,6 +574,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .vnname{{color:var(--muted);font-size:.9rem;margin-top:2px!important}}
 .price{{font-size:.95rem}}
 .place .tag{{font-size:.85rem;font-weight:600;color:var(--accent)}}
+.bib{{margin:6px 0 2px}}.bib>span{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}
+.michelin{{margin-top:12px;font-size:.92rem;color:var(--muted)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
 .ph img{{display:block;width:100%;height:auto;border-radius:10px}}

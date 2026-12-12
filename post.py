@@ -22,7 +22,7 @@ KO_EN_PLAN=[
  ("룸서비스","r-room"),("Room service","r-room"),("room service","r-room"),
  ("La Baia","r-food"),("Kitchen by the Sea","r-food"),
 ]
-EAT=[("콩카페","p-cong-caphe"),("Cong Caphe","p-cong-caphe"),("당반꾸옌","p-nem-nuong-dang-van-quyen"),("Dang Van Quyen","p-nem-nuong-dang-van-quyen"),
+EAT=[("포한푹","p-pho-hanh-phuc-clay-pot-pho"),("Pho Hanh Phuc","p-pho-hanh-phuc-clay-pot-pho"),("콩카페","p-cong-caphe"),("Cong Caphe","p-cong-caphe"),("당반꾸옌","p-nem-nuong-dang-van-quyen"),("Dang Van Quyen","p-nem-nuong-dang-van-quyen"),
  ("응우옌로안","p-bun-ca-nguyen-loan"),("Nguyen Loan","p-bun-ca-nguyen-loan"),("롯데마트","p-lotte-mart-gold-coast-mall"),("Lotte Mart","p-lotte-mart-gold-coast-mall")]
 SHOP=[("롯데마트 (골드코스트몰)","p-lotte-mart-gold-coast-mall"),("Lotte Mart (Gold Coast Mall)","p-lotte-mart-gold-coast-mall"),("담시장","p-dam-market"),("Dam Market","p-dam-market"),("야시장","p-nha-trang-night-market"),("Night market","p-nha-trang-night-market")]
 def linkify(seg,terms):
