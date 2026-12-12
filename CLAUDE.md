@@ -9,7 +9,6 @@
 
 - `gen.py` 가 유일한 원본이다. `site/index.html` 은 결과물이므로 직접 고치지 않는다.
 - `gen.py` 끝에서 `post.py` 를 실행한다 (페이지 내 링크 걸기, 이모지, 떠 있는 메뉴 버튼, 섹션 접기).
-- 그다음 `chat.py` 를 실행한다: "💬 물어보기" AI 챗봇 대화창을 넣고, 페이지 본문(한국어)을 `worker/knowledge.txt` 로 뽑는다 (챗봇이 아는 내용, 공개 사이트에는 안 올라감).
 - `site/` 폴더가 배포 대상이다. 파일 하나로 된 정적 페이지, 서버 없음.
 
 ## 배포 (Kiae 에게 묻지 않고 알아서 한다)
@@ -59,23 +58,9 @@ Kiae 가 인스타그램 스크린샷이나 메모를 주면: 가게 이름과 �
 - noindex 넣음. 남의 사진은 올리지 않는다 (예전 사진 3장은 로컬에만 있음). 사진을 넣으려면 Kiae 가 직접 찍은 사진만.
 - 공개 저장소이므로 이 파일과 코드에 회사·업무 계정 정보, 결제 정보를 쓰지 않는다.
 
-## 물어보기 챗봇 (2026-12-12)
-
-- **지금은 페이지에 넣지 않음** (Kiae: "아직 배포하지 말자"). `chat.py` 의 `SHOW_ASK` 로 켠다. 켜기 전에 Kiae 에게 확인.
-- 페이지 왼쪽 아래 "💬 물어보기" → Cloudflare Worker(`worker/`, 이름 `nhatrang-ask`) → Claude API. API 키는 Worker 비밀값에만 있다.
-- 챗봇은 페이지에 적힌 내용만 안다 (배포할 때 만든 `worker/knowledge.txt`).
-- Worker 배포(`.github/workflows/worker.yml`)는 지금 손으로만 실행한다. 켤 때 push 트리거와 auto-merge 의 실행 줄을 다시 넣는다.
-- 쓰려면 가족 암호가 필요하다 (`FAMILY_CODE`). 처음 한 번 넣으면 폰에 저장된다 (`nt-ask-code`).
-- GitHub 비밀값 4개: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ANTHROPIC_API_KEY`, `FAMILY_CODE`. 없으면 worker 배포는 건너뛴다.
-- 로컬 시험 (Kiae 랩탑, Claude 가 실행):
-  1. `worker/.dev.vars` 파일에 `ANTHROPIC_API_KEY=...` 와 `FAMILY_CODE=...` 두 줄 (git 에 안 올라감)
-  2. `cd worker && npm install && npx wrangler dev` → http://localhost:8787
-  3. 다른 창에서 `NT_SHOW_ASK=1 NT_ASK_URL=http://localhost:8787 python3 gen.py && python3 -m http.server 8000 -d site`
-  4. 브라우저에서 http://localhost:8000 열기 (file:// 로 열면 서버가 막는다)
-  - 시험 후 그냥 `python3 gen.py` 로 다시 빌드해 두기.
-- Worker 주소는 `chat.py` 의 `ASK_URL`. 비어 있으면 대화창에 "준비 중"이 나온다. 첫 배포 뒤 Actions 기록의 `WORKER_URL=` 을 보고 넣는다.
-
 ## 아직 안 정해진 것
+
+- AI 챗봇 "물어보기": 2026-12-12 만들었다가 Kiae 가 "일이 커질 것 같다"며 지움. 다시 꺼내지 않는다 (필요하면 git 기록에 있음).
 
 - "제안하기" 버튼 (가족이 Kiae 에게 의견 보내기): 호스팅에 따라 Google Form 링크나 카카오톡 링크로.
 - "가고 싶어요" 숫자 세기: 서버가 없어 불가. 대안은 카카오톡 투표나 구글맵 공유 목록.
