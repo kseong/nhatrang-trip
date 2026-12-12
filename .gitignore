@@ -1,0 +1,7 @@
+# 남의 사진 (공개 주소에는 올리지 않음)
+private-img/
+# 로컬 작업 메모 (회사 정보 포함)
+CLAUDE.md
+.claude/
+__pycache__/
+.DS_Store
