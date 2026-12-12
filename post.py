@@ -2,6 +2,8 @@ import re
 KO_EN_PLAN=[
  ("나트랑 대성당","p-nha-trang-cathedral"),("대성당","p-nha-trang-cathedral"),("Nha Trang Cathedral","p-nha-trang-cathedral"),("cathedral","p-nha-trang-cathedral"),
  ("담시장","p-dam-market"),("Dam Market","p-dam-market"),
+ ("코코네일앤스파","p-coco-nail-spa"),("Coco Nail &amp; Spa","p-coco-nail-spa"),("올라 카페","p-ola-cafe"),("Ola Cafe","p-ola-cafe"),("카피바라 카페","p-capybara-cafe"),("Capybara Cafe","p-capybara-cafe"),
+ ("스파럭스 라이트","p-spa-lux-lite"),("Spa Lux Lite","p-spa-lux-lite"),("갈리나 호텔 스파","p-galina-hotel-spa"),("Galina Hotel Spa","p-galina-hotel-spa"),("그린 이발소","p-green-barbershop"),("Green Barbershop","p-green-barbershop"),
  ("롯데마트","p-lotte-mart-gold-coast-mall"),("Lotte Mart","p-lotte-mart-gold-coast-mall"),
  ("야시장","p-nha-trang-night-market"),("night market","p-nha-trang-night-market"),
  ("포나가르 사원","p-po-nagar-cham-towers"),("Po Nagar towers","p-po-nagar-cham-towers"),
@@ -15,7 +17,7 @@ KO_EN_PLAN=[
  ("센스파","p-sen-spa"),("Sen Spa","p-sen-spa"),
  ("몽억","p-mong-uoc"),("Mong Uoc","p-mong-uoc"),("쏨비엔","p-xom-bien"),("Xom Bien","p-xom-bien"),("타오티엔","p-thao-thien"),("Thao Thien","p-thao-thien"),
  ("분짜까","eat"),("Bun cha ca","eat"),("넴느엉","eat"),("nem nuong","eat"),("반깐","eat"),("banh can","eat"),
- ("할 것 목록","ideas"),("list of things to do","ideas"),
+ ("쉬는 날 아이디어","ideas"),("rest-day ideas","ideas"),
  ("쿠킹클래스","r-todo"),("Cooking class","r-todo"),("해변 요가","r-todo"),("beach yoga","r-todo"),("Ô Spa","r-todo"),("키즈클럽","r-todo"),("kids club","r-todo"),
  ("룸서비스","r-room"),("Room service","r-room"),("room service","r-room"),
  ("La Baia","r-food"),("Kitchen by the Sea","r-food"),
@@ -39,7 +41,8 @@ def section(page,a,b,terms):
     i=page.index(a); j=page.index(b,i)
     return page[:i]+linkify(page[i:j],terms)+page[j:]
 page=section(page,'<h2 id="plan">','<h2 id="resort">',KO_EN_PLAN)
-page=section(page,'<h2 id="eat">','<h2 id="places">',EAT)
+page=section(page,'<h2 id="ideas">','<h2 id="places">',KO_EN_PLAN)
+page=section(page,'<h2 id="eat">','<h2 id="ideas">',EAT)
 page=section(page,'<h2 id="shop">','<h2 id="tips">',SHOP)
 ids=set(re.findall(r'id="([^"]+)"',page))
 missing=sorted(set(re.findall(r'href="#([^"]+)"',page))-ids)
@@ -66,9 +69,12 @@ _sheet=('<div class="shade" id="shade" hidden></div>'
  '<button type="button" data-theme-btn="light" aria-pressed="false"><span class="ko" lang="ko">밝게</span><span class="en" lang="en">Light</span></button>'
  '<button type="button" data-theme-btn="dark" aria-pressed="false"><span class="ko" lang="ko">어둡게</span><span class="en" lang="en">Dark</span></button>'
  '</div></div></div>'
+ '<a class="upbtn" id="upBtn" href="#" hidden aria-label="맨 위로 Back to top"><span aria-hidden="true">↑</span><span class="ko" lang="ko">맨 위로</span><span class="en" lang="en">Top</span></a>'
  '<a class="totop" id="menuBtn" href="#menu" aria-expanded="false"><span class="mopen"><span class="ko" lang="ko">☰ 목차</span><span class="en" lang="en">☰ Menu</span></span><span class="mclose"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></span></a>')
 page=page.replace(_btn_old,_sheet)
 _css="""#menuBtn{z-index:9}
+.upbtn{position:fixed;right:14px;bottom:78px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.upbtn[hidden]{display:none}
 .totop .mclose,.totop[aria-expanded="true"] .mopen{display:none}
 .totop[aria-expanded="true"] .mclose{display:inline}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:7}
@@ -83,8 +89,12 @@ page=page.replace('</style>\n</head>',_css+'</style>\n</head>',1)
 assert _css in page
 _js="""
   var mb=document.getElementById('menuBtn'),sh=document.getElementById('sheet'),sd=document.getElementById('shade');
-  function menu(open){sh.hidden=!open;sd.hidden=!open;mb.setAttribute('aria-expanded',open?'true':'false');}
+  function menu(open){sh.hidden=!open;sd.hidden=!open;mb.setAttribute('aria-expanded',open?'true':'false');if(typeof upShow==='function')upShow();}
   mb.addEventListener('click',function(e){e.preventDefault();menu(sh.hidden);});
+  var ub=document.getElementById('upBtn');
+  function upShow(){ub.hidden=window.scrollY<600||!sh.hidden;}
+  window.addEventListener('scroll',upShow,{passive:true});upShow();
+  ub.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});if(location.hash)history.replaceState(null,'',location.pathname+location.search);});
   sd.addEventListener('click',function(){menu(false);});
   sh.addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false);});
