@@ -66,9 +66,12 @@ _sheet=('<div class="shade" id="shade" hidden></div>'
  '<button type="button" data-theme-btn="light" aria-pressed="false"><span class="ko" lang="ko">밝게</span><span class="en" lang="en">Light</span></button>'
  '<button type="button" data-theme-btn="dark" aria-pressed="false"><span class="ko" lang="ko">어둡게</span><span class="en" lang="en">Dark</span></button>'
  '</div></div></div>'
+ '<a class="upbtn" id="upBtn" href="#" hidden aria-label="맨 위로 Back to top"><span aria-hidden="true">↑</span><span class="ko" lang="ko">맨 위로</span><span class="en" lang="en">Top</span></a>'
  '<a class="totop" id="menuBtn" href="#menu" aria-expanded="false"><span class="mopen"><span class="ko" lang="ko">☰ 목차</span><span class="en" lang="en">☰ Menu</span></span><span class="mclose"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></span></a>')
 page=page.replace(_btn_old,_sheet)
 _css="""#menuBtn{z-index:9}
+.upbtn{position:fixed;right:14px;bottom:78px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.upbtn[hidden]{display:none}
 .totop .mclose,.totop[aria-expanded="true"] .mopen{display:none}
 .totop[aria-expanded="true"] .mclose{display:inline}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:7}
@@ -83,8 +86,12 @@ page=page.replace('</style>\n</head>',_css+'</style>\n</head>',1)
 assert _css in page
 _js="""
   var mb=document.getElementById('menuBtn'),sh=document.getElementById('sheet'),sd=document.getElementById('shade');
-  function menu(open){sh.hidden=!open;sd.hidden=!open;mb.setAttribute('aria-expanded',open?'true':'false');}
+  function menu(open){sh.hidden=!open;sd.hidden=!open;mb.setAttribute('aria-expanded',open?'true':'false');if(typeof upShow==='function')upShow();}
   mb.addEventListener('click',function(e){e.preventDefault();menu(sh.hidden);});
+  var ub=document.getElementById('upBtn');
+  function upShow(){ub.hidden=window.scrollY<600||!sh.hidden;}
+  window.addEventListener('scroll',upShow,{passive:true});upShow();
+  ub.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});if(location.hash)history.replaceState(null,'',location.pathname+location.search);});
   sd.addEventListener('click',function(){menu(false);});
   sh.addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false);});
