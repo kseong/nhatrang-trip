@@ -159,36 +159,36 @@ page=f'''<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow">
 <title>나트랑 가족여행 안내</title>
 <meta name="claude:search" content="2026년 12월 나트랑 가족여행 안내 페이지. 한국어와 영어로 볼 수 있다. 항공편, 공항 픽업, 리조트 정보, 날짜별 일정, 갈 곳과 식당 목록을 휴대폰에서 큰 글씨로 보고 장소마다 구글맵으로 연다. Nha Trang family trip guide, travel itinerary, trip planner.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 한 줄 계획: 한 손으로 넘겨 보는 좁은 세로 칼럼, 큰 글씨와 큰 버튼. 바다색 잉크 + 사탕수수 초록(Mia = 사탕수수). 상태는 색 알약으로. */
-:root{{--bg:#eef3f1;--surface:#fff;--ink:#0e2a27;--muted:#4b5f5b;--line:#cbd8d4;--accent:#0a665b;--accent-soft:#dcefeb;--ok:#17703a;--ok-bg:#e0f3e6;--plan:#1b569b;--plan-bg:#e1ecf9;--idea:#4f5762;--idea-bg:#e9ecef;--open:#8a5000;--open-bg:#fdeed0;--display:"Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--fs:18px}}
-@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{color-scheme:dark;--bg:#0c1917;--surface:#142522;--ink:#e9f2ef;--muted:#a6bbb6;--line:#2b4a45;--accent:#66d6c5;--accent-soft:#17352f;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f}}}}
-:root[data-theme="dark"]{{color-scheme:dark;--bg:#0c1917;--surface:#142522;--ink:#e9f2ef;--muted:#a6bbb6;--line:#2b4a45;--accent:#66d6c5;--accent-soft:#17352f;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f}}
-:root.big{{--fs:22px}}
+:root{{--bg:#ffffff;--surface:#f2f8fa;--ink:#10222b;--muted:#566a72;--line:#e1eaee;--accent:#0b6e8a;--accent-soft:#e4f2f6;--on:#ffffff;--hot:#b8432a;--hot-bg:#ffe9e2;--ok:#1f7a4a;--ok-bg:#dff3e8;--plan:#1b5fa8;--plan-bg:#e3eefb;--idea:#4f5a63;--idea-bg:#e9eef1;--open:#8a5000;--open-bg:#fdefd6;--display:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--body:var(--display);--fs:16px}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{color-scheme:dark;--bg:#0b171c;--surface:#13252c;--ink:#e6f0f3;--muted:#9fb3ba;--line:#22383f;--accent:#5cc4e0;--accent-soft:#143440;--on:#06222b;--hot:#ffab94;--hot-bg:#3d221b;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f}}}}
+:root[data-theme="dark"]{{color-scheme:dark;--bg:#0b171c;--surface:#13252c;--ink:#e6f0f3;--muted:#9fb3ba;--line:#22383f;--accent:#5cc4e0;--accent-soft:#143440;--on:#06222b;--hot:#ffab94;--hot-bg:#3d221b;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f}}
+:root.big{{--fs:19px}}
 :root.en .ko,:root:not(.en) .en{{display:none}}
 *{{box-sizing:border-box}}
 html{{font-size:var(--fs);scroll-behavior:smooth;scroll-padding-top:12px}}
-body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}}
+body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;letter-spacing:-.01em;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}}
 main,header.top{{max-width:580px;margin:0 auto;padding:0 16px}}
-h1,h2{{font-family:var(--display);text-wrap:balance;margin:0}}
+h1,h2{{font-family:var(--display);font-weight:600;letter-spacing:-.03em;text-wrap:balance;margin:0}}
 h2{{font-size:1.5rem;margin:2.4rem 0 .8rem}}
-h3{{font-size:1.08rem;margin:0}}
+h3{{font-size:1.05rem;font-weight:600;margin:0}}
 p{{margin:0}}
 a{{color:var(--accent)}}
 a.in{{font-weight:600;text-underline-offset:3px}}
 .card:target{{outline:3px solid var(--accent);outline-offset:2px}}
 a:focus-visible,button:focus-visible{{outline:3px solid var(--accent);outline-offset:2px}}
-.card{{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}}
+.card{{background:var(--surface);border:0;border-radius:16px;padding:16px}}
 .stack{{display:flex;flex-direction:column;gap:12px}}
 .muted{{color:var(--muted);font-size:.92rem}}
-.pill{{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}}
+.pill{{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}}
 .pill.ok{{color:var(--ok);background:var(--ok-bg)}}.pill.plan{{color:var(--plan);background:var(--plan-bg)}}.pill.idea,.pill.free{{color:var(--idea);background:var(--idea-bg)}}.pill.open{{color:var(--open);background:var(--open-bg)}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}}
 .stackbtns{{display:flex;flex-direction:column;gap:8px;margin-top:14px}}
 .btn.alt{{background:var(--accent-soft);color:var(--accent)}}
-.btn{{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--surface);font-weight:700;font-size:.95rem;text-decoration:none;border:0;font-family:inherit;cursor:pointer}}
+.btn{{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;font-size:.95rem;text-decoration:none;border:0;font-family:inherit;cursor:pointer}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}html{{scroll-behavior:auto}}}}
 </style>
 </head>
@@ -196,26 +196,25 @@ a:focus-visible,button:focus-visible{{outline:3px solid var(--accent);outline-of
 
 <style>
 .bar{{max-width:580px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}}
-.seg{{display:inline-flex;border:2px solid var(--accent);border-radius:12px;overflow:hidden}}
-.seg button,.ghost{{min-height:48px;padding:0 16px;border:0;background:var(--surface);color:var(--accent);font:700 1rem var(--body);cursor:pointer}}
-.seg button[aria-pressed="true"]{{background:var(--accent);color:var(--surface)}}
-.ghost{{border:2px solid var(--accent);border-radius:12px}}
+.seg{{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border-radius:14px}}
+.seg button,.ghost{{min-height:44px;padding:0 14px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:600 .92rem var(--body);cursor:pointer}}
+.seg button[aria-pressed="true"]{{background:var(--bg);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}}
+.ghost{{min-height:50px;background:var(--surface);color:var(--accent);border-radius:14px}}.ghost[aria-pressed="true"]{{background:var(--accent);color:var(--on)}}
 header.top{{padding-top:18px}}
-.top .kicker{{font-size:.9rem;font-weight:700;color:var(--accent)}}
-.top h1{{font-size:2rem;line-height:1.25;margin:.2rem 0 .3rem}}
-.honor{{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--accent);margin-bottom:.6rem}}
-#dday{{display:block;font-weight:700;margin-top:10px;min-height:1.6em}}
-nav.tabs{{background:var(--bg);border-bottom:1px solid var(--line);margin-top:10px}}
-nav.tabs div{{max-width:580px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 14px}}
-.totop{{position:fixed;right:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--surface);font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}}
-nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}}
+.top .kicker{{font-size:.88rem;font-weight:600;color:var(--accent)}}
+.top h1{{font-size:1.9rem;line-height:1.25;margin:.25rem 0 .4rem}}
+.honor{{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--accent);margin-bottom:.6rem}}
+#dday{{display:inline-block;font-weight:600;font-size:.9rem;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}#dday:empty{{display:none}}
+nav.tabs{{background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}}
+nav.tabs div{{max-width:580px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 16px 16px}}
+.totop{{position:fixed;right:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(11,110,138,.3)}}
+nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 6px;line-height:1.25;border-radius:12px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem}}
 </style>
 <div class="bar">
   <div class="seg" role="group" aria-label="언어 Language">
     <button type="button" id="langKo" aria-pressed="true" lang="ko">한국어</button>
     <button type="button" id="langEn" aria-pressed="false" lang="en">English</button>
   </div>
-  <button class="ghost" id="bigBtn" type="button" aria-pressed="false">{t("글자 크게","Larger text")}</button>
 </div>
 <header class="top">
   <p class="kicker">{t("2026.12.23 수 ~ 12.30 수 · 7박","Wed Dec 23 to Wed Dec 30, 2026 · 7 nights")}</p>
@@ -232,13 +231,13 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
 
 <style>
 .flight{{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:10px}}
-.flight .t{{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}}
+.flight .t{{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}}
 .flight .mid{{text-align:center;color:var(--muted);font-size:.82rem}}
 .flight .mid::before{{content:"";display:block;width:48px;height:2px;background:var(--line);margin:0 auto 4px}}
 .flight .r{{text-align:right}}
 .head{{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}}
 .kv{{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}}
-.kv dt{{color:var(--muted);font-size:.88rem;font-weight:700}}.kv dd{{margin:0}}
+.kv dt{{color:var(--muted);font-size:.88rem;font-weight:600}}.kv dd{{margin:0}}
 .note{{border-left:5px solid var(--open);background:var(--open-bg);border-radius:8px;padding:12px 14px}}
 </style>
 <h2 id="summary">{t("한눈에 보기","Overview")}</h2>
@@ -302,7 +301,7 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
 .map .pin{{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}}.map .pin.us{{fill:var(--open)}}
 .map .ink{{fill:none;stroke:var(--ink);stroke-width:2}}
 .map .lb{{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}}
-.map .lb.big{{font-size:15px;font-weight:700}}.map .lb.sub{{font-size:11.5px;font-weight:500;fill:var(--muted)}}
+.map .lb.big{{font-size:15px;font-weight:600}}.map .lb.sub{{font-size:11.5px;font-weight:500;fill:var(--muted)}}
 </style>
 <h2 id="where">{t("위치 감 잡기","Where things are")}</h2>
 <section class="card">
@@ -353,7 +352,7 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
 <style>
 .day{{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}}
 .day:first-child{{border-top:0;padding-top:0}}.day:last-child{{padding-bottom:0}}
-.day .d{{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;font-size:1.1rem}}
+.day .d{{font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;font-size:1.1rem}}
 .day .d small{{display:block;font-weight:500;color:var(--muted);font-size:.88rem}}
 .day ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}}
 .day li{{display:flex;flex-direction:column;gap:3px;align-items:flex-start}}
@@ -367,7 +366,7 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
 <style>
 .idea h3{{margin-bottom:4px}}
 .idea .meta{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}}
-.chip{{font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}}
+.chip{{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}}
 </style>
 <h2 id="ideas">{t("할 것 목록","Things we could do")}</h2>
 <p class="muted" style="margin-bottom:10px">{t("12/26(토), 12/28(월), 12/29(화)는 정해진 일정이 없는 날입니다. 리조트에서 쉬어도 되고, 하고 싶은 것이 있으면 아래에서 고르세요. 밑줄 친 글자를 누르면 장소 설명으로 이동합니다.","Dec 26 (Sat), Dec 28 (Mon) and Dec 29 (Tue) have nothing fixed. Resting at the resort is fine, or pick something below. Tap any underlined word to jump to that place.")}</p>
@@ -406,7 +405,7 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
 .rate{{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}}
 .rate th,.rate td{{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}}
 .rate th{{font-size:.85rem;color:var(--muted)}}
-.rate td:first-child,.rate th:first-child{{text-align:left;font-weight:700}}
+.rate td:first-child,.rate th:first-child{{text-align:left;font-weight:600}}
 </style>
 <h2 id="resort">{t("리조트 안에서","At the resort")}</h2>
 <div class="stack">
@@ -502,11 +501,11 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
 
 <style>
 .filters{{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}}
-.filters button{{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 .95rem var(--body);cursor:pointer}}
-.filters button[aria-pressed="true"]{{background:var(--accent);border-color:var(--accent);color:var(--surface)}}
+.filters button{{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem var(--body);cursor:pointer}}
+.filters button[aria-pressed="true"]{{background:var(--accent);border-color:var(--accent);color:var(--on)}}
 .vnname{{color:var(--muted);font-size:.9rem;margin-top:2px!important}}
 .price{{font-size:.95rem}}
-.place .tag{{font-size:.85rem;font-weight:700;color:var(--accent)}}
+.place .tag{{font-size:.85rem;font-weight:600;color:var(--accent)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
 .ph img{{display:block;width:100%;height:auto;border-radius:10px}}
@@ -622,11 +621,15 @@ nav.tabs a{{min-height:46px;display:inline-flex;align-items:center;padding:0 16p
     }}catch(x){{}}
   }}
   var saved=get('nt-lang');
-  setLang(saved||(((navigator.language||'ko').toLowerCase().indexOf('ko')===0)?'ko':'en'));
+  setLang(saved||'ko');
   if(get('nt-big')==='1')setBig(true);
   ko.addEventListener('click',function(){{setLang('ko');set('nt-lang','ko');}});
   en.addEventListener('click',function(){{setLang('en');set('nt-lang','en');}});
   big.addEventListener('click',function(){{var on=!root.classList.contains('big');setBig(on);set('nt-big',on?'1':'0');}});
+  var tb=document.querySelectorAll('[data-theme-btn]');
+  function setTheme(v){{if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else{{v='auto';root.removeAttribute('data-theme');}}tb.forEach(function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-theme-btn')===v?'true':'false');}});}}
+  setTheme(get('nt-theme'));
+  tb.forEach(function(b){{b.addEventListener('click',function(){{var v=b.getAttribute('data-theme-btn');setTheme(v);set('nt-theme',v);}});}});
   document.querySelectorAll('.check input').forEach(function(c){{
     if(get('nt-'+c.id)==='1')c.checked=true;
     c.addEventListener('change',function(){{set('nt-'+c.id,c.checked?'1':'0');}});

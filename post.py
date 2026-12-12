@@ -48,9 +48,7 @@ assert not missing,missing
 EMOJI={"summary":"✈️","prep":"✅","plan":"📅","ideas":"💡","resort":"🏝️","where":"🗺️","eat":"🍜","places":"📍","shop":"🛍️","rate":"💱","tips":"🧭"}
 for _k,_e in EMOJI.items():
     page=page.replace(f'<h2 id="{_k}">',f'<h2 id="{_k}"><span aria-hidden="true">{_e}</span> ')
-    _a=f'<a href="#{_k}">'
-    assert page.count(_a)==1,_k
-    page=page.replace(_a,f'<a href="#{_k}"><span aria-hidden="true">{_e}</span>&nbsp;')
+    assert page.count(f'<a href="#{_k}">')==1,_k  # 바로가기에는 이모지를 붙이지 않음 (B 맑은 바다)
 page=page.replace('<section class="card" id="rate"><h3>','<section class="card" id="rate"><h3><span aria-hidden="true">💱</span> ')
 
 # --- floating menu sheet ---
@@ -58,7 +56,14 @@ _i=page.index('<nav class="tabs" id="menu"'); _j=page.index('</nav>',_i)
 _links=re.search(r'<div>(.*)</div>',page[_i:_j],flags=re.S).group(1).strip()
 _btn_old=re.search(r'<a class="totop" href="#menu">.*?</a>',page,flags=re.S).group(0)
 _sheet=('<div class="shade" id="shade" hidden></div>'
- '<div class="sheet" id="sheet" hidden role="dialog" aria-label="목차 Menu"><div class="sheetgrid">'+_links+'</div></div>'
+ '<div class="sheet" id="sheet" hidden role="dialog" aria-label="목차 Menu"><div class="sheetgrid">'+_links+'</div>'
+ '<div class="sheetset">'
+ '<button class="ghost" id="bigBtn" type="button" aria-pressed="false"><span class="ko" lang="ko">글자 크게</span><span class="en" lang="en">Larger text</span></button>'
+ '<div class="seg" role="group" aria-label="화면 Display">'
+ '<button type="button" data-theme-btn="auto" aria-pressed="true"><span class="ko" lang="ko">자동</span><span class="en" lang="en">Auto</span></button>'
+ '<button type="button" data-theme-btn="light" aria-pressed="false"><span class="ko" lang="ko">밝게</span><span class="en" lang="en">Light</span></button>'
+ '<button type="button" data-theme-btn="dark" aria-pressed="false"><span class="ko" lang="ko">어둡게</span><span class="en" lang="en">Dark</span></button>'
+ '</div></div></div>'
  '<a class="totop" id="menuBtn" href="#menu" aria-expanded="false"><span class="mopen"><span class="ko" lang="ko">☰ 목차</span><span class="en" lang="en">☰ Menu</span></span><span class="mclose"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></span></a>')
 page=page.replace(_btn_old,_sheet)
 _css="""#menuBtn{z-index:9}
@@ -67,8 +72,10 @@ _css="""#menuBtn{z-index:9}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:7}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:8;max-width:580px;margin:0 auto;background:var(--bg);border-radius:18px 18px 0 0;padding:18px 16px 86px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .sheetgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sheetgrid a{min-height:52px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.sheetgrid a{min-height:52px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}
 .shade[hidden],.sheet[hidden]{display:none}
+.sheetset{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sheetset .seg{background:var(--surface)}
 """
 page=page.replace('</style>\n</head>',_css+'</style>\n</head>',1)
 assert _css in page
@@ -99,11 +106,11 @@ page=page[:_a]+"".join(_out)+_foot+page[_b:]
 _css2="""details.sec{border-bottom:1px solid var(--line)}
 details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:6px 0}
 details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary h2{margin:0;font-size:1.4rem}
-details.sec>summary::after{content:"";flex:none;width:13px;height:13px;margin:0 12px 6px 0;border-right:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(45deg)}
+details.sec>summary h2{margin:0;font-size:1.3rem}
+details.sec>summary::after{content:"";flex:none;width:11px;height:11px;margin:0 12px 6px 0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
 details.sec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-6px}
 details.sec[open]{padding-bottom:22px}
-.allbtn{display:block;margin:14px auto 4px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:700 .9rem var(--body);cursor:pointer}
+.allbtn{display:block;margin:14px auto 4px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--surface);color:var(--muted);font:600 .88rem var(--body);cursor:pointer}
 """
 page=page.replace('</style>\n</head>',_css2+'</style>\n</head>',1)
 page=page.replace('<main>','<main>\n<button class="allbtn" id="allBtn" type="button" aria-pressed="false"><span class="ko" lang="ko">모두 펼치기 / 접기</span><span class="en" lang="en">Open all / close all</span></button>',1)

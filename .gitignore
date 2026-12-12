@@ -1,7 +1,9 @@
 # 남의 사진 (공개 주소에는 올리지 않음)
 private-img/
-# 로컬 작업 메모 (회사 정보 포함)
-CLAUDE.md
+# 이 컴퓨터 전용 메모
+CLAUDE.local.md
 .claude/
 __pycache__/
 .DS_Store
+# 빌드 결과물 (배포 때 GitHub 에서 다시 만든다)
+site/index.html
