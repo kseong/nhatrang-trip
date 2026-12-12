@@ -4,9 +4,8 @@
 # 비밀값이 아직 없으면 아무것도 하지 않고 끝난다.
 name: Deploy chat worker
 
+# 지금은 손으로만 실행 (Kiae 가 로컬에서 시험한 뒤 켜기로 함)
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

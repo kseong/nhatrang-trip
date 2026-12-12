@@ -61,10 +61,18 @@ Kiae 가 인스타그램 스크린샷이나 메모를 주면: 가게 이름과 �
 
 ## 물어보기 챗봇 (2026-12-12)
 
+- **지금은 페이지에 넣지 않음** (Kiae: "아직 배포하지 말자"). `chat.py` 의 `SHOW_ASK` 로 켠다. 켜기 전에 Kiae 에게 확인.
 - 페이지 왼쪽 아래 "💬 물어보기" → Cloudflare Worker(`worker/`, 이름 `nhatrang-ask`) → Claude API. API 키는 Worker 비밀값에만 있다.
-- 챗봇은 페이지에 적힌 내용만 안다. 내용을 고치면 다음 배포 때 챗봇도 같이 바뀐다 (`.github/workflows/worker.yml`, main 에 올라갈 때마다).
+- 챗봇은 페이지에 적힌 내용만 안다 (배포할 때 만든 `worker/knowledge.txt`).
+- Worker 배포(`.github/workflows/worker.yml`)는 지금 손으로만 실행한다. 켤 때 push 트리거와 auto-merge 의 실행 줄을 다시 넣는다.
 - 쓰려면 가족 암호가 필요하다 (`FAMILY_CODE`). 처음 한 번 넣으면 폰에 저장된다 (`nt-ask-code`).
 - GitHub 비밀값 4개: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ANTHROPIC_API_KEY`, `FAMILY_CODE`. 없으면 worker 배포는 건너뛴다.
+- 로컬 시험 (Kiae 랩탑, Claude 가 실행):
+  1. `worker/.dev.vars` 파일에 `ANTHROPIC_API_KEY=...` 와 `FAMILY_CODE=...` 두 줄 (git 에 안 올라감)
+  2. `cd worker && npm install && npx wrangler dev` → http://localhost:8787
+  3. 다른 창에서 `NT_SHOW_ASK=1 NT_ASK_URL=http://localhost:8787 python3 gen.py && python3 -m http.server 8000 -d site`
+  4. 브라우저에서 http://localhost:8000 열기 (file:// 로 열면 서버가 막는다)
+  - 시험 후 그냥 `python3 gen.py` 로 다시 빌드해 두기.
 - Worker 주소는 `chat.py` 의 `ASK_URL`. 비어 있으면 대화창에 "준비 중"이 나온다. 첫 배포 뒤 Actions 기록의 `WORKER_URL=` 을 보고 넣는다.
 
 ## 아직 안 정해진 것

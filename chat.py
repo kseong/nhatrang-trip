@@ -5,6 +5,8 @@ import html.parser as _hp, json as _json
 
 # Cloudflare Worker 주소. 비어 있으면 대화창에 "준비 중"이라고 나온다.
 ASK_URL = _os.environ.get("NT_ASK_URL", "")
+# 페이지에 대화창을 넣을지. Kiae 가 "아직 배포하지 말자" (2026-12-12) → 꺼 둠. 켤 때 True.
+SHOW_ASK = _os.environ.get("NT_SHOW_ASK") == "1"
 
 class _Text(_hp.HTMLParser):
     BLOCK = {"p", "li", "h1", "h2", "h3", "div", "section", "dt", "dd", "br", "tr", "summary", "details", "header", "label", "ul", "ol", "dl", "table"}
@@ -136,7 +138,8 @@ _js = """<script>
 </script>
 """ % _json.dumps(ASK_URL)
 
-assert page.count('<main>') == 1 and page.count('</body>') == 1
-page = page.replace('</style>\n</head>', _css + '</style>\n</head>', 1)
-page = page.replace('</body>', _ui + _js + '</body>', 1)
-assert 'id="askBtn"' in page and _css in page
+if SHOW_ASK:
+    assert page.count('<main>') == 1 and page.count('</body>') == 1
+    page = page.replace('</style>\n</head>', _css + '</style>\n</head>', 1)
+    page = page.replace('</body>', _ui + _js + '</body>', 1)
+    assert 'id="askBtn"' in page and _css in page
