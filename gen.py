@@ -171,6 +171,12 @@ places=[
 import re as _re2
 _rank={"see":0,"food":1,"snack":2,"spa":3,"shop":4}
 places.sort(key=lambda h:_rank[_re2.search(r'data-c="(\w+)',h).group(1)])
+# 홈 '갈 곳과 식당'에 보여 줄 골라 둔 곳 (영어 이름). 전체 목록은 '갈 곳 전체' 화면(#all)에 있다.
+PICKS=["Nha Trang Cathedral","Cu Hin Church","Po Nagar Cham Towers","100 Egg mud bath","Mong Uoc","Chuon Chuon Kim",
+       "Pho Hanh Phuc (clay-pot pho)","Nem Nuong Dang Van Quyen","Cong Caphe","Lotte Mart (Gold Coast Mall)"]
+def _pid(ne): return 'p-'+_re2.sub(r'[^a-z0-9]+','-',ne.lower()).strip('-')
+_byid={_re2.search(r'id="(p-[^"]+)"',h).group(1):h for h in places}
+picks=[_byid[_pid(ne)].replace('id="p-','id="h-',1).replace('class="card place"','class="card place pick"',1) for ne in PICKS]
 days=[
  day("12/23","수","Wed",[li("ok","21:25 깜란 공항 도착 → 리조트 버스 → 22:30쯤 리조트 도착, 체크인","21:25 land at Cam Ranh → resort bus → arrive at the resort around 22:30, check in"),
    li("idea","도착하면 룸서비스가 끝난 시간입니다. 기내식을 든든히 드시고 간식을 챙기세요.","Room service will be closed by the time we arrive. Eat well on the plane and bring snacks.")]),
@@ -532,6 +538,11 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 
 .two .btn{{margin-top:0;width:auto}}
 .place[hidden]{{display:none}}
+.allview{{display:none;max-width:580px;margin:0 auto;padding:0 16px}}
+:root.v-all .allview{{display:block}}
+:root.v-all header.top,:root.v-all nav.tabs,:root.v-all main{{display:none}}
+.avback{{margin:14px 0 4px!important}}.avback a{{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}}
+.avh{{font-size:1.5rem;margin:.2rem 0 .6rem}}
 </style>
 <h2 id="ideas">{t("쉬는 날 아이디어","Rest-day ideas")}</h2>
 <p class="muted" style="margin-bottom:10px">{t("12/26(토), 12/28(월), 12/29(화)는 정해진 일정이 없는 날입니다. 리조트에서 쉬어도 되고, 하고 싶은 것이 있으면 아래에서 고르세요. 밑줄 친 글자를 누르면 장소 설명으로 이동합니다.","Dec 26 (Sat), Dec 28 (Mon) and Dec 29 (Tue) have nothing fixed. Resting at the resort is fine, or pick something below. Tap any underlined word to jump to that place.")}</p>
@@ -573,31 +584,12 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .rate td:first-child,.rate th:first-child{{text-align:left;font-weight:600}}
 </style>
 <h2 id="places">{t("갈 곳과 식당","Places and food")}</h2>
+<p style="margin:0 0 8px">{t("골라 둔 곳이에요. 전체 목록은 맨 아래 버튼을 누르세요.","A short list of picks. The full list is behind the button at the bottom.")}</p>
 <p class="muted" style="margin-bottom:10px">{t("가격은 대략적인 참고치이고, 영업시간은 가기 전에 확인하세요. 버튼을 누르면 구글맵이 열리고, 장소 화면 맨 위의 사진을 누르면 사진을 더 볼 수 있습니다. 이름 아래 회색 글씨는 현지 이름이라 기사님께 보여 주면 됩니다.","Prices are rough guides, and please check opening hours before you go. The button opens Google Maps. Tap the picture at the top of the place screen to see more photos. The grey line under each name is the local name, handy to show a driver.")}</p>
-<div class="fbox">
-<p class="flab">{t("어디서","Where")}</p>
-<div class="filters" data-g="a" role="group" aria-label="어디서 Where">
-  <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
-  <button type="button" data-f="near" aria-pressed="false">{t("숙소 근처","Near resort")}</button>
-  <button type="button" data-f="city" aria-pressed="false">{t("시내","City")}</button>
-  <button type="button" data-f="north" aria-pressed="false">{t("시내 북쪽","North")}</button>
-  <button type="button" data-f="sea" aria-pressed="false">{t("섬·바다","Islands")}</button>
+<div class="stack">
+{"".join(picks)}
 </div>
-<p class="flab">{t("무엇","What")}</p>
-<div class="filters" data-g="c" role="group" aria-label="무엇 What">
-  <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
-  <button type="button" data-f="food" aria-pressed="false">{t("식당","Meals")}</button>
-  <button type="button" data-f="snack" aria-pressed="false">{t("간식·카페","Snacks, cafes")}</button>
-  <button type="button" data-f="see" aria-pressed="false">{t("구경·놀이","Sights, fun")}</button>
-  <button type="button" data-f="spa" aria-pressed="false">{t("온천·스파","Mud bath, spa")}</button>
-  <button type="button" data-f="shop" aria-pressed="false">{t("쇼핑","Shopping")}</button>
-</div>
-<p class="fcount" id="fcount" aria-live="polite"></p>
-</div>
-<p class="fempty" id="fempty" hidden>{t("고른 조건에 맞는 곳이 없어요. 다른 버튼을 눌러 보세요.","Nothing matches. Try another button.")}</p>
-<div class="stack" id="placeList">
-{"".join(places)}
-</div>
+<p style="margin:16px 0 0"><a class="btn" href="#all" style="width:100%">{t(f"갈 곳 전체 보기 ({len(places)}곳) · 지역·종류로 골라 보기",f"See all {len(places)} places · filter by area and type")}</a></p>
 
 <h2 id="shop">{t("쇼핑","Shopping")}</h2>
 <div class="stack">
@@ -672,6 +664,37 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <p class="muted" style="margin:0 0 90px;text-align:center">{t("2026.12.12 기준. 내용은 계속 업데이트됩니다. · 작성자 성기애","As of Dec 12, 2026. This page will keep being updated. · Written by Kiae Seong")}</p>
 </main>
 
+<div id="all" class="allview">
+<p class="avback"><a class="avb" href="#places">{t("← 안내 페이지로","← Back to the guide")}</a></p>
+<h2 class="avh">{t("갈 곳 전체","All places")}</h2>
+<p class="muted" style="margin-bottom:10px">{t("가격은 대략적인 참고치이고, 영업시간은 가기 전에 확인하세요. 버튼을 누르면 구글맵이 열립니다. 이름 아래 회색 글씨는 현지 이름이라 기사님께 보여 주면 됩니다.","Prices are rough guides; check opening hours before you go. The button opens Google Maps. The grey line under each name is the local name, handy to show a driver.")}</p>
+<div class="fbox">
+<p class="flab">{t("어디서","Where")}</p>
+<div class="filters" data-g="a" role="group" aria-label="어디서 Where">
+  <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
+  <button type="button" data-f="near" aria-pressed="false">{t("숙소 근처","Near resort")}</button>
+  <button type="button" data-f="city" aria-pressed="false">{t("시내","City")}</button>
+  <button type="button" data-f="north" aria-pressed="false">{t("시내 북쪽","North")}</button>
+  <button type="button" data-f="sea" aria-pressed="false">{t("섬·바다","Islands")}</button>
+</div>
+<p class="flab">{t("무엇","What")}</p>
+<div class="filters" data-g="c" role="group" aria-label="무엇 What">
+  <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
+  <button type="button" data-f="food" aria-pressed="false">{t("식당","Meals")}</button>
+  <button type="button" data-f="snack" aria-pressed="false">{t("간식·카페","Snacks, cafes")}</button>
+  <button type="button" data-f="see" aria-pressed="false">{t("구경·놀이","Sights, fun")}</button>
+  <button type="button" data-f="spa" aria-pressed="false">{t("온천·스파","Mud bath, spa")}</button>
+  <button type="button" data-f="shop" aria-pressed="false">{t("쇼핑","Shopping")}</button>
+</div>
+<p class="fcount" id="fcount" aria-live="polite"></p>
+</div>
+<p class="fempty" id="fempty" hidden>{t("고른 조건에 맞는 곳이 없어요. 다른 버튼을 눌러 보세요.","Nothing matches. Try another button.")}</p>
+<div class="stack" id="placeList">
+{"".join(places)}
+</div>
+<p style="margin:24px 0 90px"><a class="btn alt" href="#places" style="width:100%">{t("← 안내 페이지로","← Back to the guide")}</a></p>
+</div>
+
 <script>
 (function(){{
   var root=document.documentElement,big=document.getElementById('bigBtn'),ko=document.getElementById('langKo'),en=document.getElementById('langEn');
@@ -703,7 +726,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     if(get('nt-'+c.id)==='1')c.checked=true;
     c.addEventListener('change',function(){{set('nt-'+c.id,c.checked?'1':'0');}});
   }});
-  var fs=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('.place'),sel={{a:'all',c:'all'}};
+  var fs=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('#all .place'),sel={{a:'all',c:'all'}};
   function applyF(){{var n=0;ps.forEach(function(p){{var ok=(sel.a==='all'||p.getAttribute('data-a')===sel.a)&&(sel.c==='all'||p.getAttribute('data-c').split(' ').indexOf(sel.c)>-1);p.hidden=!ok;if(ok)n++;}});
     var e=root.classList.contains('en');document.getElementById('fcount').textContent=e?(n+' places'):(n+'곳');document.getElementById('fempty').hidden=n>0;}}
   function resetF(){{sel={{a:'all',c:'all'}};fs.forEach(function(x){{x.setAttribute('aria-pressed',x.getAttribute('data-f')==='all'?'true':'false');}});applyF();}}
@@ -714,6 +737,10 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     applyF();
   }});}});
   applyF();
+  function route(){{var h=location.hash.slice(1),all=h==='all'||h.indexOf('p-')===0;var was=root.classList.contains('v-all');root.classList.toggle('v-all',all);
+    if(all){{var el=h!=='all'&&document.getElementById(h);if(el)el.scrollIntoView();else if(!was)window.scrollTo(0,0);}}
+    else if(was){{var t=h&&document.getElementById(h);if(t)t.scrollIntoView();}}}}
+  window.addEventListener('hashchange',route);route();
   document.getElementById('langKo').addEventListener('click',applyF);document.getElementById('langEn').addEventListener('click',applyF);
 }})();
 </script>
