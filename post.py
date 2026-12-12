@@ -15,7 +15,7 @@ KO_EN_PLAN=[
  ("센스파","p-sen-spa"),("Sen Spa","p-sen-spa"),
  ("몽억","p-mong-uoc"),("Mong Uoc","p-mong-uoc"),("쏨비엔","p-xom-bien"),("Xom Bien","p-xom-bien"),("타오티엔","p-thao-thien"),("Thao Thien","p-thao-thien"),
  ("분짜까","eat"),("Bun cha ca","eat"),("넴느엉","eat"),("nem nuong","eat"),("반깐","eat"),("banh can","eat"),
- ("자유일 추천 코스","ideas"),("free-day ideas","ideas"),
+ ("쉬는 날 아이디어","ideas"),("rest-day ideas","ideas"),
  ("쿠킹클래스","r-todo"),("Cooking class","r-todo"),("해변 요가","r-todo"),("beach yoga","r-todo"),("Ô Spa","r-todo"),("키즈클럽","r-todo"),("kids club","r-todo"),
  ("룸서비스","r-room"),("Room service","r-room"),("room service","r-room"),
  ("La Baia","r-food"),("Kitchen by the Sea","r-food"),

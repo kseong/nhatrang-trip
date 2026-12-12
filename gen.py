@@ -168,11 +168,11 @@ days=[
    li("plan","저녁 크리스마스 이브 뷔페. Kitchen by the Sea, 18:30~21:30, 라이브 밴드","Christmas Eve buffet dinner. Kitchen by the Sea, 18:30 to 21:30, live band")]),
  day("12/25","금","Fri",[li("plan","오전 나트랑 대성당 성탄 미사 (예년 기준 09:30, 올해 시간표는 발표 전)","Morning Christmas Mass at Nha Trang Cathedral (09:30 in past years; the 2026 schedule is not out yet)"),
    li("idea","미사 후 시내에서 장보기. 베트남은 성탄절이 공휴일이 아니라 가게가 정상 영업합니다.","Shopping in the city after Mass. Christmas is not a public holiday in Vietnam, so shops are open.")]),
- day("12/26","토","Sat",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 자유일 추천 코스에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the free-day ideas.")]),
+ day("12/26","토","Sat",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 쉬는 날 아이디어에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the rest-day ideas.")]),
  day("12/27","일","Sun",[li("plan","저녁 빌라 프라이빗 BBQ와 생신 파티","Evening private BBQ and birthday party at the villa"),
    li("open","주일 미사는 토요일 17:00 특전미사와 일요일 09:50 영어 미사 중에서 정합니다.","Sunday Mass: to be chosen between the Saturday 17:00 vigil and the Sunday 09:50 English Mass.")]),
- day("12/28","월","Mon",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 자유일 추천 코스에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the free-day ideas.")]),
- day("12/29","화","Tue",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 자유일 추천 코스에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the free-day ideas.")]),
+ day("12/28","월","Mon",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 쉬는 날 아이디어에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the rest-day ideas.")]),
+ day("12/29","화","Tue",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 쉬는 날 아이디어에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the rest-day ideas.")]),
  day("12/30","수","Wed",[li("ok","11:00 체크아웃, 짐은 리조트에 보관","11:00 check out, bags stay at the resort"),
    li("idea","공항 안 식당들은 맛이 없으므로 리조트에서 이른 저녁 식사를 하고 공항으로 출발","The airport restaurants aren't good, so have an early dinner at the resort before leaving for the airport"),
    li("open","19:30쯤 리조트 출발 → 공항 (차량 예약 필요)","Around 19:30 leave the resort → airport (ride still to be booked)"),
@@ -251,7 +251,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <span id="dday" aria-live="polite"></span>
 </header>
 <nav class="tabs" id="menu" aria-label="바로가기 Sections"><div>
-  <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#ideas">{t("추천 코스","Day ideas")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a>
+  <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#ideas">{t("아이디어","Ideas")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a>
 </div></nav>
 
 <a class="totop" href="#menu">{t("↑ 목차","↑ Menu")}</a>
@@ -507,7 +507,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .two .btn{{margin-top:0;width:auto}}
 .place[hidden]{{display:none}}
 </style>
-<h2 id="ideas">{t("자유일 추천 코스","Ideas for free days")}</h2>
+<h2 id="ideas">{t("쉬는 날 아이디어","Rest-day ideas")}</h2>
 <p class="muted" style="margin-bottom:10px">{t("12/26(토), 12/28(월), 12/29(화)는 정해진 일정이 없는 날입니다. 리조트에서 쉬어도 되고, 하고 싶은 것이 있으면 아래에서 고르세요. 밑줄 친 글자를 누르면 장소 설명으로 이동합니다.","Dec 26 (Sat), Dec 28 (Mon) and Dec 29 (Tue) have nothing fixed. Resting at the resort is fine, or pick something below. Tap any underlined word to jump to that place.")}</p>
 <div class="stack">
   <section class="card idea"><h3>{t("시내 먹거리·쇼핑 데이","City food and shopping day")}</h3>
