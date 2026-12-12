@@ -12,3 +12,4 @@ site/index.html
 worker/knowledge.txt
 worker/node_modules/
 worker/.wrangler/
+worker/.dev.vars
