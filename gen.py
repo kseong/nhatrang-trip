@@ -34,7 +34,7 @@ def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=
     return f'''<article class="card place" id="{pid}" data-c="{cat}" data-a="{AREA[area]}"><span class="tag"><span aria-hidden="true">{EMO[typ]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{bdg}{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
 
 # 미슐랭 가이드 베트남(2026)은 하노이·호치민·다낭만. 나트랑은 아직 미슐랭 도시가 아니다 → 아래 #michelin 주석
-BIB=("🍽️ 미슐랭은 아직, 줄은 이미*","🍽️ No Michelin yet, but already a queue*")
+BIB=("🍽️ 현지인도 줄서는 집. 마음만은 빕구르망*","🍽️ Locals queue here too. Bib Gourmand at heart*")
 places=[
  place("see","성당 · 시내","Church · City","나트랑 대성당","Nha Trang Cathedral",
   "1934년에 지은 화강암 고딕 성당. 언덕 위에 있어 계단을 조금 오릅니다. 미사 중에는 내부 관람이 제한됩니다.",
