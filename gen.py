@@ -497,6 +497,14 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("반깐","Banh can")}</b><span class="vn" lang="vi">Bánh căn</span><br>{t("숯불 화덕에서 굽는 작은 쌀가루 팬케이크. 메추리알이나 해산물을 올립니다. 오후에만 팔고 2.5만~4.3만 동.","Small rice-flour pancakes cooked over charcoal, topped with quail egg or seafood. Sold in the afternoon only, 25,000 to 43,000 dong.")}</li>
     <li><b>{t("보네","Bo ne")}</b><span class="vn" lang="vi">Bò né</span><br>{t("철판 소고기와 달걀. 반미 빵을 찍어 먹는 아침 메뉴.","Sizzling beef and egg on a hot plate, eaten with bread. A breakfast dish.")}</li>
   </ul></section>
+  <section class="card"><h3>{t("음료와 디저트","Drinks and desserts")}</h3>
+  <ul class="eats">
+    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
+    <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
+    <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
+    <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
+    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
+  </ul></section>
   <section class="card"><h3>{t("맥주","Beer")}</h3>
   <p class="muted" style="margin-top:6px">{t("마트에서 캔 하나에 1만 5천 동부터. 식당에서는 얼음을 넣어 마시기도 합니다.","From about 15,000 dong a can at a mart. Restaurants often serve it over ice.")}</p>
   <ul class="eats">
@@ -505,14 +513,6 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("타이거 (Tiger)","Tiger")}</b><br>{t("싱가포르 맥주지만 베트남 어디에나 있습니다. 은색 캔의 타이거 크리스탈이 가볍습니다.","A Singapore beer sold everywhere in Vietnam. Tiger Crystal, in the silver can, is the lighter one.")}</li>
     <li><b>{t("라루 (Larue)","Larue")}</b><br>{t("호랑이 그림의 베트남 중부 맥주. 베트남 최초의 상업 맥주입니다.","A central Vietnam beer with a tiger on the label, and the country's first commercial beer.")}</li>
     <li><b>{t("수제 맥주","Craft beer")}</b><br>{t("시내 해변의 루이지애나 브루하우스는 직접 만든 맥주와 피자, 해산물을 파는 곳입니다.","Louisiane Brewhouse on the city beach brews its own beer and serves pizza and seafood.")}</li>
-  </ul></section>
-  <section class="card"><h3>{t("음료와 디저트","Drinks and desserts")}</h3>
-  <ul class="eats">
-    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
-    <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
-    <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
-    <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
-    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
   </ul></section>
 </div>
 
