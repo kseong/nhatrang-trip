@@ -48,7 +48,9 @@ assert not missing,missing
 EMOJI={"summary":"✈️","prep":"✅","plan":"📅","ideas":"💡","resort":"🏝️","where":"🗺️","eat":"🍜","places":"📍","shop":"🛍️","rate":"💱","tips":"🧭"}
 for _k,_e in EMOJI.items():
     page=page.replace(f'<h2 id="{_k}">',f'<h2 id="{_k}"><span aria-hidden="true">{_e}</span> ')
-    assert page.count(f'<a href="#{_k}">')==1,_k  # 바로가기에는 이모지를 붙이지 않음 (B 맑은 바다)
+    _a=f'<a href="#{_k}">'
+    assert page.count(_a)==1,_k
+    page=page.replace(_a,f'<a href="#{_k}"><span aria-hidden="true">{_e}</span>&nbsp;')
 page=page.replace('<section class="card" id="rate"><h3>','<section class="card" id="rate"><h3><span aria-hidden="true">💱</span> ')
 
 # --- floating menu sheet ---
