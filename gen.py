@@ -693,7 +693,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   function setBig(on){{root.classList.toggle('big',on);big.setAttribute('aria-pressed',on?'true':'false');}}
   function dday(){{
     try{{
-      var p=new Intl.DateTimeFormat('en-CA',{{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}}).format(new Date()).split('-');
+      var p=new Intl.DateTimeFormat('en-CA',{{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}}).format(new Date()).split('-');
       var today=Date.UTC(+p[0],+p[1]-1,+p[2]),start=Date.UTC(2026,11,23),end=Date.UTC(2026,11,30);
       var d=Math.round((start-today)/864e5),el=document.getElementById('dday'),e=root.classList.contains('en');
       if(d>0)el.textContent=e?(d+(d===1?' day':' days')+' until we leave'):('출발까지 D-'+d);
