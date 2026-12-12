@@ -10,8 +10,14 @@ def li(k,ko,en): return f'<li>{pill(k)}<span>{t(ko,en)}</span></li>'
 def day(d,wk,we,items):
     items=sorted(items,key=lambda x:'class="pill idea"' in x)
     return f'<div class="day"><div class="d">{d}<small>{t(wk,we)}</small></div><ul>{"".join(items)}</ul></div>'
+def go(*shops):
+    # 꼭 먹을 것: 음식 아래 '먹을 수 있는 곳' 버튼. shops = (카드 id, 한국어 이름, 영어 이름)
+    return '<span class="go"><span class="golab">'+t("먹을 수 있는 곳","Where to eat it")+'</span>'+''.join(f'<a href="#{i}">{t(k,e)}</a>' for i,k,e in shops)+'</span>'
 def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e in items)+'</ul>'
-EMO={"see":"🏛️","eat":"🍜","shop":"🛍️","relax":"♨️"}
+# 장소 카드 꼬리표: "종류 · 지역". 지역은 AREA 네 가지 중 하나. 종류 이모지는 EMO.
+AREA={"숙소 근처":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
+EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆",
+     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","시장":"🧺","마트":"🛒"}
 def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
     if menu: ex=f'<p class="menu"><b>{t("대표 메뉴","What to order")}</b><br>{t(*menu)}</p>'+ex
@@ -23,10 +29,11 @@ def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=
     ph=f'<a class="btn alt" href="{photo}" target="_blank" rel="noopener">{t("사진 보기","See a photo")}</a>' if photo else ''
     vnh=f'<p class="vnname" lang="vi">{vn}</p>' if vn else ''
     if price: ex=ex+f'<p class="price"><b>{t("가격대","Price")}</b> {t(*price)}</p>'
-    return f'''<article class="card place" id="{pid}" data-c="{cat}"><span class="tag"><span aria-hidden="true">{EMO[cat.split()[0]]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
+    typ,area=tagk.split(' · ')
+    return f'''<article class="card place" id="{pid}" data-c="{cat}" data-a="{AREA[area]}"><span class="tag"><span aria-hidden="true">{EMO[typ]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
 
 places=[
- place("see","구경 · 시내","Sights · City","나트랑 대성당","Nha Trang Cathedral",
+ place("see","성당 · 시내","Church · City","나트랑 대성당","Nha Trang Cathedral",
   "1934년에 지은 화강암 고딕 성당. 언덕 위에 있어 계단을 조금 오릅니다. 미사 중에는 내부 관람이 제한됩니다.",
   "A granite Gothic church built in 1934. It sits on a small hill, so there are some steps. Visitors can't tour inside during Mass.",
   "Nha Trang Cathedral",
@@ -45,124 +52,124 @@ places=[
  place("see","구경 · 시내 북쪽","Sights · North of city","혼총곶","Hon Chong Promontory",
   "바위가 겹겹이 쌓인 해안 전망 포인트. 포나가르 사원과 가깝습니다.",
   "A rocky headland with sea views. Close to Po Nagar.","Hon Chong Promontory Nha Trang",vn="Hòn Chồng"),
- place("see shop","구경·쇼핑 · 시내","Sights & shopping · City","나트랑 야시장","Nha Trang Night Market",
+ place("see shop","야시장 · 시내","Night market · City","나트랑 야시장","Nha Trang Night Market",
   "해변 근처의 저녁 시장, 17:00~23:00. 기념품, 건과일, 길거리 간식. 간식 위주로 1인 10만~20만 동이면 충분합니다. 해산물 식사는 관광객 가격이라 권하지 않습니다.",
   "An evening market near the beach, 17:00 to 23:00. Souvenirs, dried fruit and street snacks. 100,000 to 200,000 dong per person covers snacks. Full seafood meals here are tourist-priced, so skip those.","Nha Trang Night Market",vn="Chợ đêm Nha Trang"),
- place("see","구경 · 숙소 근처","Sights · Near the resort","바이다이 해변","Bai Dai Beach",
+ place("see","해변 · 숙소 근처","Beach · Near the resort","바이다이 해변","Bai Dai Beach",
   "숙소에서 차로 7분쯤. 길고 한적한 모래사장. 12월에는 파도가 셀 수 있어 물놀이보다 산책용입니다.",
   "About 7 minutes by car from the resort. A long, quiet stretch of sand. Waves can be strong in December, so think of it as a walk more than a swim.","Bai Dai Beach Cam Ranh",vn="Bãi Dài"),
- place("relax","온천 · 시내 북쪽","Mud bath · North of city","아이리조트 머드온천","I-Resort mud bath",
+ place("spa","머드온천 · 시내 북쪽","Mud bath · North of city","아이리조트 머드온천","I-Resort mud bath",
   "머드탕, 온천, 워터파크가 함께 있어 온 가족이 같이 즐기기 좋습니다. 단체 머드탕 1인 35만 동 안팎. 어두운 색 수영복을 챙기세요. 머드탕이 뜨거우니 짧게 하고 물을 자주 드시면 좋습니다.",
   "Mud tubs, hot springs and a water park in one place, so the whole family can enjoy it together. A shared mud tub is about 350,000 dong per person. Bring a dark swimsuit. The mud is hot, so short soaks and plenty of water are a good idea.","I-Resort Nha Trang",vn="I-Resort Nha Trang"),
- place("relax","온천 · 시내 북쪽","Mud bath · North of city","탑바 머드온천","Thap Ba mud bath",
+ place("spa","머드온천 · 시내 북쪽","Mud bath · North of city","탑바 머드온천","Thap Ba mud bath",
   "원조 머드온천. 머드가 진하고 포나가르 사원과 가깝습니다.",
   "The original mud bath. Thicker mud, and close to Po Nagar.","Thap Ba Hot Spring Nha Trang",vn="Suối khoáng nóng Tháp Bà"),
- place("relax","놀이 · 혼째섬","Theme park · Hon Tre Island","빈원더스 나트랑","VinWonders Nha Trang",
+ place("see","놀이공원 · 섬·바다","Theme park · Islands and sea","빈원더스 나트랑","VinWonders Nha Trang",
   "놀이공원, 워터파크, 아쿠아리움, 사파리가 한곳에. 원하는 사람만 따로 가는 일정입니다. 16시 이후 입장권(성인 70만 동 안팎)과 저녁 공연을 묶으면 알뜰합니다.",
   "Rides, a water park, an aquarium and a safari in one place. Optional, for those who want it. The after-16:00 ticket (about 700,000 dong per adult) plus the evening show is the best value.","VinWonders Nha Trang",vn="VinWonders Nha Trang"),
- place("relax","놀이 · 바다","Activity · At sea","호핑투어","Island-hopping tour",
+ place("see","섬 투어 · 섬·바다","Boat tour · Islands and sea","호핑투어","Island-hopping tour",
   "배를 타고 섬을 돌며 스노클링. 12월에는 파도 때문에 취소되거나 물이 탁할 수 있어서, 날짜를 미리 못 박지 말고 예보를 본 뒤 예약하세요. 멀미약 준비.",
   "A boat trip around the islands with snorkeling. In December, trips can be cancelled for waves and the water can be cloudy, so book after checking the forecast instead of fixing a date early. Bring motion-sickness pills.",
   link="https://mianhatrang.com/activities/",linklab=t("리조트 액티비티 보기","See resort activities")),
- place("relax","온천 · 숙소에서 가까움","Mud bath · Closer to the resort","100에그 머드온천","100 Egg mud bath",
+ place("spa","머드온천 · 숙소 근처","Mud bath · Near the resort","100에그 머드온천","100 Egg mud bath",
   "달걀 모양 머드탕으로 유명한 곳. 숙소에서 15~25분 거리입니다.",
   "Known for its egg-shaped mud tubs. Only 15 to 25 minutes from the resort.","Tram Trung 100 Egg Mud Bath Nha Trang",vn="Tắm bùn Trăm Trứng"),
- place("relax","섬 · 배로 이동","Island · By boat","혼땀섬 데이패스","Hon Tam Island day pass",
+ place("see","섬 · 섬·바다","Island · Islands and sea","혼땀섬 데이패스","Hon Tam Island day pass",
   "보트를 타고 들어가 해변과 수영장에서 하루를 보냅니다. 데이패스 43만 동, 머드 포함 54만 동 안팎. 날씨가 좋은 날만.",
   "A boat ride to an island with a beach and pools for the day. The day pass is about 430,000 dong, or 540,000 with mud bath. Only on a fine day.","Hon Tam Resort Nha Trang",vn="Hòn Tằm"),
- place("relax","스파 · 시내 북쪽","Spa · North of city","센스파","Sen Spa",
+ place("spa","스파 · 시내 북쪽","Spa · North of city","센스파","Sen Spa",
   "정원이 있는 스파. 개인 샤워실과 사우나가 있고 평점이 높습니다. 포나가르 사원 일정과 묶기 좋습니다.",
   "A garden spa with private showers and a sauna, and very high ratings. Pairs well with the Po Nagar visit.","Sen Spa Nha Trang",
   price=("시내 스파는 아로마 90분 51만~65만 동, 팁 5만~7만 동이 보통","City spas usually charge 510,000 to 650,000 dong for a 90-minute aroma massage, plus a 50,000 to 70,000 dong tip"),vn="Sen Spa"),
- place("relax","스파 · 숙소 근처 (깜란)","Spa · Near the resort (Cam Ranh)","오션스파 깜란","Ocean Spa Cam Ranh",
+ place("spa","스파 · 숙소 근처","Spa · Near the resort","오션스파 깜란","Ocean Spa Cam Ranh",
   "숙소에서 가장 가까운 스파. 깜란 지역 무료 셔틀이 있습니다.",
   "The closest spa to the resort, with a free shuttle around Cam Ranh.","Ocean Spa Cam Ranh",
   price=("오전 10~12시에 2명 이상이면 할인, 90분 50만 동 안팎","Discount for two or more between 10:00 and 12:00, about 500,000 dong for 90 minutes"),vn="Ocean Spa Cam Ranh"),
- place("eat","식당 · 숙소 근처 (깜란)","Food · Near the resort (Cam Ranh)","엠어이 깜란","Em Oi Cam Ranh",
+ place("food","베트남 음식 · 숙소 근처","Vietnamese · Near the resort","엠어이 깜란","Em Oi Cam Ranh",
   "한국인이 운영하는 베트남 식당. 향신료가 강하지 않고 자리가 넓습니다. 픽업이 없어 Grab으로 가야 합니다.",
   "A Korean-run Vietnamese restaurant. Mild seasoning and plenty of room. No pickup service, so take a Grab.","Nhà Hàng Hải Sản Em Ơi Cam Ranh",menu=("반쎄오, 매운 곱창 쌀국수, 분짜","Banh xeo (crispy pancake), spicy tripe pho, bun cha"),vn="Nhà Hàng Hải Sản Em Ơi",price=("메뉴당 10만~20만 동","100,000 to 200,000 dong per dish")),
- place("eat","식당 · 숙소 근처 (해산물)","Food · Near the resort (seafood)","몽억","Mong Uoc",
+ place("food","해산물 · 숙소 근처","Seafood · Near the resort","몽억","Mong Uoc",
   "수조에서 고르는 해산물과 숯불구이. 에어컨 룸이 있고 카드와 원화도 받습니다. 카카오톡으로 픽업을 예약할 수 있는데, 우리 숙소까지 오는지 먼저 물어보세요.",
   "Tank seafood and charcoal grill. Air-conditioned rooms, and cards are accepted. Pickup can be booked by KakaoTalk; ask first whether they come to our resort.","Mong Uoc seafood restaurant Cam Ranh",
   menu=("치즈 랍스터, 숯불 해산물 구이","Cheese lobster, charcoal-grilled seafood"),vn="Hải sản Mộng Ước (Mong Uoc)"),
- place("eat","식당 · 숙소 근처 (해산물)","Food · Near the resort (seafood)","쏨비엔","Xom Bien",
+ place("food","해산물 · 숙소 근처","Seafood · Near the resort","쏨비엔","Xom Bien",
   "수조에 가격이 적혀 있어 여럿이 가도 계산이 편합니다.",
   "Prices are posted on the tanks, which keeps the bill simple for a big group.","Xom Bien seafood restaurant Cam Ranh",vn="Hải sản Xóm Biển (Xom Bien)"),
- place("eat","식당 · 숙소 근처 (해산물)","Food · Near the resort (seafood)","타오티엔","Thao Thien",
+ place("food","해산물 · 숙소 근처","Seafood · Near the resort","타오티엔","Thao Thien",
   "바로 옆에 K마트가 있어 식사와 장보기를 한 번에 할 수 있습니다.",
   "There is a K-Mart next door, so one trip covers a meal and groceries.","Thao Thien seafood restaurant Cam Ranh",vn="Thao Thien"),
- place("eat","식당 · 시내","Food · City","촌촌킴","Chuon Chuon Kim",
+ place("food","베트남 음식 · 시내","Vietnamese · City","촌촌킴","Chuon Chuon Kim",
   "한국인 입맛에 잘 맞는 베트남 가정식. 붐비는 시간에는 대기가 길어서 에어컨 있는 3층을 예약하는 편이 좋습니다.",
   "Vietnamese home cooking that suits Korean tastes. Lines get long at peak hours, so reserve the air-conditioned third floor.","Cơm Nhà Chuồn Chuồn Kim Nha Trang",menu=("돼지갈비찜, 모닝글로리 볶음, 갈릭버터새우","Braised pork ribs, stir-fried morning glory, garlic butter shrimp"),vn="Cơm Nhà Chuồn Chuồn Kim",price=("1인 20만~30만 동 안팎 (약 1만~1만 7천 원)","Around 200,000 to 300,000 dong per person (about 8 to 12 US dollars)")),
- place("eat","식당 · 시내","Food · City","덴롱도","Den Long Do",
+ place("food","베트남 음식 · 시내","Vietnamese · City","덴롱도","Den Long Do",
   "호이안풍 인테리어의 베트남 음식점.",
   "A Vietnamese restaurant with Hoi An-style decor.","Den Long Do Restaurant Nha Trang",menu=("해산물 뚝배기, 전골, 베트남식 커리","Seafood clay pot, hot pot, Vietnamese curry"),vn="Nhà hàng Đèn Lồng Đỏ",price=("확인 중입니다.","Still checking.")),
- place("eat","식당 · 시내 (해산물)","Food · City (seafood)","빈산","Vinh Xanh seafood",
+ place("food","해산물 · 시내","Seafood · City","빈산","Vinh Xanh seafood",
   "수조에서 해산물을 고르는 시내 식당. 주문 전에 무게를 확인해 주고, 직원이 새우와 랍스터 살을 발라 줍니다.",
   "A city restaurant where you pick seafood from the tanks. They show you the weight before you order, and staff shell the shrimp and lobster for you.","Nhà hàng Vịnh Xanh Nha Trang",
   menu=("버터갈릭 랍스터 구이, 맛조개 모닝글로리 볶음, 해물라면","Butter garlic grilled lobster, razor clams with morning glory, seafood ramen"),vn="Nhà hàng Vịnh Xanh",price=("버터갈릭 랍스터 700g이 약 8만~9만 원. 해산물은 무게에 따라 달라집니다.","Butter garlic lobster (700 g) is roughly 60 to 65 US dollars. Seafood is priced by weight.")),
- place("eat","식당 · 시내 (해산물)","Food · City (seafood)","목 해산물 식당","Moc Seafood",
+ place("food","해산물 · 시내","Seafood · City","목 해산물 식당","Moc Seafood",
   "한국인이 많이 찾는 해산물 식당. 한국어 주문이 되고 카카오톡으로 예약합니다. 에어컨이 있는 2층은 예약이 필요합니다. 무게당 가격을 먼저 확인하세요.",
   "A seafood restaurant popular with Korean visitors. You can order in Korean and reserve by KakaoTalk. The air-conditioned second floor needs a reservation. Check the price by weight first.","Moc Seafood Nha Trang",
   menu=("크레이피시(베트남식 랍스터), 새우, 조개 요리","Crayfish (Vietnamese-style lobster), shrimp, clam dishes"),vn="Mộc Quán",price=("1인 20만~30만 동부터. 랍스터 세트는 1인 110만 동 안팎.","From 200,000 to 300,000 dong per person. A lobster feast is about 1,100,000 dong per person.")),
- place("eat","식당 · 시내 (해산물)","Food · City (seafood)","타잉스엉","Thanh Suong",
+ place("food","해산물 · 시내","Seafood · City","타잉스엉","Thanh Suong",
   "시내 해산물 식당 가운데 숙소에서 가장 가깝습니다.",
   "The closest of the city seafood restaurants to our resort.","Hai san Thanh Suong Nha Trang",vn="Hải sản Thanh Sương",
   price=("세트 1인 15만~18만 동","Set menus 150,000 to 180,000 dong per person")),
- place("eat","식당 · 시내","Food · City","마담프엉","Madam Phuong",
+ place("food","베트남 음식 · 시내","Vietnamese · City","마담프엉","Madam Phuong",
   "깔끔하고 분위기 좋은 베트남 가정식 식당. 반쎄오가 특히 유명하고, 에어컨이 나와 가족이 함께 가기 편합니다. 저녁 시간에는 음식이 늦게 나올 수 있어요.",
   "A clean, pleasant Vietnamese restaurant known for its banh xeo. Air-conditioned and easy for a family meal. Food can be slow at dinner peak.","Madam Phuong Nha Trang",vn="Madam Phương",
   menu=("반쎄오 (베트남식 부침개), 숯불 고기 쌀국수, 쌀국수","Banh xeo (crispy Vietnamese pancake), grilled pork with rice noodles, pho"),price=("반쎄오 약 12만 동 (약 6,500원). 로컬 식당보다는 조금 비싼 편","Banh xeo about 120,000 dong (about 5 US dollars). A bit pricier than street stalls")),
- place("eat","현지 음식 · 시내","Local food · City","넴느엉 당반꾸옌","Nem Nuong Dang Van Quyen",
+ place("food","넴느엉 · 시내","Nem nuong · City","넴느엉 당반꾸옌","Nem Nuong Dang Van Quyen",
   "나트랑 대표 음식 넴느엉 전문점. 숯불 돼지고기를 채소와 함께 라이스페이퍼에 싸 먹습니다.",
   "The go-to place for nem nuong, Nha Trang's signature dish: charcoal-grilled pork rolled in rice paper with herbs.","Nem Nuong Dang Van Quyen Nha Trang",vn="Nem nướng Đặng Văn Quyên",
   menu=("넴느엉 세트","Nem nuong set"),price=("세트 5만~13만 동","Sets 50,000 to 130,000 dong")),
- place("eat","현지 음식 · 시내 (아침)","Local food · City (breakfast)","분짜까 응우옌로안","Bun Ca Nguyen Loan",
+ place("food","어묵 국수 · 시내","Fish-cake noodles · City","분짜까 응우옌로안","Bun Ca Nguyen Loan",
   "아침에 먹는 생선어묵 국수. 국물이 담백합니다.",
   "Fish-cake noodle soup for breakfast, with a light broth.","Bun Ca Nguyen Loan Nha Trang",vn="Bún cá Nguyên Loan",
   menu=("분짜까 (생선어묵 국수)","Bun cha ca (fish-cake noodle soup)"),price=("한 그릇 3.5만~4.5만 동","35,000 to 45,000 dong a bowl")),
- place("eat","현지 음식 · 시내","Local food · City","하이까","Hai Ca",
+ place("food","어묵 국수 · 시내","Fish-cake noodles · City","하이까","Hai Ca",
   "현지 사람이 많은 오징어어묵·생선어묵 쌀국수 집. 국물이 시원하고 아침부터 밤까지 엽니다. 가까이에 2호점도 있습니다.",
   "A busy local spot for squid-cake and fish-cake noodle soup with a clean, light broth. Open from breakfast to late evening, with a second branch a short walk away.","Quán Bánh Canh Bún Cá Hai Cá Nha Trang",vn="Quán Bánh Canh - Bún Cá Hai Cá",
   menu=("오징어어묵 쌀국수 (분짜므억), 생선어묵 쌀국수","Squid-cake noodle soup (bun cha muc), fish-cake noodle soup"),price=("한 그릇 약 5만~6.5만 동 (약 3,000~3,500원)","About 50,000 to 65,000 dong a bowl (2 to 3 US dollars)")),
- place("eat","현지 음식 · 시내","Local food · City","포한푹 (뚝배기 쌀국수)","Pho Hanh Phuc (clay-pot pho)",
+ place("food","쌀국수 · 시내","Pho · City","포한푹 (뚝배기 쌀국수)","Pho Hanh Phuc (clay-pot pho)",
   "나트랑에서 가장 유명한 뚝배기 쌀국수 집. 펄펄 끓는 뚝배기에 국물이 나오고, 면과 소고기는 따로 나와 샤부샤부처럼 넣어 먹습니다. 국물이 끝까지 뜨겁고 맑아 한국 사람 입맛에도 잘 맞아요. 숙주와 채소는 테이블에서 마음껏 덜어 먹습니다. 현금만 받습니다.",
   "Nha Trang's best-known clay-pot pho. The broth comes boiling in a clay pot, with noodles and beef on the side to add yourself, like hot pot. The clear broth stays hot to the end. Bean sprouts and herbs are on the table. Cash only.","Phở Hạnh Phúc 19 Ngô Gia Tự Nha Trang",vn="Phở Hạnh Phúc",
   menu=("뚝배기 쌀국수, 사태 추가 쌀국수","Clay-pot pho, or with extra beef shank"),price=("한 그릇 7.5만 동, 사태 추가 8.5만 동 (약 4,000~4,600원). 매일 06:00~21:00","75,000 dong a bowl, 85,000 with extra shank (about 3 US dollars). Daily 06:00 to 21:00")),
- place("eat","간식 · 시내","Snack · City","반미판","Banh Mi Phan",
+ place("snack","반미 · 시내","Banh mi · City","반미판","Banh Mi Phan",
   "여행자들이 많이 찾는 반미 가게. 포장해서 들고 먹기 좋습니다.",
   "A banh mi shop popular with travelers. Easy to take away.","Bánh Mì Phan Nha Trang",
   menu=("고기 반미, 치즈를 넣은 반미","Meat banh mi, banh mi with cheese"),vn="Bánh Mì Phan",price=("1개 3만~4만 동 (약 1,500~2,000원)","30,000 to 40,000 dong each (under 2 US dollars)")),
- place("eat","간식 · 시내","Snack · City","반미비엣","Banh Mi Viet",
+ place("snack","반미 · 시내","Banh mi · City","반미비엣","Banh Mi Viet",
   "새로 연 반미 가게. 저녁에 불을 밝힌 가게 분위기가 좋습니다.",
   "A newer banh mi shop that looks lovely lit up in the evening.","Bánh Mì Việt Nha Trang",vn="Bánh Mì Việt",
   menu=("소고기 볶음 치즈 반미","Stir-fried beef and cheese banh mi"),price=("메뉴판 기준 1개 4만~8.5만 동","40,000 to 85,000 dong each on the menu")),
- place("eat","간식 · 시내","Snack · City","척칩 (고구마 튀김)","Chuc Chip (sweet potato fries)",
+ place("snack","간식 · 시내","Snack · City","척칩 (고구마 튀김)","Chuc Chip (sweet potato fries)",
   "가늘게 튀긴 고구마에 치즈 가루나 매실 가루를 흔들어 묻혀 주는 간식 가게. 오후 2시쯤 문을 열고, 저녁에 줄이 깁니다. 작은 크기는 정말 작아요.",
   "Thin sweet potato fries shaken with cheese or salted apricot powder. Opens around 2 pm and gets a queue in the evening. The small size is really small.","Khoai Lang Lắc Chúc Chíp 58 Võ Trứ Nha Trang",vn="Khoai Lang Lắc Chúc Chíp",
   menu=("치즈 맛, 매실 맛, 반반","Cheese, salted apricot, or half and half"),price=("크기별 1.2만~2.2만 동 (약 700~1,200원)","12,000 to 22,000 dong by size (under 1 US dollar)")),
- place("eat","디저트 · 시내","Dessert · City","더빙빙 (망고빙수)","The Bing Bing (mango bingsu)",
+ place("snack","빙수 · 시내","Bingsu · City","더빙빙 (망고빙수)","The Bing Bing (mango bingsu)",
   "냉동이 아닌 생망고를 듬뿍 올린 빙수 가게. 팥빙수도 있습니다. 하나를 여럿이 나눠 먹기 좋아요.",
   "A bingsu shop that tops shaved ice with fresh, not frozen, mango. Red bean bingsu too. One bowl is easy to share.","The Bing Bing 120 Bạch Đằng Nha Trang",vn="The Bing Bing",
   menu=("생망고 빙수, 팥빙수","Fresh mango bingsu, red bean bingsu"),price=("빙수 약 12만~21만 동 (크기·종류에 따라)","Bingsu about 120,000 to 210,000 dong, by size and kind")),
- place("eat","카페·동물 체험 · 시내","Cafe and animals · City","카피바라 카페","Capybara Cafe",
+ place("snack","카페·동물 · 시내","Cafe and animals · City","카피바라 카페","Capybara Cafe",
   "카피바라가 돌아다니는 실내 카페. 기니피그나 토끼를 테이블로 데려다주고, 먹이를 줄 수 있습니다. 예약은 안 되고 현장 접수만 받아요. 오후에는 기다릴 수 있어 오전이 한가합니다. 아이들 색칠 놀이는 따로 돈을 받습니다.",
   "An indoor cafe where capybaras roam free. Staff bring guinea pigs or rabbits to your table, and you can feed the animals. No bookings, walk-in only. Afternoons can mean a wait, so mornings are quieter. A coloring activity for kids costs extra.","Capybara Cafe 34 Âu Cơ Nha Trang",vn="Capybara Cafe",
   menu=("입장 + 동물 먹이, 음료 포함 입장","Entry with animal feed, or entry with feed and a drink"),price=("입장+먹이 7만 동, 음료까지 9만 동 (약 3,800~4,900원). 매일 08:00~21:30","70,000 dong with feed, 90,000 dong with a drink too (3 to 4 US dollars). Daily 08:00 to 21:30")),
- place("eat","카페 · 시내","Cafe · City","콩카페","Cong Caphe",
+ place("snack","카페 · 시내","Cafe · City","콩카페","Cong Caphe",
   "코코넛 커피로 유명한 베트남 카페 체인. 시내 구경하다 쉬어 가기 좋습니다.",
   "A Vietnamese cafe chain famous for coconut coffee. A good rest stop while walking around the city.","Cộng Cà Phê Nha Trang",
   menu=("코코넛 커피, 코코넛 스무디, 연유 커피","Coconut coffee, coconut smoothie, coffee with condensed milk"),vn="Cộng Cà Phê",price=("코코넛 커피 5만~7만 동 (약 3,000~3,500원)","Coconut coffee 50,000 to 70,000 dong (about 2 to 3 US dollars)")),
- place("shop","쇼핑 · 시내","Shopping · City","담시장","Dam Market",
+ place("shop","시장 · 시내","Market · City","담시장","Dam Market",
   "현지 재래시장. 건어물, 커피, 캐슈넛, 말린 망고, 원피스, 라탄백. 처음에 2~3배를 부르니 부른 값의 40~50%부터 흥정하세요. 오전이 좋습니다.",
   "A local market. Dried seafood, coffee, cashews, dried mango, dresses, rattan bags. Opening prices are two to three times too high, so start at 40 to 50% of the asking price. Mornings are best.","Chợ Đầm Nha Trang",vn="Chợ Đầm"),
- place("shop","쇼핑 · 시내","Shopping · City","롯데마트 (골드코스트몰)","Lotte Mart (Gold Coast Mall)",
+ place("shop","마트 · 시내","Supermarket · City","롯데마트 (골드코스트몰)","Lotte Mart (Gold Coast Mall)",
   "간식, 커피, 건과일, 기념품, 한국 식료품을 한 번에. 정찰제이고 카드가 됩니다. 빌라에서 마실 물과 음료도 여기서 사면 리조트보다 훨씬 쌉니다.",
   "Snacks, coffee, dried fruit, souvenirs and Korean groceries in one stop. Fixed prices and cards accepted. Water and drinks for the villa cost far less here than at the resort.","Lotte Mart Gold Coast Nha Trang",vn="Lotte Mart Gold Coast"),
 ]
 
 import re as _re2
-_rank={"see":0,"eat":1,"shop":2,"relax":3}
+_rank={"see":0,"food":1,"snack":2,"spa":3,"shop":4}
 places.sort(key=lambda h:_rank[_re2.search(r'data-c="(\w+)',h).group(1)])
 days=[
  day("12/23","수","Wed",[li("ok","21:25 깜란 공항 도착 → 리조트 버스 → 22:30쯤 리조트 도착, 체크인","21:25 land at Cam Ranh → resort bus → arrive at the resort around 22:30, check in"),
@@ -454,6 +461,11 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .eats{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}}
 .eats li{{padding:14px 0;border-top:1px solid var(--line)}}.eats li:first-child{{border-top:0;padding-top:0}}.eats li:last-child{{padding-bottom:0}}
 .eats .vn{{color:var(--muted);font-size:.88rem;font-weight:500;margin-left:6px}}
+.go{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}}
+.golab{{font-size:.8rem;color:var(--muted);width:100%}}
+.go a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none}}
+.gosub{{font-size:.85rem;font-weight:600;margin:12px 0 0!important}}
+.gosub+.go .golab{{display:none}}
 .menu{{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px!important}}
 </style>
 <h2 id="eat">{t("꼭 먹어볼 것","Must-eats")}</h2>
@@ -464,16 +476,20 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li>{t("<b>랍스터·크레이피시</b> · 버터갈릭 구이나 치즈 구이가 인기입니다. 랍스터와 게를 넣으면 1인 30만~80만 동.","<b>Lobster and crayfish</b> · Butter garlic or cheese-grilled are the favorites. With lobster and crab, budget 300,000 to 800,000 dong per person.")}</li>
     <li>{t("<b>맛조개 모닝글로리 볶음</b>, 새우 구이, 조개찜, 해물라면.","<b>Razor clams with morning glory</b>, grilled shrimp, steamed clams, seafood ramen.")}</li>
     <li>{t("<b>주문 요령</b> · 수조에서 꺼내기 전에 kg당 가격을 확정하세요. 가격이 100g 기준인지 1kg 기준인지도 확인합니다.","<b>How to order</b> · Agree the price per kilogram before anything leaves the tank, and check whether the listed price is per 100 g or per 1 kg.")}</li>
-  </ul></section>
-  <section class="card"><h3>{t("나트랑 현지 음식","Nha Trang local dishes")}</h3>
+  </ul>
+  <p class="gosub">{t("숙소 근처","Near the resort")}</p>{go(("p-mong-uoc","몽억","Mong Uoc"),("p-xom-bien","쏨비엔","Xom Bien"),("p-thao-thien","타오티엔","Thao Thien"))}
+  <p class="gosub">{t("시내","City")}</p>{go(("p-vinh-xanh-seafood","빈산","Vinh Xanh"),("p-moc-seafood","목","Moc"),("p-thanh-suong","타잉스엉","Thanh Suong"))}
+  </section>
+  <section class="card"><h3>{t("국수와 현지 음식","Noodles and local dishes")}</h3>
   <ul class="eats">
-    <li><b>{t("넴느엉","Nem nuong")}</b><span class="vn" lang="vi">Nem nướng</span><br>{t("숯불에 구운 돼지고기를 채소와 함께 라이스페이퍼에 싸 먹습니다. 나트랑 대표 음식. 세트 5만~13만 동. 당반꾸옌이 유명합니다.","Charcoal-grilled pork rolled in rice paper with herbs. Nha Trang's signature dish. Sets are 50,000 to 130,000 dong. Dang Van Quyen is the famous shop.")}</li>
+    <li><b>{t("쌀국수","Pho")}</b><span class="vn" lang="vi">Phở</span><br>{t("맑은 소고기 국물의 국수. 나트랑에서는 펄펄 끓는 뚝배기에 나오는 쌀국수가 유명합니다. 한 그릇 5만~8.5만 동.","Beef noodle soup in a clear broth. In Nha Trang, pho served boiling in a clay pot is the famous version. 50,000 to 85,000 dong a bowl.")}{go(("p-pho-hanh-phuc-clay-pot-pho","포한푹","Pho Hanh Phuc"))}</li>
+    <li><b>{t("어묵 국수 (분짜까)","Fish-cake noodles (bun cha ca)")}</b><span class="vn" lang="vi">Bún chả cá</span><br>{t("생선·오징어 어묵을 올린 맑은 국수. 국물이 담백해 아침으로 좋습니다. 3.5만~6.5만 동.","Noodle soup with fish or squid cakes in a light, clear broth. Good for breakfast. 35,000 to 65,000 dong.")}{go(("p-hai-ca","하이까","Hai Ca"),("p-bun-ca-nguyen-loan","응우옌로안","Nguyen Loan"))}</li>
+    <li><b>{t("넴느엉","Nem nuong")}</b><span class="vn" lang="vi">Nem nướng</span><br>{t("숯불에 구운 돼지고기를 채소와 함께 라이스페이퍼에 싸 먹습니다. 나트랑 대표 음식. 세트 5만~13만 동.","Charcoal-grilled pork rolled in rice paper with herbs. Nha Trang's signature dish. Sets are 50,000 to 130,000 dong.")}{go(("p-nem-nuong-dang-van-quyen","당반꾸옌","Dang Van Quyen"))}</li>
+    <li><b>{t("반쎄오","Banh xeo")}</b><span class="vn" lang="vi">Bánh xèo</span><br>{t("바삭하게 부친 베트남식 부침개. 나트랑은 오징어와 새우를 넣습니다.","A crispy Vietnamese pancake. In Nha Trang it comes with squid and shrimp.")}{go(("p-madam-phuong","마담프엉","Madam Phuong"),("p-em-oi-cam-ranh","엠어이 (숙소 근처)","Em Oi (near the resort)"))}</li>
+    <li><b>{t("베트남 가정식","Vietnamese home cooking")}</b><span class="vn" lang="vi">Cơm nhà</span><br>{t("밥에 반찬과 국을 곁들이는 집밥 스타일. 여럿이 나눠 먹기 좋습니다.","Rice with shared dishes and soup, home style. Good for a group.")}{go(("p-chuon-chuon-kim","촌촌킴","Chuon Chuon Kim"),("p-den-long-do","덴롱도","Den Long Do"))}</li>
+    <li><b>{t("반미","Banh mi")}</b><span class="vn" lang="vi">Bánh mì</span><br>{t("바게트 샌드위치. 고수를 못 먹으면 &quot;không rau mùi(콤 자우 무이)&quot;라고 말하세요.","Baguette sandwich. If you don't eat cilantro, say &quot;không rau mùi&quot;.")}{go(("p-banh-mi-phan","반미판","Banh Mi Phan"),("p-banh-mi-viet","반미비엣","Banh Mi Viet"))}</li>
     <li><b>{t("반깐","Banh can")}</b><span class="vn" lang="vi">Bánh căn</span><br>{t("숯불 화덕에서 굽는 작은 쌀가루 팬케이크. 메추리알이나 해산물을 올립니다. 오후에만 팔고 2.5만~4.3만 동.","Small rice-flour pancakes cooked over charcoal, topped with quail egg or seafood. Sold in the afternoon only, 25,000 to 43,000 dong.")}</li>
-    <li><b>{t("분짜까","Bun cha ca")}</b><span class="vn" lang="vi">Bún chả cá</span><br>{t("어묵을 올린 맑은 생선 국수. 국물이 담백합니다. 아침 메뉴이고 3.5만~4.5만 동. 응우옌로안이 유명합니다.","Noodle soup with fish cakes in a clear fish broth. The broth is light. A breakfast dish, 35,000 to 45,000 dong. Nguyen Loan is the famous shop.")}</li>
-    <li><b>{t("반쎄오","Banh xeo")}</b><span class="vn" lang="vi">Bánh xèo</span><br>{t("바삭하게 부친 베트남식 부침개. 나트랑은 오징어와 새우를 넣습니다.","A crispy Vietnamese pancake. In Nha Trang it comes with squid and shrimp.")}</li>
-    <li><b>{t("반미","Banh mi")}</b><span class="vn" lang="vi">Bánh mì</span><br>{t("바게트 샌드위치. 고수를 못 먹으면 &quot;không rau mùi(콤 자우 무이)&quot;라고 말하세요.","Baguette sandwich. If you don't eat cilantro, say &quot;không rau mùi&quot;.")}</li>
     <li><b>{t("보네","Bo ne")}</b><span class="vn" lang="vi">Bò né</span><br>{t("철판 소고기와 달걀. 반미 빵을 찍어 먹는 아침 메뉴.","Sizzling beef and egg on a hot plate, eaten with bread. A breakfast dish.")}</li>
-    <li><b>{t("쌀국수","Pho")}</b><span class="vn" lang="vi">Phở</span><br>{t("누구에게나 무난한 한 끼. 한 그릇 5만 동 안팎.","A safe choice for everyone. About 50,000 dong a bowl.")}</li>
   </ul></section>
   <section class="card"><h3>{t("맥주","Beer")}</h3>
   <p class="muted" style="margin-top:6px">{t("마트에서 캔 하나에 1만 5천 동부터. 식당에서는 얼음을 넣어 마시기도 합니다.","From about 15,000 dong a can at a mart. Restaurants often serve it over ice.")}</p>
@@ -486,16 +502,22 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </ul></section>
   <section class="card"><h3>{t("음료와 디저트","Drinks and desserts")}</h3>
   <ul class="eats">
-    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료. 콩카페가 유명합니다.","Strong coffee over coconut slush. Cong Caphe is the famous place for it.")}</li>
+    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
     <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
-    <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("시내 카페와 디저트 가게에서 쉽게 찾을 수 있습니다. 가게는 추가할 예정입니다.","Easy to find at cafes and dessert shops in the city. Specific shops will be added.")}</li>
-    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 롯데마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at Lotte Mart or a market and eat at the villa.")}</li>
+    <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
+    <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
+    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
   </ul></section>
 </div>
 
 <style>
-.filters{{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}}
-.filters button{{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem var(--body);cursor:pointer}}
+.fbox{{background:var(--surface);border-radius:16px;padding:12px 12px 4px;margin-bottom:12px}}
+.flab{{font-size:.82rem;font-weight:600;color:var(--muted);margin:0 0 6px 2px!important}}
+.fcount{{font-size:.85rem;color:var(--muted);margin:0 0 8px 2px!important}}
+.fempty{{text-align:center;color:var(--muted);padding:18px 0}}
+.fempty[hidden]{{display:none}}
+.filters{{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px}}
+.filters button{{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem var(--body);cursor:pointer}}
 .filters button[aria-pressed="true"]{{background:var(--accent);border-color:var(--accent);color:var(--on)}}
 .vnname{{color:var(--muted);font-size:.9rem;margin-top:2px!important}}
 .price{{font-size:.95rem}}
@@ -552,13 +574,27 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 </style>
 <h2 id="places">{t("갈 곳과 식당","Places and food")}</h2>
 <p class="muted" style="margin-bottom:10px">{t("가격은 대략적인 참고치이고, 영업시간은 가기 전에 확인하세요. 버튼을 누르면 구글맵이 열리고, 장소 화면 맨 위의 사진을 누르면 사진을 더 볼 수 있습니다. 이름 아래 회색 글씨는 현지 이름이라 기사님께 보여 주면 됩니다.","Prices are rough guides, and please check opening hours before you go. The button opens Google Maps. Tap the picture at the top of the place screen to see more photos. The grey line under each name is the local name, handy to show a driver.")}</p>
-<div class="filters" role="group" aria-label="종류 Category">
+<div class="fbox">
+<p class="flab">{t("어디서","Where")}</p>
+<div class="filters" data-g="a" role="group" aria-label="어디서 Where">
   <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
-  <button type="button" data-f="see" aria-pressed="false">{t("구경","Sights")}</button>
-  <button type="button" data-f="eat" aria-pressed="false">{t("식당","Food")}</button>
-  <button type="button" data-f="shop" aria-pressed="false">{t("쇼핑","Shopping")}</button>
-  <button type="button" data-f="relax" aria-pressed="false">{t("온천·스파·놀이","Spa and fun")}</button>
+  <button type="button" data-f="near" aria-pressed="false">{t("숙소 근처","Near resort")}</button>
+  <button type="button" data-f="city" aria-pressed="false">{t("시내","City")}</button>
+  <button type="button" data-f="north" aria-pressed="false">{t("시내 북쪽","North")}</button>
+  <button type="button" data-f="sea" aria-pressed="false">{t("섬·바다","Islands")}</button>
 </div>
+<p class="flab">{t("무엇","What")}</p>
+<div class="filters" data-g="c" role="group" aria-label="무엇 What">
+  <button type="button" data-f="all" aria-pressed="true">{t("전체","All")}</button>
+  <button type="button" data-f="food" aria-pressed="false">{t("식당","Meals")}</button>
+  <button type="button" data-f="snack" aria-pressed="false">{t("간식·카페","Snacks, cafes")}</button>
+  <button type="button" data-f="see" aria-pressed="false">{t("구경·놀이","Sights, fun")}</button>
+  <button type="button" data-f="spa" aria-pressed="false">{t("온천·스파","Mud bath, spa")}</button>
+  <button type="button" data-f="shop" aria-pressed="false">{t("쇼핑","Shopping")}</button>
+</div>
+<p class="fcount" id="fcount" aria-live="polite"></p>
+</div>
+<p class="fempty" id="fempty" hidden>{t("고른 조건에 맞는 곳이 없어요. 다른 버튼을 눌러 보세요.","Nothing matches. Try another button.")}</p>
 <div class="stack" id="placeList">
 {"".join(places)}
 </div>
@@ -667,13 +703,18 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     if(get('nt-'+c.id)==='1')c.checked=true;
     c.addEventListener('change',function(){{set('nt-'+c.id,c.checked?'1':'0');}});
   }});
-  var fs=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('.place');
-  document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a.in');if(a&&a.getAttribute('href').indexOf('#p-')===0&&fs.length)fs[0].click();}},true);
+  var fs=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('.place'),sel={{a:'all',c:'all'}};
+  function applyF(){{var n=0;ps.forEach(function(p){{var ok=(sel.a==='all'||p.getAttribute('data-a')===sel.a)&&(sel.c==='all'||p.getAttribute('data-c').split(' ').indexOf(sel.c)>-1);p.hidden=!ok;if(ok)n++;}});
+    var e=root.classList.contains('en');document.getElementById('fcount').textContent=e?(n+' places'):(n+'곳');document.getElementById('fempty').hidden=n>0;}}
+  function resetF(){{sel={{a:'all',c:'all'}};fs.forEach(function(x){{x.setAttribute('aria-pressed',x.getAttribute('data-f')==='all'?'true':'false');}});applyF();}}
+  document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href^="#p-"]');if(a)resetF();}},true);
   fs.forEach(function(b){{b.addEventListener('click',function(){{
-    var f=b.getAttribute('data-f');
-    fs.forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false');}});
-    ps.forEach(function(p){{p.hidden=!(f==='all'||p.getAttribute('data-c').split(' ').indexOf(f)>-1);}});
+    var g=b.parentNode.getAttribute('data-g');sel[g]=b.getAttribute('data-f');
+    b.parentNode.querySelectorAll('button').forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false');}});
+    applyF();
   }});}});
+  applyF();
+  document.getElementById('langKo').addEventListener('click',applyF);document.getElementById('langEn').addEventListener('click',applyF);
 }})();
 </script>
 </body>
