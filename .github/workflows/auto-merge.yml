@@ -1,9 +1,9 @@
-# 클라우드(claude.ai/code, 폰 앱)에서 claude/ 브랜치에 push 하면 main 에 합치고 배포한다.
+# 클라우드(claude.ai/code, 폰 앱)에서 claude/ 나 main-xxx 브랜치에 push 하면 main 에 합치고 배포한다.
 name: Merge claude branches into main
 
 on:
   push:
-    branches: ['claude/**']
+    branches: ['claude/**', 'main-*']
 
 permissions:
   contents: write

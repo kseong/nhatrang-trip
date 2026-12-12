@@ -16,7 +16,7 @@
 - 공개 주소: https://kseong.github.io/nhatrang-trip/ (저장소 github.com/kseong/nhatrang-trip, 공개).
 - 고친 뒤에는 `python3 gen.py` 로 빌드가 통과하는지 확인하고, 커밋하고, push 까지 한다. Kiae 에게 명령어를 실행하라고 하지 않는다.
 - `main` 에 push 하면 `.github/workflows/pages.yml` 이 빌드해서 배포한다 (1분 안팎).
-- 클라우드(claude.ai/code, 폰 앱)에서 작업해 `claude/` 로 시작하는 브랜치에 push 하면 `.github/workflows/auto-merge.yml` 이 main 에 합치고 배포까지 한다. PR 을 만들 필요 없다.
+- 클라우드(claude.ai/code, 폰 앱)에서 작업해 `claude/` 나 `main-` 으로 시작하는 브랜치에 push 하면 `.github/workflows/auto-merge.yml` 이 main 에 합치고 배포까지 한다. PR 을 만들 필요 없다.
 - 끝나면 바뀐 내용과 공개 주소를 짧게 알린다.
 
 ## 디자인 (2026-12-12, "B 맑은 바다")
