@@ -28,12 +28,19 @@ def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=
     btns=(f'<a class="btn" href="{gmap(q)}" target="_blank" rel="noopener">{t("지도·사진 (구글맵)","Map and photos (Google Maps)")}</a>') if (q and not link) else f'<a class="btn" href="{href}" target="_blank" rel="noopener">{lab}</a>'
     ph=f'<a class="btn alt" href="{photo}" target="_blank" rel="noopener">{t("사진 보기","See a photo")}</a>' if photo else ''
     vnh=f'<p class="vnname" lang="vi">{vn}</p>' if vn else ''
-    bdg=f'<p class="bib"><span>{t(*badge)}</span></p>' if badge else ''
+    _sp=SPICE.get(pid)
+    _pills=(f'<span class="sp {_sp}">{t(*SPICE_TAG[_sp])}</span>' if _sp else '')+(f'<span>{t(*badge)}</span>' if badge else '')
+    bdg=f'<p class="bib">{_pills}</p>' if _pills else ''
     if price: ex=ex+f'<p class="price"><b>{t("가격대","Price")}</b> {t(*price)}</p>'
     typ,area=tagk.split(' · ')
     return f'''<article class="card place" id="{pid}" data-c="{cat}" data-a="{AREA[area]}"><span class="tag"><span aria-hidden="true">{EMO[typ]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{bdg}{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
 
 # 미슐랭 가이드 베트남(2026)은 하노이·호치민·다낭만. 나트랑은 아직 미슐랭 도시가 아니다 → 아래 #michelin 주석
+# 향신료 태그 (카드 이름 아래). mild 순해요 / ask 고수 빼면 OK / herb 허브 듬뿍
+SPICE_TAG={"mild":("👌 순해요","👌 Mild"),"ask":("✋ 고수 빼면 OK","✋ OK without cilantro"),"herb":("🌿 허브 듬뿍","🌿 Lots of herbs")}
+SPICE={"p-em-oi-cam-ranh":"mild","p-chuon-chuon-kim":"mild","p-madam-phuong":"mild","p-mong-uoc":"mild","p-xom-bien":"mild","p-moc-seafood":"mild","p-vinh-xanh-seafood":"mild",
+       "p-pho-hanh-phuc-clay-pot-pho":"ask","p-banh-mi-phan":"ask","p-banh-mi-viet":"ask","p-bun-ca-nguyen-loan":"ask","p-hai-ca":"ask",
+       "p-nem-nuong-dang-van-quyen":"herb"}
 BIB=("🍽️ 현지인도 줄서는 집. 마음만은 빕구르망*","🍽️ Locals queue here too. Bib Gourmand at heart*")
 places=[
  place("see","성당 · 시내","Church · City","나트랑 대성당","Nha Trang Cathedral",
@@ -474,7 +481,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </section>
   <section class="card" id="r-food"><h3>{t("식당과 바","Restaurants and bar")}</h3>
   {ul([("<b>Kitchen by the Sea</b> · 07:00~22:00. 베트남 음식과 인터내셔널. 토요일 저녁에는 해산물·고기 뷔페.","<b>Kitchen by the Sea</b> · 07:00 to 22:00. Vietnamese and international. Seafood and meat buffet on Saturday evenings."),
-       ("<b>La Baia</b> · 이탈리안 해산물, 저녁 중심. 랍스터·새우·홍합·굴이 나오는 오션 플래터가 대표 메뉴.","<b>La Baia</b> · Italian seafood, mainly dinner. The ocean platter with lobster, shrimp, mussels and oysters is the signature."),
+       ("<b>La Baia</b> <span class=\"pill ok\">👌 순해요</span> · 이탈리안 해산물, 저녁 중심. 랍스터·새우·홍합·굴이 나오는 오션 플래터가 대표 메뉴.","<b>La Baia</b> <span class=\"pill ok\">👌 Mild</span> · Italian seafood, mainly dinner. The ocean platter with lobster, shrimp, mussels and oysters is the signature."),
        ("<b>Mojito's</b> · 11:00~21:30. 타파스와 칵테일.","<b>Mojito's</b> · 11:00 to 21:30. Tapas and cocktails."),
        ("<b>가격대</b> · 메인 요리 25만~60만 동, 스테이크 115만 동 안팎. 봉사료와 세금 약 15.5%가 따로 붙습니다.","<b>Prices</b> · Mains 250,000 to 600,000 dong, steak around 1,150,000 dong. About 15.5% service charge and tax is added.")])}
   <div class="stackbtns">
@@ -522,10 +529,24 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <h2 id="eat">{t("꼭 먹어볼 것","Must-eats")}</h2>
 <p class="muted" style="margin-bottom:10px">{t("메뉴 이름이 낯설면 베트남어 이름을 직원에게 보여 주세요.","If a dish name is unfamiliar, show the Vietnamese name to the staff.")}</p>
 <div class="stack">
+  <section class="card spicebox" id="spice"><h3>{t("향신료가 걱정되면","Worried about herbs and spice?")}</h3>
+  <p class="muted" style="margin-top:4px">{t("식당 카드에 이런 표시가 있어요.","Restaurant cards carry these tags.")}</p>
+  <ul class="spleg">
+    <li><span class="sp mild">{t("👌 순해요","👌 Mild")}</span><br>{t("향신료 걱정이 거의 없는 곳","Little to worry about")}</li>
+    <li><span class="sp ask">{t("✋ 고수 빼면 OK","✋ OK without cilantro")}</span><br>{t("주문할 때 한마디면 되는 곳","Just say so when ordering")}</li>
+    <li><span class="sp herb">{t("🌿 허브 듬뿍","🌿 Lots of herbs")}</span><br>{t("고수·민트를 싸 먹는 게 핵심. 고기만 먹어도 돼요","Wrapping with cilantro and mint is the point; the meat alone is fine too")}</li>
+  </ul>
+  <div class="say">
+    <p><b lang="vi">Không rau mùi</b>{t("콤 자우 무이 · 고수 빼 주세요","\"kohm zow moo-ee\" · No cilantro, please")}</p>
+    <p><b lang="vi">Không cay</b>{t("콤 까이 · 맵지 않게 해 주세요","\"kohm kai\" · Not spicy, please")}</p>
+  </div>
+  <p class="muted" style="margin-top:10px">{t("이 화면을 직원에게 보여 줘도 됩니다.","You can also just show this screen to the staff.")}</p>
+  </section>
   <section class="card"><h3>{t("해산물","Seafood")}</h3>
   <ul class="list">
     <li>{t("<b>랍스터·크레이피시</b> · 버터갈릭 구이나 치즈 구이가 인기입니다. 랍스터와 게를 넣으면 1인 30만~80만 동.","<b>Lobster and crayfish</b> · Butter garlic or cheese-grilled are the favorites. With lobster and crab, budget 300,000 to 800,000 dong per person.")}</li>
     <li>{t("<b>맛조개 모닝글로리 볶음</b>, 새우 구이, 조개찜, 해물라면.","<b>Razor clams with morning glory</b>, grilled shrimp, steamed clams, seafood ramen.")}</li>
+    <li>{t("🌶️ <b>매울 수 있는 것</b> · 새콤한 해물 핫팟(라우)과 고추가 들어간 볶음. 숯불구이·버터갈릭·치즈 구이는 향신료 없이 먹을 수 있어요.","🌶️ <b>Can be spicy</b> · The tangy seafood hot pot (lau) and stir-fries with chili. Charcoal-grilled, butter garlic and cheese-grilled dishes have no strong spice.")}</li>
     <li>{t("<b>주문 요령</b> · 수조에서 꺼내기 전에 kg당 가격을 확정하세요. 가격이 100g 기준인지 1kg 기준인지도 확인합니다.","<b>How to order</b> · Agree the price per kilogram before anything leaves the tank, and check whether the listed price is per 100 g or per 1 kg.")}</li>
   </ul>
   <p class="gosub">{t("숙소 근처","Near the resort")}</p>{go(("p-mong-uoc","몽억","Mong Uoc"),("p-xom-bien","쏨비엔","Xom Bien"),("p-thao-thien","타오티엔","Thao Thien"))}
@@ -574,7 +595,11 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .vnname{{color:var(--muted);font-size:.9rem;margin-top:2px!important}}
 .price{{font-size:.95rem}}
 .place .tag{{font-size:.85rem;font-weight:600;color:var(--accent)}}
-.bib{{margin:6px 0 2px}}.bib>span{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}
+.bib{{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:6px}}.bib>span{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}
+.bib>span.sp,.spleg .sp{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px}}
+.sp.mild{{background:var(--ok-bg);color:var(--ok)}}.sp.ask{{background:var(--plan-bg);color:var(--plan)}}.sp.herb{{background:var(--open-bg);color:var(--open)}}
+.spleg{{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}}.spleg li .sp{{margin-bottom:2px}}
+.spicebox{{background:var(--accent-soft)}}.spicebox .say{{display:flex;flex-direction:column;gap:10px;margin-top:10px}}.spicebox .say p{{background:var(--bg);border-radius:12px;padding:10px 14px}}.spicebox .say b{{display:block;font-size:1.35rem;font-weight:700;color:var(--accent)}}
 .michelin{{margin-top:12px;font-size:.92rem;color:var(--muted)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
