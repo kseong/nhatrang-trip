@@ -536,7 +536,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <p class="muted" style="margin-bottom:10px">{t("메뉴 이름이 낯설면 베트남어 이름을 직원에게 보여 주세요.","If a dish name is unfamiliar, show the Vietnamese name to the staff.")}</p>
 <div class="stack">
   <section class="card spicebox" id="spice"><h3>{t("향신료가 걱정되면","Worried about herbs and spice?")}</h3>
-  <p class="muted" style="margin-top:4px">{t("식당 카드에 이런 표시가 있어요.","Restaurant cards carry these tags.")}</p>
+  <p class="muted" style="margin-top:4px">{t("이 페이지의 식당 카드에 아래 표시를 붙여 두었어요. 식당에 실제로 있는 표시는 아니에요.","We added these tags to the restaurant cards on this page. You won't see them at the restaurants.")}</p>
   <ul class="spleg">
     <li><span class="sp mild">{t("👌 향신료 적어요","👌 Light on herbs")}</span><br>{t("고수 같은 향신료 걱정이 거의 없는 곳","Little cilantro or strong herbs to worry about")}</li>
     <li><span class="sp ask">{t("✋ 고수 빼면 OK","✋ OK without cilantro")}</span><br>{t("주문할 때 한마디면 되는 곳","Just say so when ordering")}</li>
