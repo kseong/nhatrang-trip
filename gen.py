@@ -542,8 +542,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><span class="sp herb">{t("🌿 허브 듬뿍","🌿 Lots of herbs")}</span><br>{t("고수·민트를 싸 먹는 게 핵심. 고기만 먹어도 돼요","Wrapping with cilantro and mint is the point; the meat alone is fine too")}</li>
   </ul>
   <div class="say">
-    <p><b lang="vi">Không rau mùi</b>{t("콤 자우 무이 · 고수 빼 주세요","\"kohm zow moo-ee\" · No cilantro, please")}</p>
-    <p><b lang="vi">Không cay</b>{t("콤 까이 · 맵지 않게 해 주세요","\"kohm kai\" · Not spicy, please")}</p>
+    <p><span><b lang="vi">Không rau mùi</b>{t("콤 자우 무이 · 고수 빼 주세요","\"kohm zow moo-ee\" · No cilantro, please")}</span><button type="button" class="saybtn" data-say="Không rau mùi" hidden>{t("▶ 듣기","▶ Listen")}</button></p>
+    <p><span><b lang="vi">Không cay</b>{t("콤 까이 · 맵지 않게 해 주세요","\"kohm kai\" · Not spicy, please")}</span><button type="button" class="saybtn" data-say="Không cay" hidden>{t("▶ 듣기","▶ Listen")}</button></p>
   </div>
   <p class="muted" style="margin-top:10px">{t("이 화면을 직원에게 보여 줘도 됩니다.","You can also just show this screen to the staff.")}</p>
   </section>
@@ -604,7 +604,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .bib>span.sp,.spleg .sp{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px}}
 .sp.mild{{background:var(--ok-bg);color:var(--ok)}}.sp.ask{{background:var(--plan-bg);color:var(--plan)}}.sp.herb{{background:var(--open-bg);color:var(--open)}}
 .spleg{{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}}.spleg li .sp{{margin-bottom:2px}}
-.spicebox{{background:var(--accent-soft)}}.spicebox .say{{display:flex;flex-direction:column;gap:10px;margin-top:10px}}.spicebox .say p{{background:var(--bg);border-radius:12px;padding:10px 14px}}.spicebox .say b{{display:block;font-size:1.35rem;font-weight:700;color:var(--accent)}}
+.spicebox{{background:var(--accent-soft)}}.spicebox .say{{display:flex;flex-direction:column;gap:10px;margin-top:10px}}.spicebox .say p{{background:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}}
+.saybtn{{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .9rem var(--body);cursor:pointer}}.saybtn[hidden]{{display:none}}.spicebox .say b{{display:block;font-size:1.35rem;font-weight:700;color:var(--accent)}}
 .michelin{{margin-top:12px;font-size:.92rem;color:var(--muted)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
@@ -800,6 +801,19 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   }});}});
   applyF();
   document.getElementById('langKo').addEventListener('click',applyF);document.getElementById('langEn').addEventListener('click',applyF);
+}})();
+</script>
+<script>
+(function(){{
+  /* 베트남어 듣기: 폰에 베트남어 음성이 있을 때만 버튼을 보인다 */
+  var ss=window.speechSynthesis,btns=document.querySelectorAll('.saybtn'),vo=null;
+  if(!ss||!btns.length||typeof SpeechSynthesisUtterance==='undefined')return;
+  function pick(){{var v=ss.getVoices();for(var i=0;i<v.length;i++){{if((v[i].lang||'').toLowerCase().replace('_','-').indexOf('vi')===0){{vo=v[i];break;}}}}
+    btns.forEach(function(b){{b.hidden=!vo;}});}}
+  pick();if(ss.addEventListener)ss.addEventListener('voiceschanged',pick);else ss.onvoiceschanged=pick;
+  btns.forEach(function(b){{b.addEventListener('click',function(){{
+    ss.cancel();var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=vo?vo.lang:'vi-VN';try{{if(vo)u.voice=vo;}}catch(e){{}}u.rate=0.8;ss.speak(u);
+  }});}});
 }})();
 </script>
 </body>
