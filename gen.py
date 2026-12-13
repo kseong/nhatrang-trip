@@ -430,6 +430,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 </svg>
   <p class="muted" style="margin-top:8px">{t("손으로 그린 약도입니다. 해안선은 단순하게 그렸습니다.","A hand-drawn sketch map. The coastline is simplified.")}</p>
   <p style="margin-top:12px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Cam+Ranh+International+Airport&destination=Nha+Trang+Cathedral&waypoints=Mia+Resort+Nha+Trang" target="_blank" rel="noopener">{t("구글맵에서 실제 지도 보기","See the real map in Google Maps")}</a></p>
+  <p style="margin-top:10px"><a class="btn" href="https://www.google.com/maps/d/viewer?mid=1glVv6ryuVfGdSsS_CoNP-A92lfddjAQ" target="_blank" rel="noopener">📍 {t("갈 곳·식당 전체 지도 (구글 지도)","All our places on one map (Google My Maps)")}</a></p>
 </section>
 
 <style>
