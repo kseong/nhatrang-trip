@@ -194,6 +194,10 @@ places=[
   "껍질을 벗기고 먹기 좋게 잘라 통에 담아 주는 과일 가게. 포크로 바로 먹을 수 있어 숙소에 사 가기 좋습니다. 더빙빙과 같은 박당 길에 있습니다. 12월에는 망고스틴이 제철이 아니라 없을 수 있습니다.",
   "A fruit shop that peels and cuts fruit into boxes, ready to eat with a fork. Handy to take back to the villa. On the same street as The Bing Bing. Mangosteen is out of season in December and may not be available.","MYMY FRUIT 148A Bạch Đằng Nha Trang",
   menu=("망고, 애플망고, 손질 과일 모둠","Mango, apple mango, mixed cut fruit"),vn="MYMY FRUIT, 148A Bạch Đằng",price=("망고 한 팩 9만 동 안팎 (블로그 기준), 매일 09:00~23:00","About 90,000 dong a box of mango (from a blog), daily 09:00 to 23:00")),
+ place("snack","과일 · 시내","Fruit · City","65B 과일가게 (원조)","65B Fruit Shop (the original)",
+  "쏨모이 시장 바로 앞 보쯔 거리의 과일 가게. 한국 여행객에게 '원조'로 알려진 곳으로, 망고·애플망고를 먹기 좋게 손질해 줍니다. 바로 옆 '65' 가게와 헷갈리기 쉬우니 간판의 65B를 확인하세요. 현금만 받습니다. 척칩(고구마 튀김)과 가까워 같이 들르기 좋습니다.",
+  "A fruit shop on Vo Tru Street right by Xom Moi Market, known to Korean travellers as 'the original'. They cut mango and apple mango ready to eat. The shop next door is called '65', so look for 65B on the sign. Cash only. Close to Chuc Chip (sweet potato fries), so the two pair well.","65B Võ Trứ Nha Trang trái cây",
+  menu=("애플망고, 망고, 손질 과일","Apple mango, mango, cut fruit"),vn="65B Đ. Võ Trứ",price=("애플망고 1kg 한 팩 6만 동쯤 (블로그 기준), 22:00까지","About 60,000 dong for a 1 kg pack of apple mango (from a blog), open until 22:00")),
  place("snack","카페 · 시내","Cafe · City","올라 카페","Ola Cafe",
   "분홍색 모로코풍 인테리어로 유명한 사진 찍기 좋은 카페. 사람이 적은 오전에 가면 좋습니다.",
   "A cafe known for its pink, Moroccan-style interior, popular for photos. Go in the morning when it is quieter.","Ola Cafe 31 Nguyễn Hữu Huân Nha Trang",
@@ -575,7 +579,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
     <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
     <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
-    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-mymy-fruit-cut-fruit","미미프루츠 (손질 과일)","MYMY Fruit (cut)"),("p-xom-moi-market","쏨모이 시장","Xom Moi Market"),("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
+    <li><b>{t("열대과일","Tropical fruit")}</b><br>{t("망고, 용과, 패션프루트. 마트나 시장에서 사서 숙소에서 드세요.","Mango, dragon fruit, passion fruit. Buy at a mart or market and eat at the villa.")}{go(("p-mymy-fruit-cut-fruit","미미프루츠 (손질 과일)","MYMY Fruit (cut)"),("p-65b-fruit-shop-the-original","65B 과일가게","65B Fruit Shop"),("p-xom-moi-market","쏨모이 시장","Xom Moi Market"),("p-lotte-mart-gold-coast-mall","롯데마트","Lotte Mart"),("p-dam-market","담시장","Dam Market"))}</li>
   </ul></section>
   <section class="card"><h3>{t("맥주","Beer")}</h3>
   <p class="muted" style="margin-top:6px">{t("마트에서 캔 하나에 1만 5천 동부터. 식당에서는 얼음을 넣어 마시기도 합니다.","From about 15,000 dong a can at a mart. Restaurants often serve it over ice.")}</p>
