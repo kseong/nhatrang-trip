@@ -698,8 +698,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
        ("<b>남프엉 과자</b> · 시내 남프엉 빵집의 코코넛 쿠키, 망고 펑리수, 커피 코코넛칩. 상자 포장이라 선물로 좋습니다.","<b>Nam Phuong sweets</b> · Coconut cookies, mango cakes and coffee coconut chips from Nam Phuong Bakery in the city. Boxed, so good as gifts."),
        ("<b>망고젤리</b> · 체리쉬, 탑젤리. 개별 포장이라 나눠 주기 좋습니다.","<b>Mango jelly</b> · Cherish and Top Jelly brands. Individually wrapped, easy to share."),
        ("<b>건과일</b> · 건망고, 잭프루트칩.","<b>Dried fruit</b> · Dried mango, jackfruit chips."),
-       ("<b>견과류</b> · 캐슈넛, 마카다미아. 선물로 좋습니다.","<b>Nuts</b> · Cashews and macadamias. A good gift."),
-       ("<b>한치·쥐포</b> · 나트랑은 바닷가라 말린 한치, 마른오징어, 쥐포 같은 건어물이 유명합니다. 맥주 안주로 좋고, 담시장과 쏨모이 시장에서 무게로 달아 팝니다. 가격은 흥정하세요.","<b>Dried squid and filefish jerky</b> · Being a seaside city, Nha Trang is known for dried cuttlefish, dried squid and filefish jerky. Great with beer. Dam Market and Xom Moi Market sell them by weight, and prices are negotiable."),
+       ("<b>견과류</b> · 캐슈넛, 마카다미아. 선물로 좋습니다. 예쁜 통에 든 것보다 비닐로 진공 포장된 것이 더 신선하고 맛있습니다.","<b>Nuts</b> · Cashews and macadamias. A good gift. Vacuum-sealed plastic packs are fresher and tastier than the pretty tins."),
+       ("<b>한치·쥐포</b> · 나트랑은 바닷가라 말린 한치, 마른오징어, 쥐포 같은 건어물이 유명합니다. 맥주 안주로 좋고, 담시장과 쏨모이 시장에서 무게로 달아 팝니다. 가격은 흥정하세요. 한치는 시장보다 시내 한인 가게에서 주문받아 파는 것이 품질이 가장 좋습니다.","<b>Dried squid and filefish jerky</b> · Being a seaside city, Nha Trang is known for dried cuttlefish, dried squid and filefish jerky. Great with beer. Dam Market and Xom Moi Market sell them by weight, and prices are negotiable. For dried cuttlefish, the best quality comes from Korean-run shops in the city that take orders, rather than the markets."),
        ("<b>통후추, 차, 초콜릿</b> · 푸꾸옥 통후추, 연꽃차·자스민차, 마루 초콜릿.","<b>Pepper, tea, chocolate</b> · Phu Quoc peppercorns, lotus and jasmine tea, Marou chocolate."),
        ("<b>쌀국수와 소스</b> · 인스턴트 쌀국수, 칠리소스.","<b>Noodles and sauces</b> · Instant pho, chili sauce.")])}
   </section>
