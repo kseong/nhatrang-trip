@@ -136,9 +136,3 @@ _js2="""
 """
 page=page.replace(_m_marker:="  var fs=document.querySelectorAll('.filters button')",_js2+_m_marker,1)
 
-# --- 꼭 먹어볼 것: 베트남어 음식 이름 옆 ▶ 듣기 ---
-_a=page.index('<h2 id="eat">'); _b=page.index('<h2 id=',_a+5)
-def _sayb(m): return m.group(0)+'<button type="button" class="saybtn" data-say="'+m.group(1)+'" hidden><span class="ko" lang="ko">▶ 듣기</span><span class="en" lang="en">▶ Listen</span></button>'
-_seg,_n=re.subn(r'(?<=</b>)<span class="vn" lang="vi">([^<]+)</span>',_sayb,page[_a:_b])
-assert _n>=8,_n
-page=page[:_a]+_seg+page[_b:]
