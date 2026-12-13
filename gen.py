@@ -17,7 +17,7 @@ def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e i
 # 장소 카드 꼬리표: "종류 · 지역". 지역은 AREA 네 가지 중 하나. 종류 이모지는 EMO.
 AREA={"숙소 근처·깜란":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
 EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆","네일":"💅","헤드스파":"🧖","이발소":"💈",
-     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒"}
+     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒","빵집":"🥐"}
 def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None,badge=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
     if menu: ex=f'<p class="menu"><b>{t("대표 메뉴","What to order")}</b><br>{t(*menu)}</p>'+ex
@@ -221,6 +221,11 @@ places=[
  place("shop","시장 · 시내","Market · City","담시장","Dam Market",
   "현지 재래시장. 건어물, 커피, 캐슈넛, 말린 망고, 원피스, 라탄백. 처음에 2~3배를 부르니 부른 값의 40~50%부터 흥정하세요. 오전이 좋습니다.",
   "A local market. Dried seafood, coffee, cashews, dried mango, dresses, rattan bags. Opening prices are two to three times too high, so start at 40 to 50% of the asking price. Mornings are best.","Chợ Đầm Nha Trang",vn="Chợ Đầm"),
+ place("shop","빵집 · 시내","Bakery · City","남프엉 (기념품 빵집)","Nam Phuong Bakery",
+  "나트랑 기념품 과자로 이름난 빵집. 망고 펑리수와 코코넛 쿠키, 커피맛 코코넛칩을 상자나 봉지로 포장해 팔아 선물 사기 좋습니다.",
+  "A bakery known for Nha Trang souvenir sweets: mango pineapple-style cakes, coconut cookies and coffee coconut chips, boxed or bagged for gifts.","Tiệm bánh Nam Phương 26 Tô Hiến Thành Nha Trang",
+  vn="Tiệm bánh Nam Phương, 26 Tô Hiến Thành",menu=("망고 펑리수, 코코넛 쿠키 (Bánh dừa), 커피 코코넛칩","Mango pineapple-style cake, coconut cookies (banh dua), coffee coconut chips"),
+  price=("코코넛 쿠키 1봉지 12만 동, 망고 펑리수 12개입 32만 동. 매일 09:00~22:00 (방문 전 구글맵 확인)","Coconut cookies 120,000 dong a bag, mango cakes 320,000 dong for 12. Daily 09:00 to 22:00 (check Google Maps first)")),
  place("shop","마트 · 시내","Supermarket · City","롯데마트 (골드코스트몰)","Lotte Mart (Gold Coast Mall)",
   "간식, 커피, 건과일, 기념품, 한국 식료품을 한 번에. 정찰제이고 카드가 됩니다. 빌라에서 마실 물과 음료도 여기서 사면 리조트보다 훨씬 쌉니다.",
   "Snacks, coffee, dried fruit, souvenirs and Korean groceries in one stop. Fixed prices and cards accepted. Water and drinks for the villa cost far less here than at the resort.","Lotte Mart Gold Coast Nha Trang",vn="Lotte Mart Gold Coast"),
@@ -689,6 +694,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   {ul([("<b>커피</b> · G7, 쭝응우옌 같은 믹스커피와 원두.","<b>Coffee</b> · Instant mixes and beans such as G7 and Trung Nguyen."),
        ("<b>코코넛 커피 믹스</b> · 파란 상자의 아치카페 코코넛 카푸치노. 코코넛 커피를 집에서 타 마실 수 있습니다.","<b>Coconut coffee mix</b> · Archcafe Coconut Cappuccino, in the blue box. Coconut coffee you can make at home."),
        ("<b>코코넛 과자</b> · 코코넛 크래커(롯데마트 자체 상품, THD)와 코코넛칩. 크래커는 낱개 포장이고 10개에 2만 동대.","<b>Coconut snacks</b> · Coconut crackers (Lotte Mart's own brand, THD) and coconut chips. The crackers are individually wrapped, a little over 20,000 dong for ten."),
+       ("<b>남프엉 과자</b> · 시내 남프엉 빵집의 코코넛 쿠키, 망고 펑리수, 커피 코코넛칩. 상자 포장이라 선물로 좋습니다.","<b>Nam Phuong sweets</b> · Coconut cookies, mango cakes and coffee coconut chips from Nam Phuong Bakery in the city. Boxed, so good as gifts."),
        ("<b>망고젤리</b> · 체리쉬, 탑젤리. 개별 포장이라 나눠 주기 좋습니다.","<b>Mango jelly</b> · Cherish and Top Jelly brands. Individually wrapped, easy to share."),
        ("<b>건과일</b> · 건망고, 잭프루트칩.","<b>Dried fruit</b> · Dried mango, jackfruit chips."),
        ("<b>견과류</b> · 캐슈넛, 마카다미아. 선물로 좋습니다.","<b>Nuts</b> · Cashews and macadamias. A good gift."),
