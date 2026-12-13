@@ -604,7 +604,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .bib>span.sp,.spleg .sp{{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px}}
 .sp.mild{{background:var(--ok-bg);color:var(--ok)}}.sp.ask{{background:var(--plan-bg);color:var(--plan)}}.sp.herb{{background:var(--open-bg);color:var(--open)}}
 .spleg{{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}}.spleg li .sp{{margin-bottom:2px}}
-.spicebox{{background:var(--accent-soft)}}.spicebox .say{{display:flex;flex-direction:column;gap:10px;margin-top:10px}}.spicebox .say p{{background:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}}
+.spicebox{{background:var(--accent-soft)}}.spicebox .say{{display:flex;flex-direction:column;gap:10px;margin-top:10px}}.spicebox .say p{{background:var(--bg);border-radius:12px;padding:10px 14px}}.spicebox .say b{{display:block;font-size:1.35rem;font-weight:700;color:var(--accent)}}
 .michelin{{margin-top:12px;font-size:.92rem;color:var(--muted)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
