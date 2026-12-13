@@ -606,7 +606,8 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .sp.mild{{background:var(--ok-bg);color:var(--ok)}}.sp.ask{{background:var(--plan-bg);color:var(--plan)}}.sp.herb{{background:var(--open-bg);color:var(--open)}}
 .spleg{{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}}.spleg li .sp{{margin-bottom:2px}}
 .spicebox{{background:var(--accent-soft)}}.spicebox .say{{display:flex;flex-direction:column;gap:10px;margin-top:10px}}.spicebox .say p{{background:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}}
-.saybtn{{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .9rem var(--body);cursor:pointer}}.saybtn[hidden]{{display:none}}.spicebox .say b{{display:block;font-size:1.35rem;font-weight:700;color:var(--accent)}}
+.saybtn{{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .9rem var(--body);cursor:pointer}}.saybtn[hidden]{{display:none}}
+.saytoast{{position:fixed;left:14px;right:14px;bottom:84px;z-index:12;max-width:552px;margin:0 auto;padding:14px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:.95rem;line-height:1.55;box-shadow:0 6px 20px rgba(0,0,0,.25)}}.saytoast[hidden]{{display:none}}.spicebox .say b{{display:block;font-size:1.35rem;font-weight:700;color:var(--accent)}}
 .michelin{{margin-top:12px;font-size:.92rem;color:var(--muted)}}
 .place p{{margin-top:6px}}
 .ph{{margin:10px 0 4px}}
@@ -817,13 +818,28 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <script>
 (function(){{
   /* 베트남어 듣기: 폰에 베트남어 음성이 있을 때만 버튼을 보인다 */
-  var ss=window.speechSynthesis,btns=document.querySelectorAll('.saybtn,.sayhint'),vo=null;
+  var ss=window.speechSynthesis,btns=document.querySelectorAll('.saybtn'),shows=document.querySelectorAll('.saybtn,.sayhint'),vo=null,root=document.documentElement,toast=null,tt=null;
   if(!ss||!btns.length||typeof SpeechSynthesisUtterance==='undefined')return;
-  function pick(){{var v=ss.getVoices();for(var i=0;i<v.length;i++){{if((v[i].lang||'').toLowerCase().replace('_','-').indexOf('vi')===0){{vo=v[i];break;}}}}
-    btns.forEach(function(b){{b.hidden=!vo;}});}}
+  function pick(){{var v=ss.getVoices();vo=null;for(var i=0;i<v.length;i++){{if((v[i].lang||'').toLowerCase().replace('_','-').indexOf('vi')===0){{vo=v[i];break;}}}}
+    shows.forEach(function(b){{b.hidden=!vo;}});}}
   pick();if(ss.addEventListener)ss.addEventListener('voiceschanged',pick);else ss.onvoiceschanged=pick;
+  function warn(){{
+    if(!toast){{toast=document.createElement('div');toast.className='saytoast';toast.setAttribute('role','status');document.body.appendChild(toast);toast.addEventListener('click',function(){{toast.hidden=true;}});}}
+    toast.textContent=root.classList.contains('en')?'No sound? Turn off silent mode and raise the volume. If you opened this inside KakaoTalk or Instagram, open it in Safari or Chrome.':'소리가 안 나요? 무음 모드를 끄고 소리를 키워 보세요. 카카오톡·인스타그램 안에서 열었다면 사파리나 크롬으로 열어 주세요.';
+    toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){{toast.hidden=true;}},7000);
+  }}
+  function say(text){{
+    var u=new SpeechSynthesisUtterance(text),started=false;
+    u.lang=vo?vo.lang:'vi-VN';try{{if(vo)u.voice=vo;}}catch(e){{}}u.rate=0.85;u.volume=1;
+    u.onstart=function(){{started=true;if(toast)toast.hidden=true;}};
+    u.onerror=function(e){{if(!started&&e&&e.error!=='interrupted'&&e.error!=='canceled')warn();}};
+    try{{ss.resume();}}catch(e){{}}
+    ss.speak(u);
+    setTimeout(function(){{if(!started&&!ss.speaking)warn();}},2000);
+  }}
   btns.forEach(function(b){{b.addEventListener('click',function(){{
-    ss.cancel();var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=vo?vo.lang:'vi-VN';try{{if(vo)u.voice=vo;}}catch(e){{}}u.rate=0.8;ss.speak(u);
+    var text=b.getAttribute('data-say');
+    if(ss.speaking||ss.pending){{ss.cancel();setTimeout(function(){{say(text);}},150);}}else say(text);
   }});}});
 }})();
 </script>
