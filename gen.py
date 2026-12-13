@@ -36,8 +36,8 @@ def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=
     return f'''<article class="card place" id="{pid}" data-c="{cat}" data-a="{AREA[area]}"><span class="tag"><span aria-hidden="true">{EMO[typ]}</span> {t(tagk,tage)}</span><h3>{t(name_k,name_e)}</h3>{bdg}{vnh}{imgh}<p>{t(dk,de)}</p>{ex}{ph}{btns}</article>'''
 
 # 미슐랭 가이드 베트남(2026)은 하노이·호치민·다낭만. 나트랑은 아직 미슐랭 도시가 아니다 → 아래 #michelin 주석
-# 향신료 태그 (카드 이름 아래). mild 순해요 / ask 고수 빼면 OK / herb 허브 듬뿍
-SPICE_TAG={"mild":("👌 순해요","👌 Mild"),"ask":("✋ 고수 빼면 OK","✋ OK without cilantro"),"herb":("🌿 허브 듬뿍","🌿 Lots of herbs")}
+# 향신료 태그 (카드 이름 아래). mild 향신료 적어요 (맵기와는 다름) / ask 고수 빼면 OK / herb 허브 듬뿍
+SPICE_TAG={"mild":("👌 향신료 적어요","👌 Light on herbs"),"ask":("✋ 고수 빼면 OK","✋ OK without cilantro"),"herb":("🌿 허브 듬뿍","🌿 Lots of herbs")}
 SPICE={"p-em-oi-cam-ranh":"mild","p-chuon-chuon-kim":"mild","p-madam-phuong":"mild","p-mong-uoc":"mild","p-xom-bien":"mild","p-moc-seafood":"mild","p-vinh-xanh-seafood":"mild",
        "p-pho-hanh-phuc-clay-pot-pho":"ask","p-banh-mi-phan":"ask","p-banh-mi-viet":"ask","p-bun-ca-nguyen-loan":"ask","p-hai-ca":"ask",
        "p-nem-nuong-dang-van-quyen":"herb"}
@@ -481,7 +481,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </section>
   <section class="card" id="r-food"><h3>{t("식당과 바","Restaurants and bar")}</h3>
   {ul([("<b>Kitchen by the Sea</b> · 07:00~22:00. 베트남 음식과 인터내셔널. 토요일 저녁에는 해산물·고기 뷔페.","<b>Kitchen by the Sea</b> · 07:00 to 22:00. Vietnamese and international. Seafood and meat buffet on Saturday evenings."),
-       ("<b>La Baia</b> <span class=\"pill ok\">👌 순해요</span> · 이탈리안 해산물, 저녁 중심. 랍스터·새우·홍합·굴이 나오는 오션 플래터가 대표 메뉴.","<b>La Baia</b> <span class=\"pill ok\">👌 Mild</span> · Italian seafood, mainly dinner. The ocean platter with lobster, shrimp, mussels and oysters is the signature."),
+       ("<b>La Baia</b> <span class=\"pill ok\">👌 향신료 적어요</span> · 이탈리안 해산물, 저녁 중심. 랍스터·새우·홍합·굴이 나오는 오션 플래터가 대표 메뉴.","<b>La Baia</b> <span class=\"pill ok\">👌 Light on herbs</span> · Italian seafood, mainly dinner. The ocean platter with lobster, shrimp, mussels and oysters is the signature."),
        ("<b>Mojito's</b> · 11:00~21:30. 타파스와 칵테일.","<b>Mojito's</b> · 11:00 to 21:30. Tapas and cocktails."),
        ("<b>가격대</b> · 메인 요리 25만~60만 동, 스테이크 115만 동 안팎. 봉사료와 세금 약 15.5%가 따로 붙습니다.","<b>Prices</b> · Mains 250,000 to 600,000 dong, steak around 1,150,000 dong. About 15.5% service charge and tax is added.")])}
   <div class="stackbtns">
@@ -532,7 +532,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <section class="card spicebox" id="spice"><h3>{t("향신료가 걱정되면","Worried about herbs and spice?")}</h3>
   <p class="muted" style="margin-top:4px">{t("식당 카드에 이런 표시가 있어요.","Restaurant cards carry these tags.")}</p>
   <ul class="spleg">
-    <li><span class="sp mild">{t("👌 순해요","👌 Mild")}</span><br>{t("향신료 걱정이 거의 없는 곳","Little to worry about")}</li>
+    <li><span class="sp mild">{t("👌 향신료 적어요","👌 Light on herbs")}</span><br>{t("고수 같은 향신료 걱정이 거의 없는 곳","Little cilantro or strong herbs to worry about")}</li>
     <li><span class="sp ask">{t("✋ 고수 빼면 OK","✋ OK without cilantro")}</span><br>{t("주문할 때 한마디면 되는 곳","Just say so when ordering")}</li>
     <li><span class="sp herb">{t("🌿 허브 듬뿍","🌿 Lots of herbs")}</span><br>{t("고수·민트를 싸 먹는 게 핵심. 고기만 먹어도 돼요","Wrapping with cilantro and mint is the point; the meat alone is fine too")}</li>
   </ul>
