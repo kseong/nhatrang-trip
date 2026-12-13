@@ -524,6 +524,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 .eats{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}}
 .eats li{{padding:14px 0;border-top:1px solid var(--line)}}.eats li:first-child{{border-top:0;padding-top:0}}.eats li:last-child{{padding-bottom:0}}
 .eats .vn{{color:var(--muted);font-size:.88rem;font-weight:500;margin-left:6px}}
+.eats .saybtn{{min-height:44px;padding:0 12px;margin-left:8px;font-size:.82rem;background:var(--accent-soft);color:var(--accent);vertical-align:middle}}
 .go{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}}
 .golab{{font-size:.8rem;color:var(--muted);width:100%}}
 .go a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none}}
@@ -721,6 +722,16 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 
 <h2 id="tips">{t("현지 팁","Local tips")}</h2>
 <div class="stack">
+  <section class="card spicebox" id="phrases"><h3>{t("자주 쓰는 베트남어","Handy Vietnamese")}</h3>
+  <p class="muted" style="margin-top:4px">{t("직원에게 화면을 보여 줘도 됩니다.","You can also show this screen to the staff.")}<span class="sayhint" hidden>{t(" ▶ 듣기를 누르면 폰이 베트남어로 읽어 줍니다."," Tap ▶ Listen and the phone reads it in Vietnamese.")}</span></p>
+  <div class="say">
+    <p><span><b lang="vi">Xin chào</b>{t("신 짜오 · 안녕하세요","\"sin chow\" · Hello")}</span><button type="button" class="saybtn" data-say="Xin chào" hidden>{t("▶ 듣기","▶ Listen")}</button></p>
+    <p><span><b lang="vi">Cảm ơn</b>{t("깜 언 · 감사합니다","\"gahm un\" · Thank you")}</span><button type="button" class="saybtn" data-say="Cảm ơn" hidden>{t("▶ 듣기","▶ Listen")}</button></p>
+    <p><span><b lang="vi">Bao nhiêu tiền?</b>{t("바오 니에우 띠엔 · 얼마예요?","\"bow nyew tee-en\" · How much is it?")}</span><button type="button" class="saybtn" data-say="Bao nhiêu tiền?" hidden>{t("▶ 듣기","▶ Listen")}</button></p>
+    <p><span><b lang="vi">Tính tiền</b>{t("띤 띠엔 · 계산해 주세요","\"tin tee-en\" · The bill, please")}</span><button type="button" class="saybtn" data-say="Tính tiền" hidden>{t("▶ 듣기","▶ Listen")}</button></p>
+  </div>
+  <p class="muted" style="margin-top:10px">{t("고수 빼 주세요, 맵지 않게 해 주세요는 꼭 먹어볼 것의 향신료 상자에 있어요.","No cilantro and Not spicy are in the spice box under Must-eats.")}</p>
+  </section>
   <section class="card"><h3>{t("날씨와 옷","Weather and clothes")}</h3>
   {ul([("낮 27~28°C, 밤 22~23°C. 우기 끝자락이라 소나기가 지나갈 수 있습니다.","27 to 28°C by day, 22 to 23°C at night. It is the tail of the rainy season, so expect passing showers."),
        ("반팔에 얇은 긴팔 겉옷, 접이식 우산, 모기 기피제.","Short sleeves plus a light long-sleeve layer, a folding umbrella and mosquito repellent."),
@@ -806,7 +817,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <script>
 (function(){{
   /* 베트남어 듣기: 폰에 베트남어 음성이 있을 때만 버튼을 보인다 */
-  var ss=window.speechSynthesis,btns=document.querySelectorAll('.saybtn'),vo=null;
+  var ss=window.speechSynthesis,btns=document.querySelectorAll('.saybtn,.sayhint'),vo=null;
   if(!ss||!btns.length||typeof SpeechSynthesisUtterance==='undefined')return;
   function pick(){{var v=ss.getVoices();for(var i=0;i<v.length;i++){{if((v[i].lang||'').toLowerCase().replace('_','-').indexOf('vi')===0){{vo=v[i];break;}}}}
     btns.forEach(function(b){{b.hidden=!vo;}});}}
