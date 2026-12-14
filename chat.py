@@ -1,7 +1,8 @@
 # 물어보기 챗봇 화면 (Deep Chat 패키지 사용). gen.py 끝에서 post.py 다음에 실행된다.
 # 서버가 아직 없어서 CHAT_URL 이 비어 있으면 "준비 중" 답만 한다.
 # 서버 전까지는 주소에 ?chat 을 붙여야 버튼이 보인다 (가족에게는 안 보임).
-CHAT_URL = ""
+CHAT_URL = "https://nhatrang-ask.kiae-seong.workers.dev"
+CHAT_LIVE = False  # 서버 배포가 끝나면 True: ?chat 없이도 버튼이 보인다
 DEEPCHAT = "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js"
 
 _chat_html = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
@@ -31,7 +32,7 @@ _chat_js = """
   var CHAT_URL=@URL@, SRC=@SRC@;
   var btn=document.getElementById('askBtn'),panel=document.getElementById('askPanel'),body=document.getElementById('askBody'),root=document.documentElement;
   var q=new URLSearchParams(location.search);
-  if(CHAT_URL||q.has('chat'))btn.hidden=false;
+  if(@LIVE@||q.has('chat'))btn.hidden=false;
   var dc=null,dcLang=null;
   function en(){return root.classList.contains('en');}
   var TXT={
@@ -73,7 +74,7 @@ _chat_js = """
       '#messages{padding:8px 12px}#chat-view{background:var(--bg)}a{color:var(--accent)}';
     dc.errorMessages={displayServiceErrorMessages:false,overrides:{default:T.err}};
     if(CHAT_URL){
-      dc.connect={url:CHAT_URL,method:'POST',stream:true,additionalBodyProps:{lang:L}};
+      dc.connect={url:CHAT_URL,method:'POST'};
     }else{
       dc.connect={handler:function(b,signals){setTimeout(function(){signals.onResponse({text:T.wait});},500);}};
     }
@@ -95,7 +96,45 @@ _chat_js = """
   document.getElementById('askClose').addEventListener('click',function(){open(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false);});
 })();
-""".replace("@URL@", repr(CHAT_URL)).replace("@SRC@", repr(DEEPCHAT))
+""".replace("@URL@", repr(CHAT_URL)).replace("@LIVE@", "true" if CHAT_LIVE else "false").replace("@SRC@", repr(DEEPCHAT))
+
+# 1) 페이지 본문(한국어)을 글자만 뽑아 worker/knowledge.txt 로 저장 (챗봇 서버가 아는 내용, gitignore)
+import html.parser as _hp
+class _Text(_hp.HTMLParser):
+    BLOCK = {"p", "li", "h1", "h2", "h3", "div", "section", "dt", "dd", "br", "tr", "summary", "details", "header", "label", "ul", "ol", "dl", "table"}
+    VOID = {"br", "img", "input", "meta", "link", "hr", "source", "wbr"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out = []; self.stack = []; self.skip = 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get("class") or "").split()
+        hide = tag in ("script", "style", "svg", "button", "nav") or "en" in cls or "totop" in cls or "hidden" in a or a.get("aria-hidden") == "true"
+        if tag in self.BLOCK: self.out.append("\n")
+        if tag == "h2": self.out.append("\n## ")
+        if tag == "h3": self.out.append("### ")
+        if tag == "li": self.out.append("- ")
+        if tag in self.VOID: return
+        self.stack.append(hide)
+        if hide: self.skip += 1
+    def handle_endtag(self, tag):
+        if tag in self.VOID: return
+        if self.stack and self.stack.pop(): self.skip -= 1
+        if tag in self.BLOCK: self.out.append("\n")
+    def handle_data(self, d):
+        if not self.skip: self.out.append(d)
+
+def _knowledge(src):
+    i = src.index("<header class=\"top\">"); j = src.index("</main>")
+    p = _Text(); p.feed(src[i:j])
+    lines = [" ".join(l.split()) for l in "".join(p.out).split("\n")]
+    text = "\n".join(l for l in lines if l and l not in ("-", "##", "###"))
+    return text.replace("\n## ", "\n\n## ")
+
+_kn = _knowledge(page)
+assert len(_kn) > 3000, len(_kn)
+_os.makedirs(_os.path.join(_here, "worker"), exist_ok=True)
+open(_os.path.join(_here, "worker", "knowledge.txt"), "w", encoding="utf-8").write(_kn + "\n")
 
 page = page.replace('</style>\n</head>', _chat_css + '</style>\n</head>', 1)
 assert _chat_css in page

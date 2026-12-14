@@ -1,0 +1,61 @@
+# "물어보기" 챗봇 서버(Cloudflare Worker)를 배포한다.
+# 필요한 GitHub 비밀값 (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ANTHROPIC_API_KEY
+# 비밀값이 아직 없으면 아무것도 하지 않고 끝난다.
+name: Deploy chat worker
+
+# main 에 push 할 때마다 (페이지 내용이 바뀌면 챗봇이 아는 내용도 바뀐다), 또는 손으로 실행
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Check secrets
+        if: env.READY != 'true'
+        run: echo "::notice::챗봇 비밀값이 아직 없어 배포하지 않습니다."
+      - uses: actions/checkout@v4
+        if: env.READY == 'true'
+      - uses: actions/setup-python@v5
+        if: env.READY == 'true'
+        with:
+          python-version: '3.x'
+      - name: Build knowledge
+        if: env.READY == 'true'
+        run: python3 gen.py
+      - uses: actions/setup-node@v4
+        if: env.READY == 'true'
+        with:
+          node-version: '22'
+      - name: Install
+        if: env.READY == 'true'
+        working-directory: worker
+        run: npm ci
+      - name: Deploy
+        id: deploy
+        if: env.READY == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          packageManager: npm
+          secrets: |
+            ANTHROPIC_API_KEY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Show address
+        if: env.READY == 'true'
+        run: echo "::notice::WORKER_URL=${{ steps.deploy.outputs.deployment-url }}"
