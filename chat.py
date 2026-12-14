@@ -43,7 +43,7 @@ _chat_js = """
     ko:{hello:'안녕하세요, Ki-AI예요! 나트랑 여행에 대해 물어보세요.<br>예를 들면 이런 것들이요.',
         sug:['12월 25일에 뭐 해요?','리조트에서 시내까지 어떻게 가요?','고수 빼 달라는 말은 베트남어로 뭐예요?'],
         ph:'궁금한 것을 적어 주세요',wait:'아직 준비 중이에요. 곧 답할 수 있게 할게요.',err:'지금은 답을 못 가져왔어요. 잠시 뒤 다시 해 주세요.'},
-    en:{hello:'Hi, I\'m Ki-AI! Ask anything about the Nha Trang trip.<br>For example:',
+    en:{hello:'Hi, I’m Ki-AI! Ask anything about the Nha Trang trip.<br>For example:',
         sug:['What are we doing on Dec 25?','How do we get from the resort to the city?','How do I say "no cilantro" in Vietnamese?'],
         ph:'Type your question',wait:'Not ready yet. Answers are coming soon.',err:"Couldn't get an answer just now. Please try again in a moment."}
   };
