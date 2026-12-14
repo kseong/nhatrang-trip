@@ -7,14 +7,18 @@ DEEPCHAT = "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js
 
 _ask_btn = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
  '<span aria-hidden="true">💬</span><span class="ko" lang="ko">AI에게 물어보기</span><span class="en" lang="en">Ask AI</span></button>')
-_chat_html = ('<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
+_ask_fab = ('<button class="askbtn askfab" id="askFab" type="button" hidden aria-haspopup="dialog">'
+ '<span aria-hidden="true">💬</span><span class="ko" lang="ko">AI에게 묻기</span><span class="en" lang="en">Ask AI</span></button>')
+_chat_html = (_ask_fab + '<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
  '<div class="askhead"><h2 id="askTitle"><span aria-hidden="true">💬</span> <span class="ko" lang="ko">여행 물어보기</span><span class="en" lang="en">Ask about the trip</span></h2>'
  '<button class="askclose" id="askClose" type="button"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></button></div>'
  '<p class="asknote"><span class="ko" lang="ko">이 페이지 내용으로만 답해요. 질문과 답은 기애가 보고 페이지를 보완해요. 중요한 것은 안내에서 한 번 더 확인해 주세요.</span>'
  '<span class="en" lang="en">Answers come from this page only. Kiae reads the questions and answers to improve the page. Check anything important in the guide.</span></p>'
  '<div class="askbody" id="askBody"></div></div>')
 
-_chat_css = """.askbtn{margin-top:12px;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}
+_chat_css = """.askbtn{margin-top:12px;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--ai);color:var(--on-ai);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}
+.askfab{position:fixed;right:14px;bottom:78px;z-index:6;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.askfab[hidden]{display:none}
 .askbtn[hidden],.askpanel[hidden]{display:none}
 .askpanel{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;max-width:580px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg)}
 @media (min-width:600px){.askpanel{box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}}
@@ -100,6 +104,12 @@ _chat_js = """
     else btn.focus();
   }
   btn.addEventListener('click',function(){open(true);});
+  var fab=document.getElementById('askFab');
+  fab.addEventListener('click',function(){open(true);});
+  // 위쪽 버튼이 화면에서 사라지면 오른쪽 아래(목차 위)에 떠 있는 버튼을 보인다
+  if(!btn.hidden&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){fab.hidden=es[0].isIntersecting;}).observe(btn);
+  }
   document.getElementById('askClose').addEventListener('click',function(){open(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false);});
 })();

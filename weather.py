@@ -1,24 +1,23 @@
-# 날씨 한 줄 (Open-Meteo, 키 없음). 바로가기 목록 바로 위. 누르면 여행 기간(12/23~30) 하루별 예보가 펼쳐진다.
-# 위치는 리조트(깜란 바이다이) 근처. gen.py 끝에서 chat.py 다음에 실행된다.
-_wx_html = ('<details class="wx" id="wx" hidden><summary id="wxNow"></summary>'
- '<div class="wxdays" id="wxDays"></div>'
- '<p class="wxsrc"><span class="ko" lang="ko">리조트 근처 예보 · Open-Meteo. 예보는 약 2주 앞까지 나와요.</span>'
- '<span class="en" lang="en">Forecast near the resort · Open-Meteo. Forecasts reach about two weeks ahead.</span></p></details>')
+# 날씨 (Open-Meteo, 키 없음). 바로가기 목록 바로 위에 항상 보인다.
+# 첫 줄: 지금 날씨와 현지 시각. 둘째 줄: 여행 기간(12/23~30) 하루별 예보를 좌우로 넘겨 본다.
+# 위치는 리조트(깜란 바이다이) 근처. 한국어는 섭씨, 영어는 화씨. gen.py 끝에서 chat.py 다음에 실행된다.
+_wx_html = ('<section class="wx" id="wx" hidden aria-label="날씨 Weather">'
+ '<p class="wxnow" id="wxNow"></p>'
+ '<div class="wxrow" id="wxDays" tabindex="0" aria-label="여행 기간 예보 Trip forecast"></div>'
+ '<p class="wxsrc"><span class="ko" lang="ko">리조트 근처 예보 · Open-Meteo · 옆으로 넘겨 보세요. 예보는 약 2주 앞까지 나와요.</span>'
+ '<span class="en" lang="en">Forecast near the resort · Open-Meteo · Swipe for more days. Forecasts reach about two weeks ahead.</span></p></section>')
 
-_wx_css = """.wx{margin:14px 0 0;border-radius:14px;background:var(--surface)}
+_wx_css = """.wx{margin:14px 0 0;padding:10px 0 4px;border-radius:14px;background:var(--surface)}
 .wx[hidden]{display:none}
-.wx>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;font-weight:600}
-.wx>summary::-webkit-details-marker{display:none}
-.wx>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin-bottom:4px}
-.wx[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
-.wx .muted2{color:var(--muted);font-weight:400}
-.wxdays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 10px 4px}
-.wxday{text-align:center;padding:8px 2px;border-radius:10px;background:var(--bg);font-size:.88rem;line-height:1.35}
+.wxnow{margin:0 14px 8px;font-weight:600;line-height:1.4}
+.wxnow .muted2{color:var(--muted);font-weight:400}
+.wxrow{display:flex;gap:6px;overflow-x:auto;padding:0 14px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.wxday{flex:0 0 88px;scroll-snap-align:start;text-align:center;padding:8px 2px;border-radius:10px;background:var(--bg);font-size:.88rem;line-height:1.35}
 .wxday b{display:block;font-size:.85rem}
 .wxday .ic{font-size:1.3rem;display:block}
 .wxday .rain{color:var(--plan)}
 .wxday.none{color:var(--muted)}
-.wxsrc{margin:6px 14px 10px;font-size:.78rem;color:var(--muted)}
+.wxsrc{margin:4px 14px 6px;font-size:.78rem;color:var(--muted)}
 """
 
 _wx_js = """
@@ -38,23 +37,26 @@ _wx_js = """
     return['⛈️','뇌우','Storm'];
   }
   function T(ko,en){return '<span class="ko" lang="ko">'+ko+'</span><span class="en" lang="en">'+en+'</span>';}
+  function C(v){return Math.round(v)+'°';}
+  function F(v){return Math.round(v*9/5+32)+'°F';}
+  function P(v){return v==null?'-':v;}
   var KD=['일','월','화','수','목','금','토'],ED=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   fetch(URL_).then(function(r){return r.json();}).then(function(d){
-    var c=d.current,w=W(c.weather_code),dl=d.daily,i0=0;
-    var today=dl.time[0];
-    var rain=dl.precipitation_probability_max[0];
-    document.getElementById('wxNow').innerHTML='<span aria-hidden="true">'+w[0]+'</span>'+
-      T('나트랑 지금 '+Math.round(c.temperature_2m)+'° '+w[1],'Nha Trang now '+Math.round(c.temperature_2m)+'° '+w[2])+
-      ' <span class="muted2">'+T('· 오늘 비 '+(rain==null?'-':rain)+'%','· rain today '+(rain==null?'-':rain)+'%')+'</span>';
+    var c=d.current,w=W(c.weather_code),dl=d.daily,rain=dl.precipitation_probability_max[0];
+    var hm=(c.time||'').slice(11,16),h=+hm.slice(0,2),m=hm.slice(3,5);
+    var ko12=(h<12?'오전 ':'오후 ')+((h%12)||12)+':'+m,en12=((h%12)||12)+':'+m+(h<12?' AM':' PM');
+    document.getElementById('wxNow').innerHTML='<span aria-hidden="true">'+w[0]+'</span> '+
+      T('나트랑 지금 '+C(c.temperature_2m)+' '+w[1],'Nha Trang now '+F(c.temperature_2m)+' '+w[2])+
+      ' <span class="muted2">'+T('· 오늘 비 '+P(rain)+'% · 현지 '+ko12,'· rain today '+P(rain)+'% · local '+en12)+'</span>';
     var html='';
     for(var day=23;day<=30;day++){
-      var key='2026-12-'+day,j=dl.time.indexOf(key),dt=new Date(key+'T00:00:00'),wd=dt.getDay();
+      var key='2026-12-'+day,j=dl.time.indexOf(key),wd=new Date(key+'T00:00:00').getDay();
       var head='<b>'+T('12/'+day+' '+KD[wd],'Dec '+day+' '+ED[wd])+'</b>';
       if(j<0||dl.weather_code[j]==null){html+='<div class="wxday none">'+head+'<span class="ic">·</span>'+T('아직','Not yet')+'</div>';continue;}
-      var x=W(dl.weather_code[j]);
+      var x=W(dl.weather_code[j]),lo=dl.temperature_2m_min[j],hi=dl.temperature_2m_max[j];
       html+='<div class="wxday">'+head+'<span class="ic" title="'+x[1]+'">'+x[0]+'</span>'+
-        Math.round(dl.temperature_2m_min[j])+'~'+Math.round(dl.temperature_2m_max[j])+'°'+
-        '<br><span class="rain">'+T('비 ','rain ')+(dl.precipitation_probability_max[j]==null?'-':dl.precipitation_probability_max[j])+'%</span></div>';
+        T(Math.round(lo)+'~'+C(hi),Math.round(lo*9/5+32)+'~'+F(hi))+
+        '<br><span class="rain">'+T('비 ','rain ')+P(dl.precipitation_probability_max[j])+'%</span></div>';
     }
     document.getElementById('wxDays').innerHTML=html;
     box.hidden=false;

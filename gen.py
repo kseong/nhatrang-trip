@@ -310,9 +310,9 @@ page=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 한 줄 계획: 한 손으로 넘겨 보는 좁은 세로 칼럼, 큰 글씨와 큰 버튼. 바다색 잉크 + 사탕수수 초록(Mia = 사탕수수). 상태는 색 알약으로. */
-:root{{--bg:#ffffff;--surface:#f2f8fa;--ink:#10222b;--muted:#566a72;--line:#e1eaee;--accent:#0b6e8a;--accent-soft:#e4f2f6;--on:#ffffff;--hot:#b8432a;--hot-bg:#ffe9e2;--ok:#1f7a4a;--ok-bg:#dff3e8;--plan:#1b5fa8;--plan-bg:#e3eefb;--idea:#4f5a63;--idea-bg:#e9eef1;--open:#8a5000;--open-bg:#fdefd6;--display:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--body:var(--display);--fs:16px}}
-@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{color-scheme:dark;--bg:#0b171c;--surface:#13252c;--ink:#e6f0f3;--muted:#9fb3ba;--line:#22383f;--accent:#5cc4e0;--accent-soft:#143440;--on:#06222b;--hot:#ffab94;--hot-bg:#3d221b;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f}}}}
-:root[data-theme="dark"]{{color-scheme:dark;--bg:#0b171c;--surface:#13252c;--ink:#e6f0f3;--muted:#9fb3ba;--line:#22383f;--accent:#5cc4e0;--accent-soft:#143440;--on:#06222b;--hot:#ffab94;--hot-bg:#3d221b;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f}}
+:root{{--bg:#ffffff;--surface:#f2f8fa;--ink:#10222b;--muted:#566a72;--line:#e1eaee;--accent:#0b6e8a;--accent-soft:#e4f2f6;--on:#ffffff;--hot:#b8432a;--hot-bg:#ffe9e2;--ok:#1f7a4a;--ok-bg:#dff3e8;--plan:#1b5fa8;--plan-bg:#e3eefb;--idea:#4f5a63;--idea-bg:#e9eef1;--open:#8a5000;--open-bg:#fdefd6;--ai:#c2410c;--on-ai:#ffffff;--display:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--body:var(--display);--fs:16px}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{color-scheme:dark;--bg:#0b171c;--surface:#13252c;--ink:#e6f0f3;--muted:#9fb3ba;--line:#22383f;--accent:#5cc4e0;--accent-soft:#143440;--on:#06222b;--hot:#ffab94;--hot-bg:#3d221b;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f;--ai:#fb923c;--on-ai:#2a1200}}}}
+:root[data-theme="dark"]{{color-scheme:dark;--bg:#0b171c;--surface:#13252c;--ink:#e6f0f3;--muted:#9fb3ba;--line:#22383f;--accent:#5cc4e0;--accent-soft:#143440;--on:#06222b;--hot:#ffab94;--hot-bg:#3d221b;--ok:#7bd89a;--ok-bg:#173524;--plan:#8dbcf5;--plan-bg:#17293f;--idea:#b6bec9;--idea-bg:#262d33;--open:#f2c066;--open-bg:#3a2c0f;--ai:#fb923c;--on-ai:#2a1200}}
 :root.big{{--fs:19px}}
 :root.en .ko,:root:not(.en) .en{{display:none}}
 *{{box-sizing:border-box}}
@@ -352,7 +352,7 @@ header.top{{padding-top:18px}}
 .top h1{{font-size:1.9rem;line-height:1.25;margin:.25rem 0 .4rem}}
 .honor{{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--accent);margin-bottom:.6rem}}
 .kickrow{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}}.kickrow .kicker{{margin:0}}.top .lead{{margin:0 0 .2rem}}
-#dday{{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}#dday:empty{{display:none}}
+#dday{{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok)}}#dday:empty{{display:none}}
 nav.tabs{{background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}}
 nav.tabs div{{max-width:580px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 16px 16px}}
 .totop{{position:fixed;right:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(11,110,138,.3)}}
