@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "date": "2026-12-15",
+  "show": false,
+  "ko": "연결 시험 메모예요",
+  "en": "Connection test memo",
+  "detail": "연결 시험"
+ }
+]
