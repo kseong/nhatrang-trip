@@ -8,3 +8,7 @@ workers_dev = true
 type = "Text"
 globs = ["**/*.txt"]
 fallthrough = true
+
+# 대화 기록 (Cloudflare 화면의 Logs 에서 본다)
+[observability]
+enabled = true

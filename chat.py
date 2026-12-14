@@ -10,8 +10,8 @@ _ask_btn = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspop
 _chat_html = ('<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
  '<div class="askhead"><h2 id="askTitle"><span aria-hidden="true">💬</span> <span class="ko" lang="ko">여행 물어보기</span><span class="en" lang="en">Ask about the trip</span></h2>'
  '<button class="askclose" id="askClose" type="button"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></button></div>'
- '<p class="asknote"><span class="ko" lang="ko">이 페이지 내용으로만 답해요. 틀릴 수 있으니 중요한 것은 위 안내에서 한 번 더 확인해 주세요.</span>'
- '<span class="en" lang="en">Answers come from this page only. They can be wrong, so check anything important in the guide above.</span></p>'
+ '<p class="asknote"><span class="ko" lang="ko">이 페이지 내용으로만 답해요. 질문과 답은 기애가 보고 페이지를 보완해요. 중요한 것은 안내에서 한 번 더 확인해 주세요.</span>'
+ '<span class="en" lang="en">Answers come from this page only. Kiae reads the questions and answers to improve the page. Check anything important in the guide.</span></p>'
  '<div class="askbody" id="askBody"></div></div>')
 
 _chat_css = """.askbtn{margin-top:12px;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}

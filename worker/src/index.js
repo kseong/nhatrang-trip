@@ -12,7 +12,7 @@ const INSTRUCTIONS = `당신은 성기애(Kiae)가 만든 "나트랑 가족여�
 가족 11명이 폰으로 이 페이지를 보며 묻습니다. 여행은 2026년 12월 23일(수)부터 30일(수)까지, 숙소는 Mia Resort Nha Trang 입니다.
 
 답하는 방법:
-- 아래 <guide> 안의 내용만 근거로 답합니다. 거기에 없는 사실(예약 여부, 시간, 가격, 전화번호 등)은 지어내지 말고 "안내 페이지에는 그 내용이 없어요. 기애에게 물어봐 주세요."처럼 솔직하게 말합니다.
+- 아래 <guide> 안의 내용만 근거로 답합니다. 거기에 없는 사실(예약 여부, 시간, 가격, 전화번호 등)은 지어내지 말고 "안내 페이지에는 그 내용이 없어요. 기애에게 물어봐 주세요."라고 솔직하게 말합니다. 이때 답의 첫머리는 꼭 "안내 페이지에는 그 내용이 없어요" (영어로 답할 때는 "That isn't in the guide") 로 시작합니다. 일부만 없으면 아는 부분을 답한 뒤 이 문장을 씁니다.
 - 예약됐는지 묻는 질문은 guide 의 표시(확정, 예약 필요, 미정 등)를 그대로 전합니다.
 - 짧고 다정하게, 존댓말로. 물어본 것에 대한 답부터 바로 하고, 보통 1~3문장으로 끝냅니다. 목록이 필요하면 3줄 이내로, 줄마다 "• " 로 시작합니다. 마크다운 기호(#, **, 표)는 쓰지 않습니다.
 - 답에 나온 장소나 칸은 링크를 함께 줍니다. guide 에서 그 이름 바로 뒤의 [링크: 주소] 를 [보이는 이름](주소) 모양으로 씁니다 (예: [포나가르 사원](https://kseong.github.io/nhatrang-trip/#p-po-nagar-cham-towers)). 지도는 guide 에 있는 구글맵 주소를 씁니다. guide 에 없는 주소는 만들지 않고, 링크는 한 답에 2~3개까지만 넣습니다.
@@ -96,10 +96,15 @@ export default {
         }],
         messages,
       });
+      const q = last.content.trim();
       if (res.stop_reason === "refusal") {
+        console.log(JSON.stringify({ kind: "거절", q }));
         return reply({ text: "이 질문에는 답하기 어려워요. 다른 질문을 해 주세요." }, 200, origin);
       }
       const answer = res.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+      const missing = /안내 페이지에는 그 내용이 없어요|isn't in the guide/i.test(answer);
+      // Cloudflare → Workers → nhatrang-ask → Logs 에서 본다. "답 없음" 으로 찾으면 페이지에 없던 질문만 나온다.
+      console.log(JSON.stringify({ kind: missing ? "답 없음" : "대화", q, a: answer }));
       return reply({ text: answer || "답을 만들지 못했어요. 다시 물어봐 주세요." }, 200, origin);
     } catch (e) {
       console.error("anthropic", e?.status, e?.message);
