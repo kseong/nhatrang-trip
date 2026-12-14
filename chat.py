@@ -14,9 +14,7 @@ _chat_html = ('<div class="askpanel" id="askPanel" hidden role="dialog" aria-mod
  '<span class="en" lang="en">Answers come from this page only. They can be wrong, so check anything important in the guide above.</span></p>'
  '<div class="askbody" id="askBody"></div></div>')
 
-_chat_css = """.titlerow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:.25rem 0 .4rem}
-.titlerow h1{margin:0}
-.askbtn{min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}
+_chat_css = """.askbtn{margin-top:12px;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}
 .askbtn[hidden],.askpanel[hidden]{display:none}
 .askpanel{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;max-width:580px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg)}
 @media (min-width:600px){.askpanel{box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}}
@@ -159,8 +157,8 @@ open(_os.path.join(_here, "worker", "knowledge.txt"), "w", encoding="utf-8").wri
 
 page = page.replace('</style>\n</head>', _chat_css + '</style>\n</head>', 1)
 assert _chat_css in page
-_h1 = re.search(r'<h1>.*?</h1>', page).group(0)
-assert page.count(_h1) == 1
-page = page.replace(_h1, '<div class="titlerow">' + _h1 + _ask_btn + '</div>')
+_lead = re.search(r'<p class="muted lead">.*?</p>', page).group(0)
+assert page.count(_lead) == 1
+page = page.replace(_lead, _lead + _ask_btn)
 page = page.replace('</body>', _chat_html + '<script>' + _chat_js + '</script>\n</body>', 1)
 assert 'id="askPanel"' in page

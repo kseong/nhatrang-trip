@@ -351,7 +351,8 @@ header.top{{padding-top:18px}}
 .top .kicker{{font-size:.88rem;font-weight:600;color:var(--accent)}}
 .top h1{{font-size:1.9rem;line-height:1.25;margin:.25rem 0 .4rem}}
 .honor{{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--accent);margin-bottom:.6rem}}
-#dday{{display:inline-block;font-weight:600;font-size:.9rem;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}#dday:empty{{display:none}}
+.kickrow{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}}.kickrow .kicker{{margin:0}}.top .lead{{margin:0 0 .2rem}}
+#dday{{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:999px;background:var(--hot-bg);color:var(--hot)}}#dday:empty{{display:none}}
 nav.tabs{{background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}}
 nav.tabs div{{max-width:580px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 16px 16px}}
 .totop{{position:fixed;right:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(11,110,138,.3)}}
@@ -364,10 +365,9 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </div>
 </div>
 <header class="top">
-  <p class="kicker">{t("2026.12.23 수 ~ 12.30 수 · 7박","Wed Dec 23 to Wed Dec 30, 2026 · 7 nights")}</p>
+  <div class="kickrow"><p class="kicker">{t("2026.12.23 수 ~ 12.30 수 · 7박","Dec 23–30, 2026 · 7 nights")}</p><span id="dday" aria-live="polite"></span></div>
   <h1>{t("나트랑 가족여행 안내","Nha Trang family trip guide")}</h1>
-  <p class="muted">{t("항공편, 숙소, 일정, 갈 곳을 한 페이지에 모았습니다.","Flights, the resort, the daily plan and places to go, all on one page.")}</p>
-  <span id="dday" aria-live="polite"></span>
+  <p class="muted lead">{t("항공편, 숙소, 일정, 갈 곳을 한 페이지에 모았습니다.","Flights, the resort, the daily plan and places to go, all on one page.")}</p>
 </header>
 <nav class="tabs" id="menu" aria-label="바로가기 Sections"><div>
   <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#ideas">{t("아이디어","Ideas")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a>
