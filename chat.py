@@ -56,7 +56,7 @@ _chat_js = """
     dc.introMessage={html:intro(T)};
     dc.remarkable={breaks:true,linkify:true};
     dc.textInput={placeholder:{text:T.ph,style:{color:'var(--muted)'}},
-      styles:{container:{width:'calc(100% - 24px)',margin:'0 0 4px',background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'24px',boxShadow:'none'},
+      styles:{container:{width:'calc(100% - 24px)',margin:'0 0 calc(16px + env(safe-area-inset-bottom))',background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'24px',boxShadow:'none'},
               text:{fontSize:'var(--fs)',color:'var(--ink)',padding:'12px 52px 12px 16px',lineHeight:'1.5'}}};
     dc.submitButtonStyles={submit:{container:{default:{width:'40px',height:'40px',bottom:'6px',right:'6px',borderRadius:'999px',backgroundColor:'var(--accent)',padding:'0'}},
         svg:{content:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.5 4.5 11h5v9.5h5V11h5z"/></svg>',
