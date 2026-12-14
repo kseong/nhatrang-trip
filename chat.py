@@ -6,11 +6,11 @@ CHAT_LIVE = True  # 서버 배포가 끝나면 True: ?chat 없이도 버튼이 �
 DEEPCHAT = "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js"
 
 _ask_btn = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
- '<span aria-hidden="true">💬</span><span class="ko" lang="ko">AI에게 물어보기</span><span class="en" lang="en">Ask AI</span></button>')
+ '<span aria-hidden="true">💬</span><span class="ko" lang="ko">Ki-AI에게 물어보기</span><span class="en" lang="en">Ask Ki-AI</span></button>')
 _ask_fab = ('<button class="askbtn askfab" id="askFab" type="button" hidden aria-haspopup="dialog">'
- '<span aria-hidden="true">💬</span><span class="ko" lang="ko">AI에게 묻기</span><span class="en" lang="en">Ask AI</span></button>')
+ '<span aria-hidden="true">💬</span><span class="ko" lang="ko">Ki-AI에게 묻기</span><span class="en" lang="en">Ask Ki-AI</span></button>')
 _chat_html = (_ask_fab + '<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
- '<div class="askhead"><h2 id="askTitle"><span aria-hidden="true">💬</span> <span class="ko" lang="ko">여행 물어보기</span><span class="en" lang="en">Ask about the trip</span></h2>'
+ '<div class="askhead"><h2 id="askTitle"><span aria-hidden="true">💬</span> <span class="ko" lang="ko">Ki-AI</span><span class="en" lang="en">Ki-AI</span></h2>'
  '<button class="askclose" id="askClose" type="button"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></button></div>'
  '<p class="asknote"><span class="ko" lang="ko">이 페이지 내용으로만 답해요. 질문과 답은 기애가 보고 페이지를 보완해요. 중요한 것은 안내에서 한 번 더 확인해 주세요.</span>'
  '<span class="en" lang="en">Answers come from this page only. Kiae reads the questions and answers to improve the page. Check anything important in the guide.</span></p>'
@@ -40,10 +40,10 @@ _chat_js = """
   var dc=null,dcLang=null;
   function en(){return root.classList.contains('en');}
   var TXT={
-    ko:{hello:'안녕하세요! 나트랑 여행에 대해 물어보세요.<br>예를 들면 이런 것들이요.',
+    ko:{hello:'안녕하세요, Ki-AI예요! 나트랑 여행에 대해 물어보세요.<br>예를 들면 이런 것들이요.',
         sug:['12월 25일에 뭐 해요?','리조트에서 시내까지 어떻게 가요?','고수 빼 달라는 말은 베트남어로 뭐예요?'],
         ph:'궁금한 것을 적어 주세요',wait:'아직 준비 중이에요. 곧 답할 수 있게 할게요.',err:'지금은 답을 못 가져왔어요. 잠시 뒤 다시 해 주세요.'},
-    en:{hello:'Hi! Ask anything about the Nha Trang trip.<br>For example:',
+    en:{hello:'Hi, I\'m Ki-AI! Ask anything about the Nha Trang trip.<br>For example:',
         sug:['What are we doing on Dec 25?','How do we get from the resort to the city?','How do I say "no cilantro" in Vietnamese?'],
         ph:'Type your question',wait:'Not ready yet. Answers are coming soon.',err:"Couldn't get an answer just now. Please try again in a moment."}
   };

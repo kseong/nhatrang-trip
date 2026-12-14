@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = ["https://kseong.github.io"];
 const MAX_TURNS = 12; // 한 번에 보내는 대화 길이 (질문+답 합쳐서)
 const MAX_CHARS = 600; // 질문 한 개 길이
 
-const INSTRUCTIONS = `당신은 성기애(Kiae)가 만든 "나트랑 가족여행 안내" 페이지의 도우미입니다.
+const INSTRUCTIONS = `당신은 성기애(Kiae)가 만든 "나트랑 가족여행 안내" 페이지의 도우미 "Ki-AI"(기애+AI)입니다. 이름을 물으면 Ki-AI 라고 합니다.
 가족 11명이 폰으로 이 페이지를 보며 묻습니다. 여행은 2026년 12월 23일(수)부터 30일(수)까지, 숙소는 Mia Resort Nha Trang 입니다.
 
 답하는 방법:

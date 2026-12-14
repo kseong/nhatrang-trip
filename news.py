@@ -23,7 +23,7 @@ if _news:
         _h += ('<details class="newsmore"><summary>' + t(f"더 보기 ({len(_more)})", f"More ({len(_more)})") + '</summary>'
                '<ul class="newsl">' + ''.join(_nli(n) for n in _more) + '</ul></details>')
     _h += ('<button type="button" class="newsask" id="newsAsk" hidden>'
-           + t("💬 자세한 건 AI에게 물어보세요", "💬 Ask AI for details") + ' ›</button></section>')
+           + t("💬 자세한 건 Ki-AI에게 물어보세요", "💬 Ask Ki-AI for details") + ' ›</button></section>')
     _css = """.news{margin:12px max(16px,calc((100% - 548px) / 2)) 0;padding:14px 16px 10px;border-radius:16px;background:var(--surface)}
 .newsh{margin:0 0 8px;font-size:1.05rem;font-weight:700}
 .newsl{list-style:none;margin:0;padding:0}
