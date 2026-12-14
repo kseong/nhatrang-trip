@@ -796,6 +796,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </section>
   <section class="card"><h3>{t("이동과 돈","Getting around and money")}</h3>
   {ul([("택시는 길에서 잡지 말고 <b>Grab</b>이나 <b>Green SM</b> 앱으로 부르세요. 요금이 미리 정해집니다.","Call taxis with the <b>Grab</b> or <b>Green SM</b> app instead of hailing on the street. The fare is fixed in advance."),
+       ("<b>inDrive</b>(인드라이브)라는 앱도 있습니다. 내가 요금을 먼저 적으면 기사가 받아들이거나 다른 값을 부르는 방식이고, 요금은 현금으로 기사에게 직접 냅니다. Grab이 잘 안 잡힐 때 써 볼 만합니다. 너무 낮게 부르면 기사가 잘 받지 않습니다.","There is also an app called <b>inDrive</b>. You suggest a fare and the driver accepts it or offers another price. You pay the driver in cash. Worth trying when Grab is hard to get. Drivers often turn down very low offers."),
        ("숙소에서 시내까지 편도 30~40분, 4인승 25만~35만 동, 7인승 35만 동 안팎입니다. 10명이 다 같이 움직이는 날은 밴을 하루 빌립니다.","The resort to the city is 30 to 40 minutes one way: about 250,000 to 350,000 dong for a 4-seater, around 350,000 for a 7-seater. On days when all ten of us go, we hire a van for the day."),
        ("숙소가 시내에서 떨어져 있어 돌아올 차가 잘 안 잡힐 수 있습니다. 시내에 나갈 때는 돌아오는 방법을 먼저 정하세요.","The resort is outside the city, so a ride back can be hard to find. Decide how you will return before heading into town."),
        ("베트남 동은 0이 많습니다. 26,000동이 약 1달러, 100,000동이 약 4달러입니다. 지폐를 낼 때 0의 개수를 확인하세요.","Dong notes have many zeros. 26,000 dong is about 1 US dollar, and 100,000 dong about 4. Count the zeros when you pay."),
