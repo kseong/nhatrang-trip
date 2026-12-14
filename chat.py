@@ -29,6 +29,11 @@ _chat_css = """.askbtn{margin-top:12px;min-height:48px;padding:0 16px;display:in
 .askbody{flex:1;min-height:0;border-top:1px solid var(--line);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .askbody deep-chat{display:block}
 html.askopen,html.askopen body{overflow:hidden}
+.askpanel.kb .asknote{display:none}
+.askpanel.kb .askhead{padding:4px 8px 4px 16px}
+.askpanel.kb .askhead h2{font-size:1rem}
+.askpanel.kb .askclose{min-height:44px;padding:0 14px}
+.askpanel.kb .askbody{padding-bottom:6px}
 """
 
 _chat_js = """
@@ -110,6 +115,10 @@ _chat_js = """
   if(!btn.hidden&&'IntersectionObserver' in window){
     new IntersectionObserver(function(es){fab.hidden=es[0].isIntersecting;}).observe(btn);
   }
+  // 폰 키보드가 열리면 안내 문장을 숨기고 제목 줄을 얇게 (대화가 보이는 칸을 넓게)
+  var vv=window.visualViewport;
+  if(vv){var kb=function(){panel.classList.toggle('kb',!panel.hidden&&vv.height<window.innerHeight-120);};
+    vv.addEventListener('resize',kb);window.addEventListener('resize',kb);}
   document.getElementById('askClose').addEventListener('click',function(){open(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false);});
 })();
