@@ -867,6 +867,7 @@ import os as _os
 _here=_os.path.dirname(_os.path.abspath(__file__))
 exec(open(_os.path.join(_here,'post.py'),encoding='utf-8').read())
 exec(open(_os.path.join(_here,'chat.py'),encoding='utf-8').read())
+exec(open(_os.path.join(_here,'weather.py'),encoding='utf-8').read())
 _os.makedirs(_os.path.join(_here,'site'),exist_ok=True)
 open(_os.path.join(_here,'site','index.html'),'w',encoding='utf-8').write(page)
 print(len(page))
