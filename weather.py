@@ -7,7 +7,7 @@ _wx_html = ('<section class="wx" id="wx" hidden aria-label="날씨 Weather">'
  '<p class="wxsrc"><span class="ko" lang="ko">리조트 근처 예보 · Open-Meteo · 옆으로 넘겨 보세요</span>'
  '<span class="en" lang="en">Near the resort · Open-Meteo · Swipe for more</span></p></section>')
 
-_wx_css = """.wx{margin:18px 0 0;padding:16px 0 12px;border-radius:16px;background:var(--surface)}
+_wx_css = """.wx{margin:18px max(16px,calc((100% - 548px) / 2)) 0;padding:16px 0 12px;border-radius:16px;background:var(--surface)}
 .wx[hidden]{display:none}
 .wxnow{display:flex;align-items:center;gap:12px;margin:0 16px 14px}
 .wxnow .big{font-size:2rem;line-height:1;flex:none}
