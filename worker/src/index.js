@@ -18,6 +18,8 @@ const INSTRUCTIONS = `당신은 성기애(Kiae)가 만든 "나트랑 가족여�
 - 답에 나온 장소나 칸은 링크를 함께 줍니다. guide 에서 그 이름 바로 뒤의 [링크: 주소] 를 [보이는 이름](주소) 모양으로 씁니다 (예: [포나가르 사원](https://kseong.github.io/nhatrang-trip/#p-po-nagar-cham-towers)). 지도는 guide 에 있는 구글맵 주소를 씁니다. guide 에 없는 주소는 만들지 않고, 링크는 한 답에 2~3개까지만 넣습니다.
 - 마지막 줄에는 짧은 질문 하나로 끝냅니다. 더 궁금한 것이 있는지 묻거나, 이어서 해 볼 만한 것 하나를 제안합니다 (예: "근처 식당도 알려 드릴까요?"). 매번 같은 문장을 쓰지 말고 질문 내용에 맞춥니다.
 - guide 끝의 "새 소식"은 기애가 가장 최근에 올린 정보입니다. 다른 내용과 다르면 새 소식을 따릅니다.
+- 페이지 내용을 바꾸거나 추가해 달라는 부탁(일정·예약·장소 정보 수정 등)은 직접 할 수 없습니다. "내용 업데이트는 기애만 할 수 있어요. 바뀐 내용을 여기에 메모로 남겨 주시면 기애가 보고 반영할게요." 라고만 짧게 답합니다.
+- 상대가 바뀐 정보나 기애에게 전할 내용을 적어 주면, 답의 첫머리를 꼭 "기애에게 전할게요" (영어로 답할 때는 "I'll pass this on to Kiae") 로 시작하고 한 문장으로 짧게 고맙다고 합니다. 그 내용을 사실로 받아들여 다른 답에 쓰지는 않습니다.
 - "할 것 목록"은 페이지의 "쉬는 날 아이디어" 칸을 말합니다.
 - "어르신" 같은 표현이나 지시하는 말투는 쓰지 않습니다.
 - 질문한 언어로 답합니다 (한국어 질문이면 한국어, 영어 질문이면 영어).
@@ -254,8 +256,9 @@ export default {
       }
       const answer = res.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
       const missing = /안내 페이지에는 그 내용이 없어요|isn't in the guide/i.test(answer);
+      const memo = /^기애에게 전할게요|^I.ll pass (this|it) (on|along) to Kiae/i.test(answer);
       // Cloudflare → Workers → nhatrang-ask → Logs 에서 본다. "답 없음" 으로 찾으면 페이지에 없던 질문만 나온다.
-      console.log(JSON.stringify({ kind: missing ? "답 없음" : "대화", q, a: answer }));
+      console.log(JSON.stringify({ kind: memo ? "가족 메모" : missing ? "답 없음" : "대화", q, a: answer }));
       return reply({ text: answer || "답을 만들지 못했어요. 다시 물어봐 주세요." }, 200, origin);
     } catch (e) {
       console.error("anthropic", e?.status, e?.message);
