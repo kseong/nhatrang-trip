@@ -65,7 +65,7 @@ Kiae 가 인스타그램 스크린샷이나 메모를 주면: 가게 이름과 �
 
 ## 아직 안 정해진 것
 
-- AI 챗봇 "물어보기": 2026-12-13 Kiae 가 Chatbase 대신 완성된 채팅 패키지를 원해서 Deep Chat(CDN)으로 화면만 먼저 만듦 (`chat.py`, gen.py 끝에서 post.py 다음에 실행). 서버가 없어서 `CHAT_URL` 이 비어 있고, 주소에 `?chat` 을 붙여야 버튼이 보인다(가족에게는 안 보임). 서버는 예전 Cloudflare Worker(git 기록 fc172b7 에서 지움)를 되살려 모델은 Opus(`claude-opus-5-5`)로 하기로 함 (Kiae 가 Haiku 말고 Opus 원함). Worker 주소가 생기면 `CHAT_URL` 에 넣는다.
+- AI 챗봇 "물어보기" (2026-12-14 공개): 화면은 Deep Chat(CDN, `chat.py`), 서버는 Cloudflare Worker `worker/` (https://nhatrang-ask.kiae-seong.workers.dev, 모델 `claude-opus-5-5`, Kiae 가 Opus 원함). 페이지 본문(한국어)을 `worker/knowledge.txt`(gitignore)로 뽑아 서버에 넣는다. main 에 push 할 때마다 `.github/workflows/worker.yml` 이 서버도 다시 배포하므로 페이지를 고치면 챗봇 내용도 바뀐다. GitHub Secrets: ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN(90일, 2027-03-14 만료), CLOUDFLARE_ACCOUNT_ID. 가족 비밀번호는 없앰, kseong.github.io 에서 온 요청만 받는다. `CHAT_LIVE=False` 로 하면 버튼이 숨는다(`?chat` 으로만 보임).
 
 - "제안하기" 버튼 (가족이 Kiae 에게 의견 보내기): 호스팅에 따라 Google Form 링크나 카카오톡 링크로.
 - "가고 싶어요" 숫자 세기: 서버가 없어 불가. 대안은 카카오톡 투표나 구글맵 공유 목록.

@@ -2,7 +2,7 @@
 # 서버가 아직 없어서 CHAT_URL 이 비어 있으면 "준비 중" 답만 한다.
 # 서버 전까지는 주소에 ?chat 을 붙여야 버튼이 보인다 (가족에게는 안 보임).
 CHAT_URL = "https://nhatrang-ask.kiae-seong.workers.dev"
-CHAT_LIVE = False  # 서버 배포가 끝나면 True: ?chat 없이도 버튼이 보인다
+CHAT_LIVE = True  # 서버 배포가 끝나면 True: ?chat 없이도 버튼이 보인다
 DEEPCHAT = "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js"
 
 _chat_html = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
@@ -54,6 +54,7 @@ _chat_js = """
     dc=document.createElement('deep-chat');dcLang=L;
     dc.setAttribute('style','width:100%;height:100%;border:0;background:var(--bg);font-family:var(--body);font-size:var(--fs)');
     dc.introMessage={html:intro(T)};
+    dc.remarkable={breaks:true,linkify:true};
     dc.textInput={placeholder:{text:T.ph,style:{color:'var(--muted)'}},
       styles:{container:{width:'calc(100% - 24px)',margin:'0 0 4px',background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'24px',boxShadow:'none'},
               text:{fontSize:'var(--fs)',color:'var(--ink)',padding:'12px 52px 12px 16px',lineHeight:'1.5'}}};
