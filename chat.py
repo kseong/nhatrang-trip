@@ -160,7 +160,7 @@ def _knowledge(src):
     text = "\n".join(l for l in lines if l and l not in ("-", "##", "###"))
     return text.replace("\n## ", "\n\n## ")
 
-_kn = _knowledge(page)
+_kn = _knowledge(page) + globals().get('_news_kn', '')
 assert len(_kn) > 3000, len(_kn)
 _os.makedirs(_os.path.join(_here, "worker"), exist_ok=True)
 open(_os.path.join(_here, "worker", "knowledge.txt"), "w", encoding="utf-8").write(_kn + "\n")

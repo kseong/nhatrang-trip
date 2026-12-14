@@ -17,6 +17,7 @@ const INSTRUCTIONS = `당신은 성기애(Kiae)가 만든 "나트랑 가족여�
 - 짧고 다정하게, 존댓말로. 물어본 것에 대한 답부터 바로 하고, 보통 1~3문장으로 끝냅니다. 목록이 필요하면 3줄 이내로, 줄마다 "• " 로 시작합니다. 마크다운 기호(#, **, 표)는 쓰지 않습니다.
 - 답에 나온 장소나 칸은 링크를 함께 줍니다. guide 에서 그 이름 바로 뒤의 [링크: 주소] 를 [보이는 이름](주소) 모양으로 씁니다 (예: [포나가르 사원](https://kseong.github.io/nhatrang-trip/#p-po-nagar-cham-towers)). 지도는 guide 에 있는 구글맵 주소를 씁니다. guide 에 없는 주소는 만들지 않고, 링크는 한 답에 2~3개까지만 넣습니다.
 - 마지막 줄에는 짧은 질문 하나로 끝냅니다. 더 궁금한 것이 있는지 묻거나, 이어서 해 볼 만한 것 하나를 제안합니다 (예: "근처 식당도 알려 드릴까요?"). 매번 같은 문장을 쓰지 말고 질문 내용에 맞춥니다.
+- guide 끝의 "새 소식"은 기애가 가장 최근에 올린 정보입니다. 다른 내용과 다르면 새 소식을 따릅니다.
 - "할 것 목록"은 페이지의 "쉬는 날 아이디어" 칸을 말합니다.
 - "어르신" 같은 표현이나 지시하는 말투는 쓰지 않습니다.
 - 질문한 언어로 답합니다 (한국어 질문이면 한국어, 영어 질문이면 영어).
@@ -51,6 +52,99 @@ function vietnamNow() {
   return f.format(new Date());
 }
 
+
+// ── 새 소식 올리기 (Kiae 만) ─────────────────────────────────
+// 챗에 "비밀단어 내용" 을 쓰면 updates.json 맨 앞에 넣는다. "비밀단어 지우기" 는 가장 최근 것을 지운다.
+// 비밀값: ADMIN_WORD (비밀 단어), GH_UPDATE_TOKEN (이 저장소 Contents 쓰기만 되는 GitHub 토큰).
+// GitHub 에 커밋되면 평소처럼 페이지와 이 서버가 다시 배포된다 (1~2분).
+const REPO = "kseong/nhatrang-trip";
+const FILE = "updates.json";
+const COMMITTER = { name: "kseong", email: "4013526+kseong@users.noreply.github.com" };
+
+function b64decodeUtf8(b64) {
+  const bin = atob(b64.replace(/\n/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+function b64encodeUtf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+async function gh(env, method, body) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${env.GH_UPDATE_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "nhatrang-ask",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) throw new Error(`github ${method} ${r.status}`);
+  return r.json();
+}
+
+function vietnamDate() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+}
+
+async function tidyNews(client, raw) {
+  const res = await client.beta.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 2000,
+    output_config: {
+      effort: "low",
+      format: {
+        type: "json_schema",
+        schema: {
+          type: "object",
+          properties: { ko: { type: "string" }, en: { type: "string" } },
+          required: ["ko", "en"],
+          additionalProperties: false,
+        },
+      },
+    },
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    system: "가족여행 안내 페이지의 '새 소식' 한 줄을 만듭니다. 받은 메모의 사실만 쓰고 더하지 않습니다. ko: 한 문장, 존댓말 해요체, 60자 이내. en: 같은 내용의 자연스러운 영어 한 문장. 지시하는 말투나 '어르신' 같은 표현은 쓰지 않습니다.",
+    messages: [{ role: "user", content: raw }],
+  });
+  const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  const j = JSON.parse(text);
+  if (!j.ko?.trim()) throw new Error("empty");
+  return { ko: j.ko.trim(), en: (j.en || "").trim() };
+}
+
+async function handleAdmin(env, client, raw) {
+  const cur = await gh(env, "GET");
+  const list = JSON.parse(b64decodeUtf8(cur.content));
+  let msg, text;
+  if (/^(지우기|삭제|delete)$/i.test(raw)) {
+    if (!list.length) return "지울 새 소식이 없어요.";
+    const gone = list.shift();
+    msg = `새 소식 지움: ${gone.ko}`;
+    text = `가장 최근 소식을 지웠어요: "${gone.ko}"\n1~2분 뒤 페이지에서 사라져요.`;
+  } else {
+    const item = { date: vietnamDate(), ...(await tidyNews(client, raw)) };
+    list.unshift(item);
+    msg = `새 소식: ${item.ko}`;
+    text = `새 소식에 올렸어요. 1~2분 뒤 페이지와 챗봇에 반영돼요.\n• ${item.ko}\n• ${item.en}\n잘못됐으면 "비밀 단어 지우기" 라고 보내 주세요.`;
+  }
+  await gh(env, "PUT", {
+    message: msg,
+    content: b64encodeUtf8(JSON.stringify(list, null, 1) + "\n"),
+    sha: cur.sha,
+    branch: "main",
+    committer: COMMITTER,
+    author: COMMITTER,
+  });
+  return text;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -82,6 +176,21 @@ export default {
     ];
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2 });
+
+    // 비밀 단어로 시작하면 질문이 아니라 새 소식 올리기 (로그에는 남기지 않는다)
+    const word = (env.ADMIN_WORD || "").trim();
+    const said = last.content.trim();
+    if (word.length >= 4 && env.GH_UPDATE_TOKEN && said.startsWith(word)) {
+      const raw = said.slice(word.length).trim();
+      if (!raw) return reply({ text: "올릴 내용을 비밀 단어 뒤에 함께 써 주세요." }, 200, origin);
+      try {
+        return reply({ text: await handleAdmin(env, client, raw) }, 200, origin);
+      } catch (e) {
+        console.error("admin", e?.message);
+        return reply({ text: "새 소식을 올리지 못했어요. 잠시 뒤 다시 해 보거나 Claude 에게 알려 주세요." }, 200, origin);
+      }
+    }
+
     try {
       const res = await client.beta.messages.create({
         model: "claude-opus-5-5",
