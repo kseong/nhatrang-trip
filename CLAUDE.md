@@ -69,7 +69,7 @@ Kiae 가 인스타그램 스크린샷이나 메모를 주면: 가게 이름과 �
 
 - AI 챗봇 "물어보기" (2026-12-14 공개): 화면은 Deep Chat(CDN, `chat.py`), 서버는 Cloudflare Worker `worker/` (https://nhatrang-ask.kiae-seong.workers.dev, 모델 `claude-opus-5-5`, Kiae 가 Opus 원함). 페이지 본문(한국어)을 `worker/knowledge.txt`(gitignore)로 뽑아 서버에 넣는다. main 에 push 할 때마다 `.github/workflows/worker.yml` 이 서버도 다시 배포하므로 페이지를 고치면 챗봇 내용도 바뀐다. GitHub Secrets: ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN(90일, 2027-03-14 만료), CLOUDFLARE_ACCOUNT_ID. 가족 비밀번호는 없앰, kseong.github.io 에서 온 요청만 받는다. `CHAT_LIVE=False` 로 하면 버튼이 숨는다(`?chat` 으로만 보임).
 
-- 새 소식 (2026-12-15): `updates.json`(최신이 앞) → `news.py` 가 날씨 아래에 3개, "더 보기"로 10개까지, 전부는 챗봇 지식에. Kiae 가 챗에 비밀 단어(GitHub Secret `ADMIN_WORD`)로 시작해 쓰면 worker 가 다듬고 영어로 옮겨 GitHub API 로 커밋(`GH_UPDATE_TOKEN`, 이 저장소 Contents 쓰기만). "비밀 단어 메모 내용" 은 새 소식 칸에 안 보이고 챗봇만 아는 메모. 새 소식은 35자 요약 한 줄만 보이고 원문(detail)은 챗봇 지식에. "비밀 단어 지우기" 는 최신 1개 삭제. 페이지 본문 수정은 여전히 gen.py 에서. 비밀값이 없으면 이 기능만 꺼진다.
+- 새 소식 (2026-12-15): `updates.json`(최신이 앞; show=false 는 페이지에 안 보이는 메모) → `news.py` 가 날씨 아래에 3개, "더 보기"로 10개까지. 요약(ko/en)만 보이고 원문(detail)과 메모는 챗봇 지식에. Kiae 가 챗에 비밀 단어(GitHub Secret `ADMIN_WORD`)로 시작해 자유롭게 부탁하면 worker 가 Claude 로 할 일(추가·수정·삭제)을 정해 GitHub API 로 커밋(`GH_UPDATE_TOKEN`, 이 저장소 Contents 쓰기만). 페이지 본문 수정은 못 하고 메모로 남긴다 (본문은 gen.py 에서). 비밀값이 없으면 이 기능만 꺼진다.
 - "제안하기" 버튼 (가족이 Kiae 에게 의견 보내기): 호스팅에 따라 Google Form 링크나 카카오톡 링크로.
 - "가고 싶어요" 숫자 세기: 서버가 없어 불가. 대안은 카카오톡 투표나 구글맵 공유 목록.
 - 성탄 미사 시간: 2026년 일정 미발표. Kiae 가 링크를 주기로 함. 리조트 근처 꾸힌 성당(Giáo xứ Cù Hin, 깜하이동)도 카드로 넣음. 평소 미사 시간은 giole.com.vn 기준(2026-12 확인, 갱신 불확실), 성탄 시간 미확인. 구글맵 기준 리조트에서 차로 12분(10.6km), 대성당 33분, 다음으로 가까운 푸억동 성당 20분.

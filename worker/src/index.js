@@ -6,7 +6,7 @@ import KNOWLEDGE from "../knowledge.txt";
 
 const ALLOWED_ORIGINS = ["https://kseong.github.io"];
 const MAX_TURNS = 12; // 한 번에 보내는 대화 길이 (질문+답 합쳐서)
-const MAX_CHARS = 600; // 질문 한 개 길이
+const MAX_CHARS = 1500; // 질문 한 개 길이
 
 const INSTRUCTIONS = `당신은 성기애(Kiae)가 만든 "나트랑 가족여행 안내" 페이지의 도우미 "Ki-AI"(기애+AI)입니다. 이름을 물으면 Ki-AI 라고 합니다.
 가족 11명이 폰으로 이 페이지를 보며 묻습니다. 여행은 2026년 12월 23일(수)부터 30일(수)까지, 숙소는 Mia Resort Nha Trang 입니다.
@@ -54,7 +54,7 @@ function vietnamNow() {
 
 
 // ── 새 소식 올리기 (Kiae 만) ─────────────────────────────────
-// 챗에 "비밀단어 내용" 을 쓰면 updates.json 맨 앞에 넣는다. "비밀단어 지우기" 는 가장 최근 것을 지운다.
+// 챗에 "비밀단어 + 자유로운 부탁" 을 쓰면 Claude 가 읽고 updates.json 에 추가·수정·삭제한다.
 // 비밀값: ADMIN_WORD (비밀 단어), GH_UPDATE_TOKEN (이 저장소 Contents 쓰기만 되는 GitHub 토큰).
 // GitHub 에 커밋되면 평소처럼 페이지와 이 서버가 다시 배포된다 (1~2분).
 const REPO = "kseong/nhatrang-trip";
@@ -92,65 +92,99 @@ function vietnamDate() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 }
 
-async function tidyNews(client, raw) {
-  const res = await client.beta.messages.create({
-    model: "claude-opus-5-5",
-    max_tokens: 2000,
-    output_config: {
-      effort: "low",
-      format: {
-        type: "json_schema",
-        schema: {
-          type: "object",
-          properties: { ko: { type: "string" }, en: { type: "string" } },
-          required: ["ko", "en"],
-          additionalProperties: false,
+// 비밀 단어 뒤의 글(자유로운 부탁)을 Claude 가 읽고, 새 소식 목록에 할 일을 정한다.
+const ADMIN_SYSTEM = `당신은 가족여행 안내 페이지의 "새 소식" 목록을 관리합니다. 부탁하는 사람은 페이지를 만든 성기애(Kiae)입니다.
+목록의 각 항목: show=true 는 페이지 "새 소식" 칸에 보이는 소식, show=false 는 페이지에는 안 보이고 챗봇 Ki-AI 만 아는 메모입니다.
+ko/en 은 새 소식 칸에 보이는 요약 한 줄 (ko 는 해요체 35자 이내, en 은 같은 뜻의 짧은 영어), detail 은 Ki-AI 가 아는 자세한 원문입니다.
+
+부탁을 읽고 ops 로 할 일을 정합니다.
+- add: 새 항목. 소식으로 알리라는 뜻이면 show=true, "메모", "조용히", "알리지 말고", "챗봇만" 같은 뜻이면 show=false. 애매하면 show=true.
+- update: 기존 항목 고치기 (index 는 아래 목록 번호). 바꾸지 않는 칸도 지금 값을 그대로 채웁니다.
+- delete: 항목 지우기 (index).
+- 할 일이 없으면 ops 는 빈 배열 (예: 목록 보여 달라는 부탁, 질문).
+사실만 쓰고 지어내지 않습니다. 지시하는 말투나 "어르신" 같은 표현은 쓰지 않습니다.
+페이지 본문(일정, 장소 카드 등) 자체를 고쳐 달라는 부탁은 여기서 할 수 없습니다. 그 내용을 show=false 메모로 add 해서 Ki-AI 가 먼저 맞게 답하게 하고, reply 에 "페이지 본문은 Claude 에게 고쳐 달라고 해 주세요" 라고 알립니다.
+reply: Kiae 에게 한국어로 짧게, 무엇을 했는지 (목록을 물었으면 번호와 함께 목록). 사용하지 않는 칸은 index=-1, 글자는 "" 로 둡니다.`;
+
+const ADMIN_SCHEMA = {
+  type: "object",
+  properties: {
+    ops: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          op: { type: "string", enum: ["add", "update", "delete"] },
+          index: { type: "integer" },
+          show: { type: "boolean" },
+          ko: { type: "string" },
+          en: { type: "string" },
+          detail: { type: "string" },
         },
+        required: ["op", "index", "show", "ko", "en", "detail"],
+        additionalProperties: false,
       },
     },
+    reply: { type: "string" },
+  },
+  required: ["ops", "reply"],
+  additionalProperties: false,
+};
+
+async function planAdmin(client, list, raw) {
+  const shown = list.length
+    ? list.map((n, i) => `${i}. [${n.date}] ${n.show === false ? "(메모) " : ""}${n.ko || ""} | detail: ${n.detail || ""}`).join("\n")
+    : "(비어 있음)";
+  const res = await client.beta.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 4000,
+    output_config: { effort: "low", format: { type: "json_schema", schema: ADMIN_SCHEMA } },
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
-    system: "가족여행 안내 페이지의 '새 소식' 요약 한 줄을 만듭니다. 받은 메모의 핵심만 짧게, 사실만 쓰고 더하지 않습니다. ko: 한 줄, 해요체, 35자 이내 (자세한 내용은 빼도 됩니다. 챗봇이 원문을 따로 압니다). en: 같은 요약의 짧은 영어 한 줄. 지시하는 말투나 '어르신' 같은 표현은 쓰지 않습니다.",
-    messages: [{ role: "user", content: raw }],
+    system: ADMIN_SYSTEM,
+    messages: [{ role: "user", content: `오늘(베트남): ${vietnamDate()}\n\n지금 목록 (0 이 최신):\n${shown}\n\n부탁:\n${raw}` }],
   });
-  const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  const j = JSON.parse(text);
-  if (!j.ko?.trim()) throw new Error("empty");
-  return { ko: j.ko.trim(), en: (j.en || "").trim() };
+  if (res.stop_reason === "refusal") throw new Error("refusal");
+  return JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
 }
 
 async function handleAdmin(env, client, raw) {
   const cur = await gh(env, "GET");
   const list = JSON.parse(b64decodeUtf8(cur.content));
-  let msg, text;
-  const memo = raw.match(/^메모\s*:?\s*([\s\S]+)$/);
-  if (/^(지우기|삭제|delete)$/i.test(raw)) {
-    if (!list.length) return "지울 새 소식이 없어요.";
-    const gone = list.shift();
-    const what = gone.show === false ? gone.detail : gone.ko;
-    msg = `새 소식 지움: ${what}`;
-    text = `가장 최근 것을 지웠어요: "${what}"\n1~2분 뒤 반영돼요.`;
-  } else if (memo) {
-    // 페이지에는 안 보이고 Ki-AI 만 아는 메모
-    const item = { date: vietnamDate(), show: false, detail: memo[1].trim() };
-    list.unshift(item);
-    msg = `메모: ${item.detail.slice(0, 50)}`;
-    text = `메모로 저장했어요. 새 소식 칸에는 안 보이고, 1~2분 뒤부터 Ki-AI 가 이 내용으로 답해요.\n잘못됐으면 "비밀 단어 지우기" 라고 보내 주세요.`;
-  } else {
-    const item = { date: vietnamDate(), ...(await tidyNews(client, raw)), detail: raw };
-    list.unshift(item);
-    msg = `새 소식: ${item.ko}`;
-    text = `새 소식에 올렸어요. 1~2분 뒤 페이지와 챗봇에 반영돼요.\n• ${item.ko}\n• ${item.en}\n잘못됐으면 "비밀 단어 지우기" 라고 보내 주세요.`;
+  const plan = await planAdmin(client, list, raw);
+  const ops = Array.isArray(plan.ops) ? plan.ops : [];
+  if (!ops.length) return plan.reply || "바꾼 것은 없어요.";
+
+  const next = list.slice();
+  const dels = [];
+  const notes = [];
+  for (const o of ops) {
+    const fields = { show: o.show !== false, ko: (o.ko || "").trim(), en: (o.en || "").trim(), detail: (o.detail || "").trim() };
+    if (o.op === "add") {
+      if (!fields.ko && !fields.detail) continue;
+      next.unshift({ date: vietnamDate(), ...fields });
+      notes.push(`추가: ${fields.ko || fields.detail}`.slice(0, 60));
+    } else if (o.op === "update" && list[o.index]) {
+      const k = next.indexOf(list[o.index]);
+      if (k >= 0) next[k] = { date: list[o.index].date, ...fields };
+      notes.push(`수정: ${fields.ko || fields.detail}`.slice(0, 60));
+    } else if (o.op === "delete" && list[o.index]) {
+      dels.push(list[o.index]);
+      notes.push(`삭제: ${list[o.index].ko || list[o.index].detail}`.slice(0, 60));
+    }
   }
+  const final = next.filter((n) => !dels.includes(n));
+  if (!notes.length) return plan.reply || "바꾼 것은 없어요.";
+
   await gh(env, "PUT", {
-    message: msg,
-    content: b64encodeUtf8(JSON.stringify(list, null, 1) + "\n"),
+    message: `새 소식 ${notes.join(" / ")}`.slice(0, 200),
+    content: b64encodeUtf8(JSON.stringify(final, null, 1) + "\n"),
     sha: cur.sha,
     branch: "main",
     committer: COMMITTER,
     author: COMMITTER,
   });
-  return text;
+  return `${plan.reply}\n(1~2분 뒤 페이지와 Ki-AI 에 반영돼요)`;
 }
 
 export default {
@@ -190,7 +224,7 @@ export default {
     const said = last.content.trim();
     if (word.length >= 4 && env.GH_UPDATE_TOKEN && said.startsWith(word)) {
       const raw = said.slice(word.length).trim();
-      if (!raw) return reply({ text: "올릴 내용을 비밀 단어 뒤에 함께 써 주세요." }, 200, origin);
+      if (!raw) return reply({ text: "비밀 단어 뒤에 하고 싶은 것을 써 주세요. 예: 새 소식으로 올려 줘, 메모만 해 줘, 지금 목록 보여 줘." }, 200, origin);
       try {
         return reply({ text: await handleAdmin(env, client, raw) }, 200, origin);
       } catch (e) {
