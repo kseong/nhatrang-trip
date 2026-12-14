@@ -2,7 +2,9 @@
 # 그보다 오래된 소식은 페이지에는 없고 챗봇 지식(_news_kn)에만 들어간다.
 # updates.json 은 Kiae 가 챗에 비밀 단어와 함께 쓰면 챗봇 서버(worker)가 GitHub 에 바로 고쳐 넣는다. 최신이 맨 앞.
 import json as _json, html as _html
-_news = _json.load(open(_os.path.join(_here, 'updates.json'), encoding='utf-8'))
+_news_all = _json.load(open(_os.path.join(_here, 'updates.json'), encoding='utf-8'))
+# show:false 는 "메모" (페이지에 안 보이고 챗봇만 안다)
+_news = [n for n in _news_all if n.get('show', True)]
 _SHOW, _MAX = 3, 10
 
 def _nd(d):
@@ -46,4 +48,8 @@ a.addEventListener('click',function(){b.click();});})();"""
     assert page.count(_nav) == 1
     page = page.replace(_nav, _h + '\n' + _nav, 1)
     page = page.replace('</body>', '<script>' + _js + '</script>\n</body>', 1)
-    _news_kn = "\n\n[새 소식 전체 (최신이 위, 기애가 올림)]\n" + "\n".join(f'- {n["date"]}: {n["ko"]}' for n in _news)
+
+
+if _news_all:
+    _news_kn = "\n\n[새 소식과 기애 메모 전체 (최신이 위, 기애가 올림. 페이지의 다른 내용과 다르면 이것을 따른다)]\n" + "\n".join(
+        f'- {n["date"]}: ' + (n.get("detail") or n.get("ko", "")) for n in _news_all)

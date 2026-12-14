@@ -110,7 +110,7 @@ async function tidyNews(client, raw) {
     },
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
-    system: "가족여행 안내 페이지의 '새 소식' 한 줄을 만듭니다. 받은 메모의 사실만 쓰고 더하지 않습니다. ko: 한 문장, 존댓말 해요체, 60자 이내. en: 같은 내용의 자연스러운 영어 한 문장. 지시하는 말투나 '어르신' 같은 표현은 쓰지 않습니다.",
+    system: "가족여행 안내 페이지의 '새 소식' 요약 한 줄을 만듭니다. 받은 메모의 핵심만 짧게, 사실만 쓰고 더하지 않습니다. ko: 한 줄, 해요체, 35자 이내 (자세한 내용은 빼도 됩니다. 챗봇이 원문을 따로 압니다). en: 같은 요약의 짧은 영어 한 줄. 지시하는 말투나 '어르신' 같은 표현은 쓰지 않습니다.",
     messages: [{ role: "user", content: raw }],
   });
   const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
@@ -123,13 +123,21 @@ async function handleAdmin(env, client, raw) {
   const cur = await gh(env, "GET");
   const list = JSON.parse(b64decodeUtf8(cur.content));
   let msg, text;
+  const memo = raw.match(/^메모\s*:?\s*([\s\S]+)$/);
   if (/^(지우기|삭제|delete)$/i.test(raw)) {
     if (!list.length) return "지울 새 소식이 없어요.";
     const gone = list.shift();
-    msg = `새 소식 지움: ${gone.ko}`;
-    text = `가장 최근 소식을 지웠어요: "${gone.ko}"\n1~2분 뒤 페이지에서 사라져요.`;
+    const what = gone.show === false ? gone.detail : gone.ko;
+    msg = `새 소식 지움: ${what}`;
+    text = `가장 최근 것을 지웠어요: "${what}"\n1~2분 뒤 반영돼요.`;
+  } else if (memo) {
+    // 페이지에는 안 보이고 Ki-AI 만 아는 메모
+    const item = { date: vietnamDate(), show: false, detail: memo[1].trim() };
+    list.unshift(item);
+    msg = `메모: ${item.detail.slice(0, 50)}`;
+    text = `메모로 저장했어요. 새 소식 칸에는 안 보이고, 1~2분 뒤부터 Ki-AI 가 이 내용으로 답해요.\n잘못됐으면 "비밀 단어 지우기" 라고 보내 주세요.`;
   } else {
-    const item = { date: vietnamDate(), ...(await tidyNews(client, raw)) };
+    const item = { date: vietnamDate(), ...(await tidyNews(client, raw)), detail: raw };
     list.unshift(item);
     msg = `새 소식: ${item.ko}`;
     text = `새 소식에 올렸어요. 1~2분 뒤 페이지와 챗봇에 반영돼요.\n• ${item.ko}\n• ${item.en}\n잘못됐으면 "비밀 단어 지우기" 라고 보내 주세요.`;
