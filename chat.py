@@ -81,7 +81,13 @@ _chat_js = """
     }
     dc.addEventListener('click',function(e){
       var b=e.composedPath().find(function(n){return n.classList&&n.classList.contains('sug');});
-      if(b)dc.submitUserMessage({text:b.textContent});
+      if(b)return dc.submitUserMessage({text:b.textContent});
+      var l=e.composedPath().find(function(n){return n.tagName==='A'&&n.href;});
+      if(!l)return;
+      e.preventDefault();
+      var u=new URL(l.href,location.href);
+      if(u.origin===location.origin&&u.pathname===location.pathname&&u.hash){open(false);location.hash=u.hash;}
+      else window.open(u.href,'_blank','noopener');
     });
     body.appendChild(dc);
   }
@@ -101,12 +107,14 @@ _chat_js = """
 
 # 1) 페이지 본문(한국어)을 글자만 뽑아 worker/knowledge.txt 로 저장 (챗봇 서버가 아는 내용, gitignore)
 import html.parser as _hp
+_BASE = "https://kseong.github.io/nhatrang-trip/"
 class _Text(_hp.HTMLParser):
+    # 글자만 뽑되, 챗봇이 링크를 알려 줄 수 있게 칸·카드·지도 주소를 [링크: ...] 로 남긴다
     BLOCK = {"p", "li", "h1", "h2", "h3", "div", "section", "dt", "dd", "br", "tr", "summary", "details", "header", "label", "ul", "ol", "dl", "table"}
     VOID = {"br", "img", "input", "meta", "link", "hr", "source", "wbr"}
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out = []; self.stack = []; self.skip = 0
+        self.out = []; self.stack = []; self.skip = 0; self.card = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         cls = (a.get("class") or "").split()
@@ -115,12 +123,22 @@ class _Text(_hp.HTMLParser):
         if tag == "h2": self.out.append("\n## ")
         if tag == "h3": self.out.append("### ")
         if tag == "li": self.out.append("- ")
+        if tag == "article" and (a.get("id") or "").startswith("p-"): self.card = a["id"]
         if tag in self.VOID: return
-        self.stack.append(hide)
+        suf = ""
+        href = a.get("href") or ""
+        if tag == "h2" and a.get("id"): suf = f" [링크: {_BASE}#{a['id']}]"
+        elif tag == "h3" and self.card: suf = f" [링크: {_BASE}#{self.card}]"; self.card = None
+        elif tag == "a" and href.startswith("http"): suf = f" [링크: {href}]"
+        elif tag == "a" and href.startswith("#") and len(href) > 1: suf = f" [링크: {_BASE}{href}]"
+        self.stack.append((hide, suf))
         if hide: self.skip += 1
     def handle_endtag(self, tag):
         if tag in self.VOID: return
-        if self.stack and self.stack.pop(): self.skip -= 1
+        if self.stack:
+            hide, suf = self.stack.pop()
+            if hide: self.skip -= 1
+            elif suf and not self.skip: self.out.append(suf)
         if tag in self.BLOCK: self.out.append("\n")
     def handle_data(self, d):
         if not self.skip: self.out.append(d)
