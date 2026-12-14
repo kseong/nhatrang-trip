@@ -17,7 +17,7 @@ def ul(items): return '<ul class="list">'+''.join(f'<li>{t(k,e)}</li>' for k,e i
 # 장소 카드 꼬리표: "종류 · 지역". 지역은 AREA 네 가지 중 하나. 종류 이모지는 EMO.
 AREA={"숙소 근처·깜란":"near","시내":"city","시내 북쪽":"north","섬·바다":"sea"}
 EMO={"성당":"⛪","구경":"🏛️","야시장":"🏮","해변":"🏖️","머드온천":"♨️","놀이공원":"🎡","섬 투어":"🚤","섬":"🏝️","스파":"💆","네일":"💅","헤드스파":"🧖","이발소":"💈",
-     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒","빵집":"🥐"}
+     "베트남 음식":"🥢","해산물":"🦞","넴느엉":"🌯","어묵 국수":"🍜","쌀국수":"🍜","반미":"🥖","간식":"🍟","빙수":"🍧","카페·동물":"🐹","카페":"☕","과일":"🥭","시장":"🧺","마트":"🛒","빵집":"🥐","기념품":"🎁"}
 def place(cat,tagk,tage,name_k,name_e,dk,de,q=None,extra=None,link=None,linklab=None,menu=None,vn=None,price=None,photo=None,img=None,credit=None,badge=None):
     ex=f'<p class="muted">{t(*extra)}</p>' if extra else ''
     if menu: ex=f'<p class="menu"><b>{t("대표 메뉴","What to order")}</b><br>{t(*menu)}</p>'+ex
@@ -91,6 +91,22 @@ places=[
   "정원이 있는 스파. 개인 샤워실과 사우나가 있고 평점이 높습니다. 포나가르 사원 일정과 묶기 좋습니다.",
   "A garden spa with private showers and a sauna, and very high ratings. Pairs well with the Po Nagar visit.","Sen Spa Nha Trang",
   price=("시내 스파는 아로마 90분 51만~65만 동, 팁 5만~7만 동이 보통","City spas usually charge 510,000 to 650,000 dong for a 90-minute aroma massage, plus a 50,000 to 70,000 dong tip"),vn="Sen Spa"),
+ place("spa","스파 · 시내","Spa · City","아만 스파","Aman Heritage Spa",
+  "오일과 핫스톤 마사지로 한국 여행객에게 인기가 많은 스파. 구글맵 리뷰가 1만 개가 넘고 평점도 높습니다. 시내 해산물 식당들과 같은 또히엔타잉 길에 있어 저녁 먹기 전후로 들르기 좋습니다. 10:00부터 엽니다. 예약하고 가는 것이 좋습니다.",
+  "A spa popular with Korean travellers for oil and hot-stone massages, with over 10,000 Google reviews and a high rating. On To Hien Thanh street, the same street as several city seafood restaurants, so it fits before or after dinner. Opens at 10:00. Booking ahead is a good idea.","Aman Heritage Spa 83 Tô Hiến Thành Nha Trang",
+  menu=("오일 마사지, 핫스톤 마사지","Oil massage, hot stone massage"),vn="Aman Heritage Spa, 83 Tô Hiến Thành",price=('시내 스파 핫스톤 60분 20만~45만 동, 90분 25만~60만 동 안팎 (가이드 기준), 팁 별도', 'City spas: about 200,000 to 450,000 dong for 60 minutes of hot stone, 250,000 to 600,000 dong for 90 minutes (from a guide), tip extra')),
+ place("spa","스파 · 시내","Spa · City","웰 스파","Well Spa",
+  "깔끔한 시설로 평이 좋은 스파. 핫스톤 마사지와 얼굴 관리(수분 관리)가 많이 언급됩니다. 아만 스파와 같은 길이라 둘 중 예약되는 곳으로 가도 됩니다. 10:00부터 엽니다.",
+  "A spa praised for its clean facilities. Reviews often mention the hot stone massage and hydrating facials. On the same street as Aman Heritage Spa, so either works depending on availability. Opens at 10:00.","Well Spa 63 Tô Hiến Thành Nha Trang",
+  menu=("핫스톤 마사지, 얼굴 관리","Hot stone massage, facial"),vn="Well Spa, 63 Tô Hiến Thành",price=('시내 스파 핫스톤 60분 20만~45만 동, 90분 25만~60만 동 안팎 (가이드 기준), 팁 별도', 'City spas: about 200,000 to 450,000 dong for 60 minutes of hot stone, 250,000 to 600,000 dong for 90 minutes (from a guide), tip extra')),
+ place("spa","스파 · 시내","Spa · City","제이 스파","J Spa",
+  "시내 스파 중 구글맵 리뷰가 가장 많은 곳 가운데 하나(1만 6천 개 넘음). 핫스톤과 아로마 마사지가 인기입니다. 10:00~22:00. 당일 예약이 되기도 하지만 미리 예약하는 것이 좋습니다.",
+  "One of the most-reviewed spas in the city (over 16,000 Google reviews). Hot stone and aroma massages are popular. 10:00 to 22:00. Same-day booking is sometimes possible, but booking ahead is safer.","J SPA 62 Đống Đa Nha Trang",
+  menu=("핫스톤 마사지, 아로마 마사지","Hot stone massage, aroma massage"),vn="J SPA, 62 Đống Đa",price=('시내 스파 핫스톤 60분 20만~45만 동, 90분 25만~60만 동 안팎 (가이드 기준), 팁 별도', 'City spas: about 200,000 to 450,000 dong for 60 minutes of hot stone, 250,000 to 600,000 dong for 90 minutes (from a guide), tip extra')),
+ place("spa","스파 · 시내","Spa · City","카사 스파","Casa Spa",
+  "마사지와 네일을 같이 받을 수 있는 스파. 발 마사지, 페디큐어, 네일아트 후기가 많습니다. 롯데마트 쪽 훙브엉 길에 있습니다. 10:00부터 엽니다.",
+  "A spa where you can get a massage and nails done in one visit. Reviews often mention foot massage, pedicures and nail art. On Hung Vuong street, toward Lotte Mart. Opens at 10:00.","CASA SPA Hùng Vương Nha Trang",
+  menu=("마사지, 발 마사지, 네일","Massage, foot massage, nails"),vn="CASA SPA, Hùng Vương"),
  place("spa","네일 · 시내","Nails · City","코코네일앤스파","Coco Nail & Spa",
   "가격이 좋은 네일 가게. 아이 네일도 많이 하는 곳이고, 13살은 보통 어른 젤 가격을 받습니다. 네일 받는 동안 옆에서 발마사지를 받을 수 있습니다. 카카오톡으로 예약하고 한국어가 조금 통한다는 후기가 있습니다.",
   "Good-value nail salon that does a lot of kids' nails; a 13-year-old usually pays the adult gel price. Others can have a foot massage alongside. Bookings by KakaoTalk, and some Korean is spoken, reviewers say.","COCO NAIL&SPA 108 Hồng Bàng Nha Trang",
@@ -115,6 +131,10 @@ places=[
   "베트남식 이발소. 남자들은 머리 감기와 함께 귀 청소, 면도까지 받을 수 있습니다.",
   "A Vietnamese-style barber. Men can add ear cleaning and a shave to the hair wash.","그린 이발소 89C Bạch Đằng Nha Trang",
   menu=("머리 감기, 귀 청소, 면도","Hair wash, ear cleaning, shave"),vn="89C Bạch Đằng"),
+ place("spa","이발소 · 시내","Barber · City","나트랑이발관","Nha Trang Barbershop (Korean-run)",
+  "한국식 이발소. 머리 감기와 함께 귀 청소, 마사지를 받을 수 있습니다. 구글맵에서 '나트랑이발관2호점'(140 Bạch Đằng)으로 나옵니다.",
+  "A Korean-style barbershop offering a hair wash with ear cleaning and massage. Listed on Google Maps as the second branch at 140 Bach Dang.","나트랑이발관2호점 140 Bạch Đằng Nha Trang",
+  menu=("머리 감기, 귀 청소, 마사지","Hair wash, ear cleaning, massage"),vn="140 Bạch Đằng"),
  place("spa","스파 · 숙소 근처·깜란","Spa · Near the resort, Cam Ranh","오션스파 깜란","Ocean Spa Cam Ranh",
   "숙소에서 가장 가까운 스파. 깜란 지역 무료 셔틀이 있습니다.",
   "The closest spa to the resort, with a free shuttle around Cam Ranh.","Ocean Spa Cam Ranh",
@@ -150,6 +170,19 @@ places=[
   "시내 해산물 식당 가운데 숙소에서 가장 가깝습니다.",
   "The closest of the city seafood restaurants to our resort.","Hai san Thanh Suong Nha Trang",vn="Hải sản Thanh Sương",
   price=("세트 1인 15만~18만 동","Set menus 150,000 to 180,000 dong per person")),
+ place("food","해산물 · 시내","Seafood · City","라라 씨푸드","Lala Seafood",
+  "에어컨이 있는 새 해산물 식당. 랍스터, 맛조개, 타이거 새우가 많이 언급됩니다. 2층에도 자리가 있습니다. 10:00부터 엽니다.",
+  "A newer seafood restaurant with air conditioning. Reviews often mention lobster, razor clams and tiger prawns. There is also seating upstairs. Opens at 10:00.","Lala seafood Nha Trang 109B Hồng Bàng",
+  menu=("랍스터, 맛조개, 타이거 새우","Lobster, razor clams, tiger prawns"),vn="Lala Seafood, 109B Hồng Bàng"),
+ place("food","해산물 · 시내","Seafood · City","JJ 씨푸드","JJ Seafood",
+  "한국 여행객이 많이 가는 해산물 식당. 솔티드 에그 크랩(소금 계란 노른자 소스 게 요리)이 유명합니다. 해산물은 무게로 값을 매기니 주문 전에 kg당 가격을 물어보세요. 10:00부터 엽니다.",
+  "A seafood restaurant popular with Korean travellers, known for salted-egg crab. Seafood is priced by weight, so ask the price per kg before ordering. Opens at 10:00.","Nhà hàng hải sản JJ Seafood 20 Nguyễn Thiện Thuật Nha Trang",
+  menu=("솔티드 에그 크랩, 맛조개, 가재","Salted-egg crab, razor clams, crayfish"),vn="Nhà hàng hải sản JJ Seafood, 20 Nguyễn Thiện Thuật",
+  price=("가재 0.7kg 약 140만 동 (블로그 기준), 해산물은 무게로 계산","Crayfish about 1,400,000 dong for 0.7 kg (from a blog); seafood is priced by weight")),
+ place("food","해산물 · 시내","Seafood · City","동하이 씨푸드","Dong Hai Seafood",
+  "구글맵 평점이 아주 높은 해산물 식당. 치즈 랍스터가 대표 메뉴입니다. 아만 스파와 같은 또히엔타잉 길에 있습니다. 11:00부터 엽니다.",
+  "A seafood restaurant with a very high Google rating. Cheese lobster is the signature dish. On To Hien Thanh street, the same street as Aman Heritage Spa. Opens at 11:00.","Nhà Hàng Hải Sản Đông Hải 24 Tô Hiến Thành Nha Trang",
+  menu=("치즈 랍스터, 맛조개, 새우","Cheese lobster, razor clams, prawns"),vn="Nhà Hàng Hải Sản Đông Hải, 24 Tô Hiến Thành"),
  place("food","베트남 음식 · 시내","Vietnamese · City","마담프엉","Madam Phuong",
   "깔끔하고 분위기 좋은 베트남 가정식 식당. 반쎄오가 특히 유명하고, 에어컨이 나와 가족이 함께 가기 편합니다. 저녁 시간에는 음식이 늦게 나올 수 있어요.",
   "A clean, pleasant Vietnamese restaurant known for its banh xeo. Air-conditioned and easy for a family meal. Food can be slow at dinner peak.","Madam Phuong Nha Trang",vn="Madam Phương",
@@ -214,6 +247,10 @@ places=[
   "콩카페와 함께 많이 가는 나트랑 현지 카페 체인. 시내에 세 곳 있습니다: 22 Tô Hiến Thành(1호점, 줄이 길 수 있음), 112 Hồng Bàng, 골드코스트몰 안(롯데마트와 같은 건물). 밖에서 산 반미를 가져가 먹어도 된다고 합니다. 손님이 많아 시끄러울 수 있고, 현금을 챙기면 편합니다.",
   "A local Nha Trang cafe chain, as popular as Cong Caphe. Three branches in the city: 22 To Hien Thanh (the first one, can have a line), 112 Hong Bang, and inside Gold Coast Mall (same building as Lotte Mart). You can reportedly bring in a banh mi bought elsewhere. It can be busy and loud, and cash is easier.","CCCP Coffee Nha Trang",
   menu=("코코넛 커피, 망고 스무디","Coconut coffee, mango smoothie"),vn="CCCP Coffee",price=("한 잔 4만~6만 동 안팎, 06:00~23:00 (가기 전 확인)","About 40,000 to 60,000 dong a drink, 06:00 to 23:00 (check before going)")),
+ place("snack","카페 · 시내","Cafe · City","P2 카페","P2 Cafe",
+  "깔끔하고 단정한 분위기의 카페. 크림 라테와 코코넛 커피가 맛있다는 후기가 많고, 망고 스무디도 인기입니다. 롯데마트 쪽 훙브엉 길에 있습니다. 22:00까지.",
+  "A neat, minimalist cafe. Reviews praise the cream latte and coconut coffee, and the mango smoothie is popular too. On Hung Vuong street, toward Lotte Mart. Open until 22:00.","P2 Café 3 Hùng Vương Nha Trang",
+  menu=("크림 라테, 코코넛 커피, 망고 스무디","Cream latte, coconut coffee, mango smoothie"),vn="P2 Café, 3 Hùng Vương"),
  place("snack","카페 · 시내","Cafe · City","콩카페","Cong Caphe",
   "코코넛 커피로 유명한 베트남 카페 체인. 시내 구경하다 쉬어 가기 좋습니다.",
   "A Vietnamese cafe chain famous for coconut coffee. A good rest stop while walking around the city.","Cộng Cà Phê Nha Trang",
@@ -225,6 +262,10 @@ places=[
  place("shop","시장 · 시내","Market · City","담시장","Dam Market",
   "현지 재래시장. 건어물, 커피, 캐슈넛, 말린 망고, 원피스, 라탄백. 처음에 2~3배를 부르니 부른 값의 40~50%부터 흥정하세요. 오전이 좋습니다.",
   "A local market. Dried seafood, coffee, cashews, dried mango, dresses, rattan bags. Opening prices are two to three times too high, so start at 40 to 50% of the asking price. Mornings are best.","Chợ Đầm Nha Trang",vn="Chợ Đầm"),
+ place("shop","기념품 · 시내","Souvenirs · City","엘스토어","L Store",
+  "기념품 가게. 망고 커피처럼 선물하기 좋은 베트남 커피와 간식을 삽니다. 또히엔타잉 길에 있어 시내 해산물 식당과 가깝습니다. 20:30까지.",
+  "A souvenir shop. Good for gift-ready Vietnamese coffee such as mango coffee, and snacks. On To Hien Thanh street, near the city seafood restaurants. Open until 20:30.","L STORE 37 Tô Hiến Thành Nha Trang",
+  menu=("망고 커피, 커피, 간식","Mango coffee, coffee, snacks"),vn="L STORE, 37 Tô Hiến Thành"),
  place("shop","빵집 · 시내","Bakery · City","남프엉 (기념품 빵집)","Nam Phuong Bakery",
   "나트랑 기념품 과자로 이름난 빵집. 망고 펑리수와 코코넛 쿠키, 커피맛 코코넛칩을 상자나 봉지로 포장해 팔아 선물 사기 좋습니다.",
   "A bakery known for Nha Trang souvenir sweets: mango pineapple-style cakes, coconut cookies and coffee coconut chips, boxed or bagged for gifts.","Tiệm bánh Nam Phương 26 Tô Hiến Thành Nha Trang",
@@ -560,7 +601,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li>{t("<b>주문 요령</b> · 수조에서 꺼내기 전에 kg당 가격을 확정하세요. 가격이 100g 기준인지 1kg 기준인지도 확인합니다.","<b>How to order</b> · Agree the price per kilogram before anything leaves the tank, and check whether the listed price is per 100 g or per 1 kg.")}</li>
   </ul>
   <p class="gosub">{t("숙소 근처","Near the resort")}</p>{go(("p-mong-uoc","몽억","Mong Uoc"),("p-xom-bien","쏨비엔","Xom Bien"),("p-thao-thien","타오티엔","Thao Thien"))}
-  <p class="gosub">{t("시내","City")}</p>{go(("p-vinh-xanh-seafood","빈산","Vinh Xanh"),("p-moc-seafood","목","Moc"),("p-thanh-suong","타잉스엉","Thanh Suong"))}
+  <p class="gosub">{t("시내","City")}</p>{go(("p-vinh-xanh-seafood","빈산","Vinh Xanh"),("p-moc-seafood","목","Moc"),("p-thanh-suong","타잉스엉","Thanh Suong"),("p-lala-seafood","라라","Lala"),("p-jj-seafood","JJ","JJ"),("p-dong-hai-seafood","동하이","Dong Hai"))}
   </section>
   <section class="card"><h3>{t("국수와 현지 음식","Noodles and local dishes")}</h3>
   <ul class="eats">
@@ -575,7 +616,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   </ul></section>
   <section class="card"><h3>{t("음료와 디저트","Drinks and desserts")}</h3>
   <ul class="eats">
-    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-cccp-coffee","CCCP 커피","CCCP Coffee"),("p-ola-cafe","올라 카페","Ola Cafe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
+    <li><b>{t("코코넛 커피","Coconut coffee")}</b><span class="vn" lang="vi">Cà phê cốt dừa</span><br>{t("코코넛 슬러시에 진한 커피를 부은 음료.","Strong coffee over coconut slush.")}{go(("p-cong-caphe","콩카페","Cong Caphe"),("p-cccp-coffee","CCCP 커피","CCCP Coffee"),("p-p2-cafe","P2 카페","P2 Cafe"),("p-ola-cafe","올라 카페","Ola Cafe"),("p-capybara-cafe","카피바라 카페","Capybara Cafe"))}</li>
     <li><b>{t("연유 커피","Iced milk coffee")}</b><span class="vn" lang="vi">Cà phê sữa đá</span><br>{t("연유를 넣은 진한 아이스 커피. 꽤 달고 진합니다.","Strong iced coffee with condensed milk. Sweet and strong.")}</li>
     <li><b>{t("망고 빙수·망고 스무디","Mango shaved ice and smoothies")}</b><span class="vn" lang="vi">Sinh tố xoài</span><br>{t("냉동이 아닌 생망고를 올린 빙수가 인기입니다.","Shaved ice topped with fresh, not frozen, mango is the favorite.")}{go(("p-the-bing-bing-mango-bingsu","더빙빙","The Bing Bing"))}</li>
     <li><b>{t("고구마 튀김","Sweet potato fries")}</b><span class="vn" lang="vi">Khoai lang lắc</span><br>{t("가늘게 튀긴 고구마에 치즈 가루를 흔들어 묻힌 길거리 간식.","Thin sweet potato fries shaken with cheese powder. A street snack.")}{go(("p-chuc-chip-sweet-potato-fries","척칩","Chuc Chip"))}</li>
