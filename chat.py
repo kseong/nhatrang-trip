@@ -1,0 +1,103 @@
+# 물어보기 챗봇 화면 (Deep Chat 패키지 사용). gen.py 끝에서 post.py 다음에 실행된다.
+# 서버가 아직 없어서 CHAT_URL 이 비어 있으면 "준비 중" 답만 한다.
+# 서버 전까지는 주소에 ?chat 을 붙여야 버튼이 보인다 (가족에게는 안 보임).
+CHAT_URL = ""
+DEEPCHAT = "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js"
+
+_chat_html = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
+ '<span aria-hidden="true">💬</span><span class="ko" lang="ko">물어보기</span><span class="en" lang="en">Ask</span></button>'
+ '<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
+ '<div class="askhead"><h2 id="askTitle"><span aria-hidden="true">💬</span> <span class="ko" lang="ko">여행 물어보기</span><span class="en" lang="en">Ask about the trip</span></h2>'
+ '<button class="askclose" id="askClose" type="button"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></button></div>'
+ '<p class="asknote"><span class="ko" lang="ko">이 페이지 내용으로만 답해요. 틀릴 수 있으니 중요한 것은 위 안내에서 한 번 더 확인해 주세요.</span>'
+ '<span class="en" lang="en">Answers come from this page only. They can be wrong, so check anything important in the guide above.</span></p>'
+ '<div class="askbody" id="askBody"></div></div>')
+
+_chat_css = """.askbtn{position:fixed;left:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line);font:600 .95rem var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.askbtn[hidden],.askpanel[hidden]{display:none}
+.askpanel{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;max-width:580px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg)}
+@media (min-width:600px){.askpanel{box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}}
+.askhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 6px 16px}
+.askhead h2{margin:0;font-size:1.15rem}
+.askclose{min-height:48px;padding:0 16px;border:0;border-radius:999px;background:var(--surface);color:var(--accent);font:600 .95rem var(--body);cursor:pointer}
+.asknote{margin:0 16px 8px;font-size:.82rem;color:var(--muted);line-height:1.5}
+.askbody{flex:1;min-height:0;border-top:1px solid var(--line)}
+.askbody deep-chat{display:block}
+html.askopen,html.askopen body{overflow:hidden}
+"""
+
+_chat_js = """
+(function(){
+  var CHAT_URL=@URL@, SRC=@SRC@;
+  var btn=document.getElementById('askBtn'),panel=document.getElementById('askPanel'),body=document.getElementById('askBody'),root=document.documentElement;
+  var q=new URLSearchParams(location.search);
+  if(CHAT_URL||q.has('chat'))btn.hidden=false;
+  var dc=null,dcLang=null;
+  function en(){return root.classList.contains('en');}
+  var TXT={
+    ko:{hello:'안녕하세요! 나트랑 여행에 대해 물어보세요.<br>예를 들면 이런 것들이요.',
+        sug:['12월 25일에 뭐 해요?','리조트에서 시내까지 어떻게 가요?','고수 빼 달라는 말은 베트남어로 뭐예요?'],
+        ph:'궁금한 것을 적어 주세요',wait:'아직 준비 중이에요. 곧 답할 수 있게 할게요.',err:'지금은 답을 못 가져왔어요. 잠시 뒤 다시 해 주세요.'},
+    en:{hello:'Hi! Ask anything about the Nha Trang trip.<br>For example:',
+        sug:['What are we doing on Dec 25?','How do we get from the resort to the city?','How do I say "no cilantro" in Vietnamese?'],
+        ph:'Type your question',wait:'Not ready yet. Answers are coming soon.',err:"Couldn't get an answer just now. Please try again in a moment."}
+  };
+  function intro(T){
+    return '<div class="hello">'+T.hello+'</div>'+T.sug.map(function(s){
+      return '<button type="button" class="sug">'+s+'</button>';}).join('');
+  }
+  function build(){
+    var L=en()?'en':'ko',T=TXT[L];
+    if(dc&&dcLang===L)return;
+    body.innerHTML='';
+    dc=document.createElement('deep-chat');dcLang=L;
+    dc.setAttribute('style','width:100%;height:100%;border:0;background:var(--bg);font-family:var(--body);font-size:var(--fs)');
+    dc.introMessage={html:intro(T)};
+    dc.textInput={placeholder:{text:T.ph,style:{color:'var(--muted)'}},
+      styles:{container:{width:'calc(100% - 24px)',margin:'0 0 4px',background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'24px',boxShadow:'none'},
+              text:{fontSize:'var(--fs)',color:'var(--ink)',padding:'12px 52px 12px 16px',lineHeight:'1.5'}}};
+    dc.submitButtonStyles={submit:{container:{default:{width:'40px',height:'40px',bottom:'6px',right:'6px',borderRadius:'999px',backgroundColor:'var(--accent)',padding:'0'}},
+        svg:{content:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.5 4.5 11h5v9.5h5V11h5z"/></svg>',
+             styles:{default:{width:'22px',height:'22px',filter:'none',color:'var(--on)',margin:'9px'}}}},
+      loading:{container:{default:{backgroundColor:'var(--surface)'}}},
+      stop:{container:{default:{backgroundColor:'var(--surface)'}}}};
+    dc.messageStyles={default:{
+        shared:{bubble:{fontSize:'var(--fs)',lineHeight:'1.6',padding:'10px 14px',borderRadius:'18px',maxWidth:'85%'},outerContainer:{marginTop:'6px'}},
+        user:{bubble:{backgroundColor:'var(--accent)',color:'var(--on)'}},
+        ai:{bubble:{backgroundColor:'var(--surface)',color:'var(--ink)'}}},
+      intro:{bubble:{backgroundColor:'transparent',color:'var(--ink)',maxWidth:'100%',padding:'6px 4px'}},
+      loading:{message:{styles:{bubble:{backgroundColor:'var(--surface)',color:'var(--accent)'}}}}};
+    dc.auxiliaryStyle='.hello{margin-bottom:10px;line-height:1.6}'+
+      '.sug{display:block!important;width:100%!important;min-height:48px;margin:8px 0 0!important;padding:10px 14px!important;text-align:left;border:0!important;border-radius:14px!important;background:var(--accent-soft)!important;color:var(--accent)!important;font:600 0.95em var(--body)!important;cursor:pointer}'+
+      '.submit-button svg{display:block!important;width:22px!important;height:22px!important;margin:9px!important;color:var(--on);filter:none!important}.submit-button svg,.submit-button svg path{fill:var(--on)!important;stroke:none!important}'+
+      '#messages{padding:8px 12px}#chat-view{background:var(--bg)}a{color:var(--accent)}';
+    dc.errorMessages={displayServiceErrorMessages:false,overrides:{default:T.err}};
+    if(CHAT_URL){
+      dc.connect={url:CHAT_URL,method:'POST',stream:true,additionalBodyProps:{lang:L}};
+    }else{
+      dc.connect={handler:function(b,signals){setTimeout(function(){signals.onResponse({text:T.wait});},500);}};
+    }
+    dc.addEventListener('click',function(e){
+      var b=e.composedPath().find(function(n){return n.classList&&n.classList.contains('sug');});
+      if(b)dc.submitUserMessage({text:b.textContent});
+    });
+    body.appendChild(dc);
+  }
+  var loaded=false;
+  function load(cb){if(loaded)return cb();var s=document.createElement('script');s.type='module';s.src=SRC;
+    s.onload=function(){loaded=true;cb();};document.head.appendChild(s);}
+  function open(on){
+    panel.hidden=!on;root.classList.toggle('askopen',on);btn.setAttribute('aria-expanded',on?'true':'false');
+    if(on)load(function(){build();setTimeout(function(){try{dc.focusInput&&dc.focusInput();}catch(e){}},300);});
+    else btn.focus();
+  }
+  btn.addEventListener('click',function(){open(true);});
+  document.getElementById('askClose').addEventListener('click',function(){open(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false);});
+})();
+""".replace("@URL@", repr(CHAT_URL)).replace("@SRC@", repr(DEEPCHAT))
+
+page = page.replace('</style>\n</head>', _chat_css + '</style>\n</head>', 1)
+assert _chat_css in page
+page = page.replace('</body>', _chat_html + '<script>' + _chat_js + '</script>\n</body>', 1)
+assert 'id="askPanel"' in page

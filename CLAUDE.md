@@ -65,7 +65,7 @@ Kiae 가 인스타그램 스크린샷이나 메모를 주면: 가게 이름과 �
 
 ## 아직 안 정해진 것
 
-- AI 챗봇 "물어보기": 2026-12-12 직접 만든 것은 지움 (git 기록에 있음). 2026-12-13 Kiae 가 Chatbase 위젯으로 다시 하기로 함. 자료 파일·지시문은 로컬 `chatbot/` (gitignore). Kiae 가 설치 코드를 주면 gen.py 에 넣는다. 페이지를 크게 바꾸면 자료 파일을 다시 만들어 Kiae 가 Chatbase 에 다시 올려야 한다.
+- AI 챗봇 "물어보기": 2026-12-13 Kiae 가 Chatbase 대신 완성된 채팅 패키지를 원해서 Deep Chat(CDN)으로 화면만 먼저 만듦 (`chat.py`, gen.py 끝에서 post.py 다음에 실행). 서버가 없어서 `CHAT_URL` 이 비어 있고, 주소에 `?chat` 을 붙여야 버튼이 보인다(가족에게는 안 보임). 서버는 예전 Cloudflare Worker(git 기록 fc172b7 에서 지움)를 되살려 모델은 Opus(`claude-opus-5-5`)로 하기로 함 (Kiae 가 Haiku 말고 Opus 원함). Worker 주소가 생기면 `CHAT_URL` 에 넣는다.
 
 - "제안하기" 버튼 (가족이 Kiae 에게 의견 보내기): 호스팅에 따라 Google Form 링크나 카카오톡 링크로.
 - "가고 싶어요" 숫자 세기: 서버가 없어 불가. 대안은 카카오톡 투표나 구글맵 공유 목록.
