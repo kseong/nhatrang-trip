@@ -5,16 +5,18 @@ CHAT_URL = "https://nhatrang-ask.kiae-seong.workers.dev"
 CHAT_LIVE = True  # 서버 배포가 끝나면 True: ?chat 없이도 버튼이 보인다
 DEEPCHAT = "https://cdn.jsdelivr.net/npm/deep-chat@2.5.1/dist/deepChat.bundle.js"
 
-_chat_html = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
- '<span aria-hidden="true">💬</span><span class="ko" lang="ko">물어보기</span><span class="en" lang="en">Ask</span></button>'
- '<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
+_ask_btn = ('<button class="askbtn" id="askBtn" type="button" hidden aria-haspopup="dialog">'
+ '<span aria-hidden="true">💬</span><span class="ko" lang="ko">AI에게 물어보기</span><span class="en" lang="en">Ask AI</span></button>')
+_chat_html = ('<div class="askpanel" id="askPanel" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">'
  '<div class="askhead"><h2 id="askTitle"><span aria-hidden="true">💬</span> <span class="ko" lang="ko">여행 물어보기</span><span class="en" lang="en">Ask about the trip</span></h2>'
  '<button class="askclose" id="askClose" type="button"><span class="ko" lang="ko">✕ 닫기</span><span class="en" lang="en">✕ Close</span></button></div>'
  '<p class="asknote"><span class="ko" lang="ko">이 페이지 내용으로만 답해요. 틀릴 수 있으니 중요한 것은 위 안내에서 한 번 더 확인해 주세요.</span>'
  '<span class="en" lang="en">Answers come from this page only. They can be wrong, so check anything important in the guide above.</span></p>'
  '<div class="askbody" id="askBody"></div></div>')
 
-_chat_css = """.askbtn{position:fixed;left:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line);font:600 .95rem var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+_chat_css = """.titlerow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:.25rem 0 .4rem}
+.titlerow h1{margin:0}
+.askbtn{min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--accent);color:var(--on);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}
 .askbtn[hidden],.askpanel[hidden]{display:none}
 .askpanel{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;max-width:580px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg)}
 @media (min-width:600px){.askpanel{box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}}
@@ -22,7 +24,7 @@ _chat_css = """.askbtn{position:fixed;left:14px;bottom:18px;z-index:6;min-height
 .askhead h2{margin:0;font-size:1.15rem}
 .askclose{min-height:48px;padding:0 16px;border:0;border-radius:999px;background:var(--surface);color:var(--accent);font:600 .95rem var(--body);cursor:pointer}
 .asknote{margin:0 16px 8px;font-size:.82rem;color:var(--muted);line-height:1.5}
-.askbody{flex:1;min-height:0;border-top:1px solid var(--line)}
+.askbody{flex:1;min-height:0;border-top:1px solid var(--line);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .askbody deep-chat{display:block}
 html.askopen,html.askopen body{overflow:hidden}
 """
@@ -56,7 +58,7 @@ _chat_js = """
     dc.introMessage={html:intro(T)};
     dc.remarkable={breaks:true,linkify:true};
     dc.textInput={placeholder:{text:T.ph,style:{color:'var(--muted)'}},
-      styles:{container:{width:'calc(100% - 24px)',margin:'0 0 calc(16px + env(safe-area-inset-bottom))',background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'24px',boxShadow:'none'},
+      styles:{container:{width:'calc(100% - 24px)',margin:'0',background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'24px',boxShadow:'none'},
               text:{fontSize:'var(--fs)',color:'var(--ink)',padding:'12px 52px 12px 16px',lineHeight:'1.5'}}};
     dc.submitButtonStyles={submit:{container:{default:{width:'40px',height:'40px',bottom:'6px',right:'6px',borderRadius:'999px',backgroundColor:'var(--accent)',padding:'0'}},
         svg:{content:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.5 4.5 11h5v9.5h5V11h5z"/></svg>',
@@ -157,5 +159,8 @@ open(_os.path.join(_here, "worker", "knowledge.txt"), "w", encoding="utf-8").wri
 
 page = page.replace('</style>\n</head>', _chat_css + '</style>\n</head>', 1)
 assert _chat_css in page
+_h1 = re.search(r'<h1>.*?</h1>', page).group(0)
+assert page.count(_h1) == 1
+page = page.replace(_h1, '<div class="titlerow">' + _h1 + _ask_btn + '</div>')
 page = page.replace('</body>', _chat_html + '<script>' + _chat_js + '</script>\n</body>', 1)
 assert 'id="askPanel"' in page
