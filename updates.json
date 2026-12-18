@@ -2,6 +2,13 @@
   {
     "date": "2026-12-17",
     "show": true,
+    "ko": "27일 파티는 In-Villa BBQ로 시작해요. 부모님은 즐거운 마음으로 오시기만 하면 돼요",
+    "en": "The Dec 27 party starts with an In-Villa BBQ. Mom and Dad just need to come and enjoy",
+    "detail": "12월 27일(일) 저녁 생신 파티는 빌라에서 In-Villa BBQ 저녁 식사로 시작해요. 식사 후 케이크 커팅과 소소한 가족 행사가 있어요. 부모님은 따로 준비하실 것 없이 즐거운 마음으로 참석해 주시면 돼요."
+  },
+  {
+    "date": "2026-12-17",
+    "show": true,
     "ko": "사전 입국신고(PAI) 잊지 마세요! 12/20 밤부터 가능",
     "en": "Don't forget the pre-arrival form (PAI)! Opens the night of Dec 20",
     "detail": "깜란 공항 온라인 사전 입국신고(PAI)를 잊지 마세요. 무료이고 도착 72시간 전부터 할 수 있어서 12월 20일 밤 이후에 하면 돼요. 아이 포함 한 사람씩 작성하고, 받은 QR코드는 캡처해서 입국심사 때 여권과 함께 보여 줘요. 돈을 받는 대행 사이트는 피하고 공식 사이트만 써요. 자세한 건 출발 전 준비 6번."
@@ -12,12 +19,5 @@
     "ko": "가족 티셔츠 챙기기가 짐 목록에 들어갔어요. 잊지 마세요!",
     "en": "Family T-shirts are now on the packing list. Don't forget!",
     "detail": "하와이에서 입었던 엄마·아빠 티셔츠를 12/27 생신 파티용으로 챙겨 가요. 출발 전 준비 7번 짐 목록에 들어갔어요. 벽에 걸 팔순 기념 글(천)은 소정 언니가 어머님 용으로 준비하고 있어요."
-  },
-  {
-    "date": "2026-12-15",
-    "show": true,
-    "ko": "12/24 크리스마스 이브 디너 예약 확정 (18:30)",
-    "en": "Christmas Eve dinner on Dec 24 is confirmed (18:30)",
-    "detail": "크리스마스 이브 뷔페 디너 확정. 12월 24일 18:30~21:30, 리조트 Kitchen by the Sea 식당. 라이브 밴드 공연, 테이블마다 랍스터 반 마리, 한 사람에 웰컴 칵테일 한 잔이 포함."
   }
 ]
