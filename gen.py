@@ -390,21 +390,13 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <h2 id="summary">{t("한눈에 보기","Overview")}</h2>
 <div class="stack">
   <section class="card">
-    <div class="head"><h3>{t("기애·윤석네 미국 → 인천 · 아시아나 OZ 211","Kiae and Yoonseok's family, US → Incheon · Asiana OZ 211")}</h3><span class="pill ok">{t("예약됨","Booked")}</span></div>
-    <div class="flight">
-      <div><div class="t">23:00</div><div>{t("미국 서부","US West Coast")}</div><div class="muted">{t("12/21 월 (미국 서부 시각)","Mon Dec 21 (US Pacific time)")}</div></div>
-      <div class="mid">→</div>
-      <div class="r"><div class="t">05:10</div><div>{t("인천 ICN","Incheon ICN")}</div><div class="muted">{t("12/23 수 (한국 시각)","Wed Dec 23 (Korea time)")}</div></div>
-    </div>
-    <p class="muted" style="margin:10px 0 0">{t("인천에서 가족과 만나 같은 KE 467을 탑니다.","They meet the family at Incheon and take the same KE 467.")}</p>
-  </section>
-  <section class="card">
     <div class="head"><h3>{t("가는 편 · 대한항공 KE 467","Outbound · Korean Air KE 467")}</h3><span class="pill ok">{t("예약됨","Booked")}</span></div>
     <div class="flight">
       <div><div class="t">18:05</div><div>{t("인천 ICN","Incheon ICN")}</div><div class="muted">{t("12/23 수","Wed Dec 23")}</div></div>
       <div class="mid">{t("5시간 20분","5 h 20 min")}</div>
       <div class="r"><div class="t">21:25</div><div>{t("깜란 CXR","Cam Ranh CXR")}</div><div class="muted">{t("12/23 수 (현지 시각)","Wed Dec 23 (local time)")}</div></div>
     </div>
+    <p class="muted" style="margin:10px 0 0;font-size:.9rem">{t("참고 · 기애·윤석네는 미국에서 아시아나 OZ 211로 와요 (12/21 월 23:00 미국 서부 출발 → 12/23 수 05:10 인천 도착). 인천에서 만나 KE 467을 함께 탑니다.","Note · Kiae and Yoonseok's family fly in from the US on Asiana OZ 211 (leaves the US West Coast Mon Dec 21 at 23:00, lands at Incheon Wed Dec 23 at 05:10). We all meet at Incheon and take KE 467 together.")}</p>
   </section>
   <section class="card">
     <div class="head"><h3>{t("오는 편 · 대한항공 KE 468","Return · Korean Air KE 468")}</h3><span class="pill ok">{t("예약됨","Booked")}</span></div>
