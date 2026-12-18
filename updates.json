@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-17",
+    "show": false,
+    "ko": "트래블월렛 현지 ATM 출금 방법 (메모)",
+    "en": "Travel Wallet ATM withdrawal (memo)",
+    "detail": "트래블월렛(Visa)으로 나트랑 현지 ATM에서 동 뽑는 방법 (기애가 받은 정보, 2026-12 기준, 직접 확인은 안 함). 1순위 VPBank ATM: 트래블월렛이면 현지 ATM 수수료가 없고 1회 최대 500만 동. 위치: 26 Yersin, Vạn Thạnh (대성당·시내 중심에서 가까움), 160 Ngô Gia Tự, Phước Tiến (시내 남쪽), 582 Lê Hồng Phong, Phước Long (시내 남쪽, 빈펄 선착장 가는 길). 2순위 TPBank: 일부 기기는 수수료가 붙을 수 있어 출금 직전 화면에 수수료 0 VND인지 확인. 위치: 9F Lê Thánh Tôn, Lộc Thọ (호텔가·야시장 근처), 79 Yersin, Phương Sài (대성당 근처). HDBank는 이제 5만 5천 동 수수료가 붙고, 일부 TPBank도 해외 카드 수수료가 붙는 사례가 있음. 트래블월렛 쪽 무료 한도: 한 달 500달러(약 1,100만~1,200만 동)까지 인출 수수료 없음, 넘으면 2%. 방법: 카드를 넣고 언어 ENGLISH 선택, 앱에서 정한 4자리 비밀번호 뒤에 00을 붙여 6자리 입력. 원화나 달러로 바꿔 주겠다는 안내(DCC)는 거절하고 동(VND)으로 출금. 깜란 공항에는 트래블월렛 무료 출금 ATM이 없으니 공항에서는 10만~30만 동 정도 소액만 바꾸거나 뽑고, 시내 VPBank에서 뽑는 게 좋음."
+  },
+  {
+    "date": "2026-12-17",
     "show": true,
     "ko": "27일 파티는 In-Villa BBQ 저녁 식사로 시작해요",
     "en": "The Dec 27 party starts with an In-Villa BBQ dinner",
