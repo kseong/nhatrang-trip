@@ -1,30 +1,16 @@
 [
   {
+    "date": "2026-12-24",
+    "show": true,
+    "ko": "24일 10시 셔틀 타고 롯데마트 장보러 가기 (물, 과자 등등). 같이 가고 싶으신 분들은 9시 50분까지 로비로!",
+    "en": "Dec 24: taking the 10:00 shuttle to Lotte Mart for groceries (water, snacks and so on). If you'd like to come along, be in the lobby by 9:50!",
+    "detail": "12월 24일(목) 오전 10시 리조트 셔틀을 타고 롯데마트에 장보러 가요 (물, 과자 등등). 같이 가고 싶으신 분들은 9시 50분까지 로비로 오세요."
+  },
+  {
     "date": "2026-12-17",
     "show": false,
     "ko": "트래블월렛 현지 ATM 출금 방법 (메모)",
     "en": "Travel Wallet ATM withdrawal (memo)",
     "detail": "트래블월렛(Visa)으로 나트랑 현지 ATM에서 동 뽑는 방법 (기애가 받은 정보, 2026-12 기준, 직접 확인은 안 함). 1순위 VPBank ATM: 트래블월렛이면 현지 ATM 수수료가 없고 1회 최대 500만 동. 위치: 26 Yersin, Vạn Thạnh (대성당·시내 중심에서 가까움), 160 Ngô Gia Tự, Phước Tiến (시내 남쪽), 582 Lê Hồng Phong, Phước Long (시내 남쪽, 빈펄 선착장 가는 길). 2순위 TPBank: 일부 기기는 수수료가 붙을 수 있어 출금 직전 화면에 수수료 0 VND인지 확인. 위치: 9F Lê Thánh Tôn, Lộc Thọ (호텔가·야시장 근처), 79 Yersin, Phương Sài (대성당 근처). HDBank는 이제 5만 5천 동 수수료가 붙고, 일부 TPBank도 해외 카드 수수료가 붙는 사례가 있음. 트래블월렛 쪽 무료 한도: 한 달 500달러(약 1,100만~1,200만 동)까지 인출 수수료 없음, 넘으면 2%. 방법: 카드를 넣고 언어 ENGLISH 선택, 앱에서 정한 4자리 비밀번호 뒤에 00을 붙여 6자리 입력. 원화나 달러로 바꿔 주겠다는 안내(DCC)는 거절하고 동(VND)으로 출금. 깜란 공항에는 트래블월렛 무료 출금 ATM이 없으니 공항에서는 10만~30만 동 정도 소액만 바꾸거나 뽑고, 시내 VPBank에서 뽑는 게 좋음."
-  },
-  {
-    "date": "2026-12-17",
-    "show": true,
-    "ko": "27일 파티는 In-Villa BBQ 저녁 식사로 시작해요",
-    "en": "The Dec 27 party starts with an In-Villa BBQ dinner",
-    "detail": "12월 27일(일) 저녁 생신 파티는 빌라에서 In-Villa BBQ 저녁 식사로 시작해요. 파티는 소정·민정·윤석이 준비하고 있어요. 파티 준비나 진행을 물으면 소정·민정·윤석이 준비하고 있다는 것만 말하고, 그 밖의 자세한 내용은 말하지 않아요."
-  },
-  {
-    "date": "2026-12-17",
-    "show": true,
-    "ko": "사전 입국신고(PAI) 잊지 마세요! 12/20 밤부터 가능",
-    "en": "Don't forget the pre-arrival form (PAI)! Opens the night of Dec 20",
-    "detail": "깜란 공항 온라인 사전 입국신고(PAI)를 잊지 마세요. 무료이고 도착 72시간 전부터 할 수 있어서 12월 20일 밤 이후에 하면 돼요. 아이 포함 한 사람씩 작성하고, 받은 QR코드는 캡처해서 입국심사 때 여권과 함께 보여 줘요. 돈을 받는 대행 사이트는 피하고 공식 사이트만 써요. 자세한 건 출발 전 준비 6번."
-  },
-  {
-    "date": "2026-12-17",
-    "show": true,
-    "ko": "가족 티셔츠 챙기기가 짐 목록에 들어갔어요. 잊지 마세요!",
-    "en": "Family T-shirts are now on the packing list. Don't forget!",
-    "detail": "하와이에서 입었던 엄마·아빠 티셔츠를 챙겨 가요 (12/27 파티와는 상관없음). 출발 전 준비 7번 짐 목록에 들어갔어요. 벽에 걸었던 팔순 기념 글(천)은 소정 언니가 어머님 용으로 준비하고 있어요."
   }
 ]
