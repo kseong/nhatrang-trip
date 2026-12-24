@@ -58,7 +58,7 @@ jobs:
             ANTHROPIC_API_KEY
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      # 새 소식 올리기용 비밀값 (있을 때만). Kiae 가 GitHub 비밀값에 ADMIN_WORD, GH_UPDATE_TOKEN 을 넣는다.
+      # 공지 올리기용 비밀값 (있을 때만). Kiae 가 GitHub 비밀값에 ADMIN_WORD, GH_UPDATE_TOKEN 을 넣는다.
       - name: Admin secrets
         if: env.READY == 'true' && env.ADMIN_WORD != '' && env.GH_UPDATE_TOKEN != ''
         working-directory: worker

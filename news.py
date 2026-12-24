@@ -1,11 +1,10 @@
-# 새 소식 (updates.json). 날씨 바로 아래, 바로가기 위. 최근 3개가 보이고 "더 보기"로 10개까지.
-# 그보다 오래된 소식은 페이지에는 없고 챗봇 지식(_news_kn)에만 들어간다.
+# 공지 (updates.json). 날씨 바로 아래, 바로가기 위. 최신이 맨 위. 최근 3개가 보이고 나머지는 모두 "더 보기"에 쌓인다 (지우지 않는다).
 # updates.json 은 Kiae 가 챗에 비밀 단어와 함께 쓰면 챗봇 서버(worker)가 GitHub 에 바로 고쳐 넣는다. 최신이 맨 앞.
 import json as _json, html as _html
 _news_all = _json.load(open(_os.path.join(_here, 'updates.json'), encoding='utf-8'))
 # show:false 는 "메모" (페이지에 안 보이고 챗봇만 안다)
 _news = [n for n in _news_all if n.get('show', True)]
-_SHOW, _MAX = 3, 10
+_SHOW = 3
 
 def _nd(d):
     m, dd = d[5:7], d[8:10]
@@ -17,9 +16,9 @@ def _nli(n):
 
 _news_kn = ""
 if _news:
-    _top, _more = _news[:_SHOW], _news[_SHOW:_MAX]
-    _h = ('<section class="news" id="news" aria-label="새 소식 News">'
-          f'<h2 class="newsh"><span aria-hidden="true">📢</span> {t("새 소식", "News")}</h2>'
+    _top, _more = _news[:_SHOW], _news[_SHOW:]
+    _h = ('<section class="news" id="news" aria-label="공지 Announcements">'
+          f'<h2 class="newsh"><span aria-hidden="true">📢</span> {t("공지", "Announcements")}</h2>'
           '<ul class="newsl">' + ''.join(_nli(n) for n in _top) + '</ul>')
     if _more:
         _h += ('<details class="newsmore"><summary>' + t(f"더 보기 ({len(_more)})", f"More ({len(_more)})") + '</summary>'
@@ -51,5 +50,5 @@ a.addEventListener('click',function(){b.click();});})();"""
 
 
 if _news_all:
-    _news_kn = "\n\n[새 소식과 기애 메모 전체 (최신이 위, 기애가 올림. 페이지의 다른 내용과 다르면 이것을 따른다)]\n" + "\n".join(
+    _news_kn = "\n\n[공지과 기애 메모 전체 (최신이 위, 기애가 올림. 페이지의 다른 내용과 다르면 이것을 따른다)]\n" + "\n".join(
         f'- {n["date"]}: ' + (n.get("detail") or n.get("ko", "")) for n in _news_all)
