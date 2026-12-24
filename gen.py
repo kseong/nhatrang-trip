@@ -1,5 +1,6 @@
 import html, urllib.parse
 def t(ko,en): return f'<span class="ko" lang="ko">{ko}</span><span class="en" lang="en">{en}</span>'
+MYMAP="https://www.google.com/maps/d/viewer?mid=1glVv6ryuVfGdSsS_CoNP-A92lfddjAQ"  # 갈 곳·식당 전체 지도 (구글 내 지도)
 def gmap(q): return "https://www.google.com/maps/search/?api=1&query="+urllib.parse.quote_plus(q)
 def gimg(q): return "https://www.google.com/search?tbm=isch&q="+urllib.parse.quote_plus(q)
 MAPBTN=t("지도·사진 보기 (구글맵)","Map and photos (Google Maps)")
@@ -353,6 +354,7 @@ header.top{{padding-top:18px}}
 .honor{{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--accent);margin-bottom:.6rem}}
 .kickrow{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}}.kickrow .kicker{{margin:0}}.top .lead{{margin:0 0 .2rem}}
 #dday{{display:inline-block;font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok)}}#dday:empty{{display:none}}
+.mapbtn{{margin:12px 6px 0 0;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}}
 nav.tabs{{background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}}
 nav.tabs div{{max-width:580px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 16px 16px}}
 .totop{{position:fixed;right:14px;bottom:18px;z-index:6;min-height:48px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(11,110,138,.3)}}
@@ -368,9 +370,10 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
   <div class="kickrow"><p class="kicker">{t("2026.12.23 수 ~ 12.30 수 · 7박","Dec 23–30, 2026 · 7 nights")}</p><span id="dday" aria-live="polite"></span></div>
   <h1>{t("나트랑 가족여행 안내","Nha Trang family trip guide")}</h1>
   <p class="muted lead">{t("항공편, 숙소, 일정, 갈 곳을 한 페이지에 모았습니다.","Flights, the resort, the daily plan and places to go, all on one page.")}</p>
+  <a class="mapbtn" href="{MYMAP}" target="_blank" rel="noopener"><span aria-hidden="true">📌</span> {t("구글 지도","Google map")}</a>
 </header>
 <nav class="tabs" id="menu" aria-label="바로가기 Sections"><div>
-  <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#ideas">{t("아이디어","Ideas")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a>
+  <a href="#summary">{t("한눈에","Overview")}</a><a href="#where">{t("위치","Map")}</a><a href="#prep">{t("출발 전 준비","Before you go")}</a><a href="#plan">{t("일정","Plan")}</a><a href="#resort">{t("리조트","Resort")}</a><a href="#eat">{t("꼭 먹을 것","Must-eats")}</a><a href="#ideas">{t("아이디어","Ideas")}</a><a href="#places">{t("갈 곳·식당","Places")}</a><a href="#shop">{t("쇼핑","Shopping")}</a><a href="#rate">{t("환율","Rates")}</a><a href="#tips">{t("현지 팁","Tips")}</a><a href="{MYMAP}" target="_blank" rel="noopener"><span aria-hidden="true">📌</span>&nbsp;{t("구글 지도","Google map")}</a>
 </div></nav>
 
 <a class="totop" href="#menu">{t("↑ 목차","↑ Menu")}</a>
@@ -476,7 +479,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 </svg>
   <p class="muted" style="margin-top:8px">{t("손으로 그린 약도입니다. 해안선은 단순하게 그렸습니다.","A hand-drawn sketch map. The coastline is simplified.")}</p>
   <p style="margin-top:12px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Cam+Ranh+International+Airport&destination=Nha+Trang+Cathedral&waypoints=Mia+Resort+Nha+Trang" target="_blank" rel="noopener">{t("구글맵에서 실제 지도 보기","See the real map in Google Maps")}</a></p>
-  <p style="margin-top:10px"><a class="btn" href="https://www.google.com/maps/d/viewer?mid=1glVv6ryuVfGdSsS_CoNP-A92lfddjAQ" target="_blank" rel="noopener">📍 {t("갈 곳·식당 전체 지도 (구글 지도)","All our places on one map (Google My Maps)")}</a></p>
+  <p style="margin-top:10px"><a class="btn" href="{MYMAP}" target="_blank" rel="noopener">📍 {t("갈 곳·식당 전체 지도 (구글 지도)","All our places on one map (Google My Maps)")}</a></p>
 </section>
 
 <style>
