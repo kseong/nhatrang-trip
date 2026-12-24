@@ -32,9 +32,13 @@ for bank, addr, area, note in [
     ('VPBank', '26 Yersin, Vạn Thạnh', '대성당·시내 중심에서 가까움', VP),
     ('VPBank', '160 Ngô Gia Tự, Phước Tiến', '시내 남쪽', VP),
     ('VPBank', '582 Lê Hồng Phong, Phước Long', '시내 남쪽, 빈펄 선착장 가는 길', VP),
-    ('TPBank', '9F Lê Thánh Tôn, Lộc Thọ', '호텔가·야시장 근처', TP),
+    ('TPBank', '50 Lê Thánh Tôn', '호텔가·야시장 근처. 메모에는 9F 번지였지만 구글맵에는 50번지로 나와요', TP),  # 2026-12-24 구글맵 확인
     ('TPBank', '79 Yersin, Phương Sài', '대성당 근처', TP)]:
     rows.append([f'{bank} ATM ({addr.split(",")[0]})', f'{addr}, Nha Trang, Khánh Hòa, Vietnam', 'ATM', f'{bank} ATM', bank, '', '', f'{area}. {note}'])
+rows.append(['ATM (골드코스트몰 1층)', '01 Trần Hưng Đạo, Nha Trang, Khánh Hòa, Vietnam', 'ATM', 'ATM, Gold Coast Mall 1F', '', '', '',
+             '롯데마트와 같은 건물 1층 (쇼핑몰 홈페이지 기준). 어느 은행인지와 해외 카드 수수료는 확인하지 못했어요. 화면에서 수수료를 보고 결정하세요.'])
+rows.append(['BIDV 은행 (11 Quang Trung)', '11 Quang Trung, Nha Trang, Khánh Hòa, Vietnam', 'ATM', 'BIDV Bank', 'BIDV', '', '',
+             '롯데마트에서 걸어서 10분쯤. 창구는 보통 평일에만 열고 점심에 쉬어요.'])
 assert len({r[0] for r in rows}) == len(rows)
 with open(os.path.join(here, 'nhatrang-places.csv'), 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f)
