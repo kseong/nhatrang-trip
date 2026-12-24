@@ -60,6 +60,8 @@
 
 Kiae 가 인스타그램 스크린샷이나 메모를 주면: 가게 이름과 위치를 읽고 → 현지 이름·대표 메뉴·가격대를 확인하고 → `place(...)` 카드를 맞는 분류에 추가하고 → 빌드 → 배포.
 
+구글 내 지도(전체 지도, `MYMAP`): Kiae 구글 계정에 있어 Claude 가 직접 못 고친다. `python3 maps/make_csv.py` 가 카드에서 `maps/nhatrang-places.csv` 를 만들고(리조트·셔틀 정류장·ATM 포함), Kiae 가 컴퓨터에서 가져오기 한다. 장소 카드를 바꾸면 다시 만든다. 현재 핀은 `https://www.google.com/maps/d/kml?mid=...&forcekml=1` 로 읽을 수 있다.
+
 ## 공개 주소라서
 
 - noindex 넣음. 남의 사진은 올리지 않는다 (예전 사진 3장은 로컬에만 있음). 사진을 넣으려면 Kiae 가 직접 찍은 사진만.
