@@ -2,6 +2,13 @@
   {
     "date": "2026-12-24",
     "show": true,
+    "ko": "25일(금) 나트랑 대성당 크리스마스 미사는 오전 6시와 오후 5시예요. 몇 시에 갈지는 정해지면 알려 드릴게요",
+    "en": "Christmas Mass at Nha Trang Cathedral on Fri, Dec 25 is at 6 am and 5 pm. We'll let you know which one we're going to",
+    "detail": "12월 25일(금) 나트랑 대성당 크리스마스 미사는 06:00와 17:00 두 번이에요 (나트랑 교구 홈페이지 기준). 예년에 있던 오전 09:30 미사는 올해 시간표에 없어요. 몇 시 미사에 갈지는 아직 안 정했어요. 12월 24일(목)에는 17:00 전야 미사, 18:45 성탄 전야 행사, 20:00 밤 미사(주교님 집전)가 있어요. 미사는 베트남어이고, 리조트에서 대성당까지 차로 30분쯤 걸려요."
+  },
+  {
+    "date": "2026-12-24",
+    "show": true,
     "ko": "시우는 24일 오후 5시경 공항 도착 예정이에요",
     "en": "Siwoo is due to arrive at the airport around 5 pm on Dec 24",
     "detail": "시우는 12월 24일(목) 오후 5시경 공항에 도착할 예정이에요."
