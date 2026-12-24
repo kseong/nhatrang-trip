@@ -23,8 +23,7 @@ if _news:
     if _more:
         _h += ('<details class="newsmore"><summary>' + t(f"더 보기 ({len(_more)})", f"More ({len(_more)})") + '</summary>'
                '<ul class="newsl">' + ''.join(_nli(n) for n in _more) + '</ul></details>')
-    _h += ('<button type="button" class="newsask" id="newsAsk" hidden>'
-           + t("💬 자세한 건 Ki-AI에게 물어보세요", "💬 Ask Ki-AI for details") + ' ›</button></section>')
+    _h += '</section>'
     _css = """.news{margin:12px max(16px,calc((100% - 548px) / 2)) 0;padding:14px 16px 10px;border-radius:16px;background:var(--surface)}
 .newsh{margin:0 0 8px;font-size:1.05rem;font-weight:700}
 .newsl{list-style:none;margin:0;padding:0}
@@ -36,17 +35,11 @@ if _news:
 .newsmore>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 4px}
 .newsmore[open]>summary::after{transform:rotate(-135deg);margin:4px 0 0 4px}
 .newsmore[open]>summary{border-bottom:1px solid var(--line)}
-.newsask{display:block;width:100%;min-height:44px;margin:6px 0 0;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ai);font:600 .92rem var(--body);text-align:left;cursor:pointer}
-.newsask[hidden]{display:none}
 """
-    _js = """(function(){var a=document.getElementById('newsAsk'),b=document.getElementById('askBtn');
-if(!a||!b)return;function s(){a.hidden=b.hidden;}s();new MutationObserver(s).observe(b,{attributes:true,attributeFilter:['hidden']});
-a.addEventListener('click',function(){b.click();});})();"""
     page = page.replace('</style>\n</head>', _css + '</style>\n</head>', 1)
     _nav = '<nav class="tabs" id="menu"'
     assert page.count(_nav) == 1
     page = page.replace(_nav, _h + '\n' + _nav, 1)
-    page = page.replace('</body>', '<script>' + _js + '</script>\n</body>', 1)
 
 
 if _news_all:
