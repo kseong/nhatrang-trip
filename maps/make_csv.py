@@ -23,7 +23,7 @@ for c in calls:
     kind = tag.split(' · ')[0]
     ko_ = lambda x: clean(x[0]) if x else ''
     extra = k.get('extra') or (a[8] if len(a) > 8 else None)
-    rows.append([f'{ko} · {kind}', q, CAT[cat.split()[0]], en, clean(k.get('vn')),
+    rows.append([ko if kind in ko else f'{ko} · {kind}', q, CAT[cat.split()[0]], en, clean(k.get('vn')),
                  ko_(k.get('menu')), ko_(k.get('price')), ' '.join(x for x in (clean(desc), ko_(extra)) if x)])
 # ATM: updates.json 의 트래블월렛 메모(2026-12, 직접 확인은 안 함)
 VP = '트래블월렛이면 현지 ATM 수수료가 없다고 해요. 1회 최대 500만 동. 화면에서 수수료 0 VND 인지 확인하세요. (받은 정보, 직접 확인은 안 함)'
