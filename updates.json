@@ -2,9 +2,16 @@
   {
     "date": "2026-12-24",
     "show": true,
-    "ko": "25일(금) 나트랑 대성당 크리스마스 미사는 오전 6시와 오후 5시예요. 몇 시에 갈지 논의해 주세요",
-    "en": "Christmas Mass at Nha Trang Cathedral on Fri, Dec 25 is at 6 am and 5 pm. Please talk over which one we should go to",
-    "detail": "12월 25일(금) 나트랑 대성당 크리스마스 미사는 06:00와 17:00 두 번이에요 (나트랑 교구 홈페이지 기준). 예년에 있던 오전 09:30 미사는 올해 시간표에 없어요. 몇 시 미사에 갈지는 아직 안 정했고, 가족이 함께 논의해요. 12월 24일(목)에는 17:00 전야 미사, 18:45 성탄 전야 행사, 20:00 밤 미사(주교님 집전)가 있어요. 미사는 베트남어이고, 리조트에서 대성당까지 차로 30분쯤 걸려요."
+    "ko": "25일(금) 일정: 리조트에서 아침 식사 → 오후 5시 크리스마스 미사 → 저녁 7시 저녁 식사 후 귀가",
+    "en": "Fri, Dec 25: breakfast at the resort → 5 pm Christmas Mass → 7 pm dinner, then back to the resort",
+    "detail": "12월 25일(금) 일정: 리조트에서 아침 식사, 오후 5시(17:00) 나트랑 대성당 크리스마스 미사, 저녁 7시(19:00) 저녁 식사 후 리조트로 귀가. 저녁 식당과 출발 시간은 아직 안 정했어요."
+  },
+  {
+    "date": "2026-12-24",
+    "show": true,
+    "ko": "25일(금) 나트랑 대성당 크리스마스 미사는 오전 6시와 오후 5시예요. 우리는 오후 5시 미사에 가요",
+    "en": "Christmas Mass at Nha Trang Cathedral on Fri, Dec 25 is at 6 am and 5 pm. We're going to the 5 pm Mass",
+    "detail": "12월 25일(금) 나트랑 대성당 크리스마스 미사는 06:00와 17:00 두 번이에요 (나트랑 교구 홈페이지 기준). 예년에 있던 오전 09:30 미사는 올해 시간표에 없어요. 우리 가족은 17:00 미사에 가요. 12월 24일(목)에는 17:00 전야 미사, 18:45 성탄 전야 행사, 20:00 밤 미사(주교님 집전)가 있어요. 미사는 베트남어이고, 리조트에서 대성당까지 차로 30분쯤 걸려요."
   },
   {
     "date": "2026-12-24",
@@ -12,13 +19,6 @@
     "ko": "시우는 24일 오후 5시경 공항 도착 예정이에요",
     "en": "Siwoo is due to arrive at the airport around 5 pm on Dec 24",
     "detail": "시우는 12월 24일(목) 오후 5시경 공항에 도착할 예정이에요."
-  },
-  {
-    "date": "2026-12-24",
-    "show": true,
-    "ko": "24일 아침 식사 후 롯데마트 장보러 갈 거예요. (물, 과자 등 구매) 가고 싶은 사람은 🙋",
-    "en": "Dec 24: we're going grocery shopping at Lotte Mart after breakfast. (water, snacks and so on) Want to come? 🙋",
-    "detail": "12월 24일(목) 아침 식사 후 롯데마트에 장보러 갈 거예요. (물, 과자 등 구매)"
   },
   {
     "date": "2026-12-17",
