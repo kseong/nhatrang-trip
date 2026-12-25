@@ -1,5 +1,5 @@
 # 날씨 (Open-Meteo, 키 없음). 바로가기 목록 바로 위에 항상 보인다.
-# 첫 줄: 지금 날씨와 현지 시각. 둘째 줄: 여행 기간(12/23~30) 하루별 예보를 좌우로 넘겨 본다.
+# 첫 줄: 지금 날씨와 현지 시각. 둘째 줄: 여행 기간(12/23~30) 하루별 예보를 좌우로 넘겨 본다. 지나간 날은 빼고 오늘부터.
 # 위치는 리조트(깜란 바이다이) 근처. 한국어는 섭씨, 영어는 화씨. gen.py 끝에서 chat.py 다음에 실행된다.
 _wx_html = ('<section class="wx" id="wx" hidden aria-label="날씨 Weather">'
  '<div class="wxnow" id="wxNow"></div>'
@@ -14,6 +14,7 @@ _wx_css = """.wx{margin:18px max(16px,calc((100% - 548px) / 2)) 0;padding:16px 0
 .wxnow .t1{font-weight:700;font-size:1.05rem;line-height:1.3}
 .wxnow .t2{color:var(--muted);font-size:.85rem;line-height:1.4;margin-top:2px}
 .wxrow{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.wxrow[hidden]{display:none}
 .wxrow::-webkit-scrollbar{display:none}
 .wxday{flex:0 0 auto;min-width:76px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 12px 10px;border-radius:12px;background:var(--bg);white-space:nowrap;font-size:.88rem;line-height:1.2}
 .wxday .d{font-weight:700;font-size:.9rem}
@@ -54,9 +55,10 @@ _wx_js = """
     document.getElementById('wxNow').innerHTML='<span class="big" aria-hidden="true">'+w[0]+'</span><div>'+
       '<div class="t1">'+T('나트랑 지금 '+C(c.temperature_2m)+' '+w[1],'Nha Trang now '+F(c.temperature_2m)+' '+w[2])+'</div>'+
       '<div class="t2">'+T('오늘 비 '+P(rain)+'% · 현지 '+ko12,'Rain today '+P(rain)+'% · local '+en12)+'</div></div>';
-    var html='';
+    var html='',today=(c.time||'').slice(0,10);
     for(var day=23;day<=30;day++){
       var key='2026-12-'+day,j=dl.time.indexOf(key),wd=new Date(key+'T00:00:00').getDay();
+      if(key<today)continue; // 지나간 날은 안 보인다 (현지 날짜 기준)
       var head='<span class="d">'+T('12/'+day,'Dec '+day)+'</span><span class="w">'+T(KD[wd]+'요일',ED[wd])+'</span>';
       if(j<0||dl.weather_code[j]==null){html+='<div class="wxday none">'+head+'<span class="ic">🗓️</span><span class="tp">'+T('예보 전','Not yet')+'</span><span class="rain">&nbsp;</span></div>';continue;}
       var x=W(dl.weather_code[j]),lo=dl.temperature_2m_min[j],hi=dl.temperature_2m_max[j];
@@ -65,6 +67,7 @@ _wx_js = """
         '<span class="rain">'+T('비 ','Rain ')+P(dl.precipitation_probability_max[j])+'%</span></div>';
     }
     document.getElementById('wxDays').innerHTML=html;
+    if(!html){document.getElementById('wxDays').hidden=true;}
     box.hidden=false;
   }).catch(function(){});
 })();
