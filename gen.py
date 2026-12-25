@@ -156,6 +156,10 @@ places=[
  place("food","베트남 음식 · 시내","Vietnamese · City","촌촌킴","Chuon Chuon Kim",
   "한국인 입맛에 잘 맞는 베트남 가정식. 붐비는 시간에는 대기가 길어서 에어컨 있는 3층을 예약하는 편이 좋습니다.",
   "Vietnamese home cooking that suits Korean tastes. Lines get long at peak hours, so reserve the air-conditioned third floor.","Cơm Nhà Chuồn Chuồn Kim Nha Trang",menu=("돼지갈비찜, 모닝글로리 볶음, 갈릭버터새우","Braised pork ribs, stir-fried morning glory, garlic butter shrimp"),vn="Cơm Nhà Chuồn Chuồn Kim",price=("1인 20만~30만 동 안팎 (약 1만~1만 7천 원)","Around 200,000 to 300,000 dong per person (about 8 to 12 US dollars)")),
+ place("food","베트남 음식 · 시내","Vietnamese · City","엇히엠","Ot Hiem",
+  "25일 저녁 7시에 가는 곳. 뚝배기 밥(껌니에우)과 여러 요리를 나눠 먹는 베트남 식당입니다. 시내에 지점이 더 있어서 주소를 확인하고 가세요. 우리가 가는 곳은 43 Nguyễn Thị Minh Khai입니다. 매일 08:00~22:00.",
+  "Our dinner place on Dec 25 at 7 pm. A Vietnamese restaurant with clay-pot rice and dishes to share. There is another branch in the city, so check the address: ours is 43 Nguyễn Thị Minh Khai. Daily 08:00 to 22:00.","Ớt Hiểm 43 Nguyễn Thị Minh Khai Nha Trang",
+  menu=("뚝배기 밥, 파인애플 볶음밥, 게살 찐밥, 반쎄오, 분짜","Clay-pot rice, pineapple fried rice, steamed rice with crab, banh xeo, bun cha"),vn="Ớt Hiểm, 43 Nguyễn Thị Minh Khai",price=("1인 10만~30만 동 안팎 (여행 사이트 기준)","Around 100,000 to 300,000 dong per person (from a travel site)")),
  place("food","베트남 음식 · 시내","Vietnamese · City","덴롱도","Den Long Do",
   "호이안풍 인테리어의 베트남 음식점.",
   "A Vietnamese restaurant with Hoi An-style decor.","Den Long Do Restaurant Nha Trang",menu=("해산물 뚝배기, 전골, 베트남식 커리","Seafood clay pot, hot pot, Vietnamese curry"),vn="Nhà hàng Đèn Lồng Đỏ",price=("확인 중입니다.","Still checking.")),
@@ -288,7 +292,7 @@ days=[
    li("idea","낮에 몇 명이 근처 마트에서 물과 간식 장보기","A few of us do a daytime run to a nearby mart for water and snacks")]),
  day("12/25","금","Fri",[li("plan","리조트에서 아침 식사","Breakfast at the resort"),
    li("plan","17:00 나트랑 대성당 크리스마스 미사","17:00 Christmas Mass at Nha Trang Cathedral"),
-   li("plan","19:00 저녁 식사 후 리조트로 귀가","19:00 dinner, then back to the resort"),
+   li("plan","19:00 엇히엠(Ớt Hiểm, 43 Nguyễn Thị Minh Khai)에서 저녁 식사 후 리조트로 귀가","19:00 dinner at Ot Hiem (Ớt Hiểm, 43 Nguyễn Thị Minh Khai), then back to the resort"),
    li("idea","미사 전에 시내에서 장보기. 베트남은 성탄절이 공휴일이 아니라 가게가 정상 영업합니다.","Shopping in the city before Mass. Christmas is not a public holiday in Vietnam, so shops are open.")]),
  day("12/26","토","Sat",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 쉬는 날 아이디어에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the rest-day ideas.")]),
  day("12/27","일","Sun",[li("plan","저녁 생신 파티. 빌라에서 In-Villa BBQ 저녁 식사로 시작하고, 식사 후 케이크 커팅과 소소한 가족 행사","Evening birthday party. It starts with an In-Villa BBQ dinner at the villa, then cake cutting and a small family program"),
@@ -615,7 +619,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <li><b>{t("어묵 국수 (분짜까)","Fish-cake noodles (bun cha ca)")}</b><span class="vn" lang="vi">Bún chả cá</span><br>{t("생선·오징어 어묵을 올린 맑은 국수. 국물이 담백해 아침으로 좋습니다. 3.5만~6.5만 동.","Noodle soup with fish or squid cakes in a light, clear broth. Good for breakfast. 35,000 to 65,000 dong.")}{go(("p-hai-ca","하이까","Hai Ca"),("p-bun-ca-nguyen-loan","응우옌로안","Nguyen Loan"))}</li>
     <li><b>{t("넴느엉","Nem nuong")}</b><span class="vn" lang="vi">Nem nướng</span><br>{t("숯불에 구운 돼지고기를 채소와 함께 라이스페이퍼에 싸 먹습니다. 나트랑 대표 음식. 세트 5만~13만 동.","Charcoal-grilled pork rolled in rice paper with herbs. Nha Trang's signature dish. Sets are 50,000 to 130,000 dong.")}{go(("p-nem-nuong-dang-van-quyen","당반꾸옌","Dang Van Quyen"))}</li>
     <li><b>{t("반쎄오","Banh xeo")}</b><span class="vn" lang="vi">Bánh xèo</span><br>{t("바삭하게 부친 베트남식 부침개. 나트랑은 오징어와 새우를 넣습니다.","A crispy Vietnamese pancake. In Nha Trang it comes with squid and shrimp.")}{go(("p-madam-phuong","마담프엉","Madam Phuong"),("p-em-oi-cam-ranh","엠어이 (숙소 근처)","Em Oi (near the resort)"))}</li>
-    <li><b>{t("베트남 가정식","Vietnamese home cooking")}</b><span class="vn" lang="vi">Cơm nhà</span><br>{t("밥에 반찬과 국을 곁들이는 집밥 스타일. 여럿이 나눠 먹기 좋습니다.","Rice with shared dishes and soup, home style. Good for a group.")}{go(("p-chuon-chuon-kim","촌촌킴","Chuon Chuon Kim"),("p-den-long-do","덴롱도","Den Long Do"))}</li>
+    <li><b>{t("베트남 가정식","Vietnamese home cooking")}</b><span class="vn" lang="vi">Cơm nhà</span><br>{t("밥에 반찬과 국을 곁들이는 집밥 스타일. 여럿이 나눠 먹기 좋습니다.","Rice with shared dishes and soup, home style. Good for a group.")}{go(("p-chuon-chuon-kim","촌촌킴","Chuon Chuon Kim"),("p-ot-hiem","엇히엠","Ot Hiem"),("p-den-long-do","덴롱도","Den Long Do"))}</li>
     <li><b>{t("반미","Banh mi")}</b><span class="vn" lang="vi">Bánh mì</span><br>{t("바게트 샌드위치. 고수를 못 먹으면 &quot;không rau mùi(콤 자우 무이)&quot;라고 말하세요.","Baguette sandwich. If you don't eat cilantro, say &quot;không rau mùi&quot;.")}{go(("p-banh-mi-phan","반미판","Banh Mi Phan"),("p-banh-mi-viet","반미비엣","Banh Mi Viet"))}</li>
     <li><b>{t("반깐","Banh can")}</b><span class="vn" lang="vi">Bánh căn</span><br>{t("숯불 화덕에서 굽는 작은 쌀가루 팬케이크. 메추리알이나 해산물을 올립니다. 오후에만 팔고 2.5만~4.3만 동.","Small rice-flour pancakes cooked over charcoal, topped with quail egg or seafood. Sold in the afternoon only, 25,000 to 43,000 dong.")}</li>
     <li><b>{t("보네","Bo ne")}</b><span class="vn" lang="vi">Bò né</span><br>{t("철판 소고기와 달걀. 반미 빵을 찍어 먹는 아침 메뉴.","Sizzling beef and egg on a hot plate, eaten with bread. A breakfast dish.")}</li>

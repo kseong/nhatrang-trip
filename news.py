@@ -10,9 +10,14 @@ def _nd(d):
     m, dd = d[5:7], d[8:10]
     return f"{int(m)}/{int(dd)}"
 
+def _nlink(n):  # updates.json 의 "map": 구글맵 주소가 있으면 지도 링크를 붙인다
+    u = n.get("map") or ""
+    return (f'<br><a class="nmap" href="{_html.escape(u)}" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> '
+            f'{t("구글 지도 열기", "Open in Google Maps")}</a>') if u.startswith("https://") else ""
+
 def _nli(n):
     return (f'<li><span class="nd">{_nd(n["date"])}</span>'
-            f'<span class="nt">{t(_html.escape(n["ko"]), _html.escape(n.get("en") or n["ko"]))}</span></li>')
+            f'<span class="nt">{t(_html.escape(n["ko"]), _html.escape(n.get("en") or n["ko"]))}{_nlink(n)}</span></li>')
 
 _news_kn = ""
 if _news:
@@ -30,6 +35,7 @@ if _news:
 .newsl li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);line-height:1.45}
 .newsl li:first-child{border-top:0}
 .newsl .nd{flex:none;min-width:2.6em;font-weight:700;color:var(--accent)}
+.newsl .nmap{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:var(--accent)}
 .newsmore>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;color:var(--accent)}
 .newsmore>summary::-webkit-details-marker{display:none}
 .newsmore>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 4px}

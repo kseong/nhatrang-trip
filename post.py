@@ -1,5 +1,5 @@
 import re
-KO_EN_PLAN=[
+KO_EN_PLAN=[("엇히엠","p-ot-hiem"),("Ot Hiem","p-ot-hiem"),
  ("나트랑 대성당","p-nha-trang-cathedral"),("대성당","p-nha-trang-cathedral"),("Nha Trang Cathedral","p-nha-trang-cathedral"),("cathedral","p-nha-trang-cathedral"),
  ("담시장","p-dam-market"),("Dam Market","p-dam-market"),
  ("코코네일앤스파","p-coco-nail-spa"),("Coco Nail &amp; Spa","p-coco-nail-spa"),("올라 카페","p-ola-cafe"),("Ola Cafe","p-ola-cafe"),("카피바라 카페","p-capybara-cafe"),("Capybara Cafe","p-capybara-cafe"),

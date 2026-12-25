@@ -169,7 +169,7 @@ async function handleAdmin(env, client, raw) {
       notes.push(`추가: ${fields.ko || fields.detail}`.slice(0, 60));
     } else if (o.op === "update" && list[o.index]) {
       const k = next.indexOf(list[o.index]);
-      if (k >= 0) next[k] = { date: list[o.index].date, ...fields };
+      if (k >= 0) next[k] = { ...list[o.index], ...fields };
       notes.push(`수정: ${fields.ko || fields.detail}`.slice(0, 60));
     } else if (o.op === "delete" && list[o.index]) {
       dels.push(list[o.index]);
