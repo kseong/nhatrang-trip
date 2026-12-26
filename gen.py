@@ -140,6 +140,10 @@ places=[
   "숙소에서 가장 가까운 스파. 깜란 지역 무료 셔틀이 있습니다.",
   "The closest spa to the resort, with a free shuttle around Cam Ranh.","Ocean Spa Cam Ranh",
   price=("오전 10~12시에 2명 이상이면 할인, 90분 50만 동 안팎","Discount for two or more between 10:00 and 12:00, about 500,000 dong for 90 minutes"),vn="Ocean Spa Cam Ranh"),
+ place("spa","스파 · 숙소 근처·깜란","Spa · Near the resort, Cam Ranh","칼라 스파","Cala Spa",
+  "숙소와 같은 해안 쪽 골든베이에 있는 스파. 전신 마사지, 발 마사지, 네일을 합니다. 구글맵 평점 4.9(리뷰 1,400개 넘음). 09:00~22:00. 시내 레타인똔 길의 Calla Spa와는 다른 곳입니다.",
+  "A spa in Golden Bay, on the same coast as the resort. Body massage, foot massage and nails. Rated 4.9 on Google with over 1,400 reviews. 9:00 to 22:00. Not the same place as Calla Spa on Le Thanh Ton street in the city.","Cala Spa Golden Bay D17 Nguyễn Tất Thành Cam Lâm",
+  menu=("전신 마사지, 발 마사지, 네일","Body massage, foot massage, nails"),vn="Cala Spa, Golden Bay, Lô D17 Nguyễn Tất Thành",price=("10만~60만 동 (여행 정보 사이트 기준)","100,000 to 600,000 dong (from a travel listing site)")),
  place("food","베트남 음식 · 숙소 근처·깜란","Vietnamese · Near the resort, Cam Ranh","엠어이 깜란","Em Oi Cam Ranh",
   "한국인이 운영하는 베트남 식당. 향신료가 강하지 않고 자리가 넓습니다. 픽업이 없어 Grab으로 가야 합니다.",
   "A Korean-run Vietnamese restaurant. Mild seasoning and plenty of room. No pickup service, so take a Grab.","Nhà Hàng Hải Sản Em Ơi Cam Ranh",menu=("반쎄오, 매운 곱창 쌀국수, 분짜","Banh xeo (crispy pancake), spicy tripe pho, bun cha"),vn="Nhà Hàng Hải Sản Em Ơi",price=("메뉴당 10만~20만 동","100,000 to 200,000 dong per dish")),
@@ -693,7 +697,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
     <p>{t("놀이공원과 워터파크. 16시 이후 입장권이 저렴하고 저녁 공연과 묶기 좋습니다.","Theme park and water park. The after-16:00 ticket is cheaper and pairs with the evening show.")}</p></section>
   <section class="card idea"><h3>{t("스파·마사지","Spa and massage")}</h3>
     <div class="meta"><span class="chip">{t("2~3시간","2 to 3 hours")}</span><span class="chip">{t("나눠서","Small groups")}</span></div>
-    <p>{t("리조트 Ô Spa, 가까운 오션스파 깜란, 시내 센스파. 시내 스파가 리조트의 절반 이하 가격입니다.","Ô Spa at the resort, Ocean Spa Cam Ranh nearby, or Sen Spa in the city. City spas cost less than half the resort price.")}</p></section>
+    <p>{t("리조트 Ô Spa, 가까운 오션스파 깜란과 칼라 스파, 시내 센스파. 시내 스파가 리조트의 절반 이하 가격입니다.","Ô Spa at the resort, Ocean Spa Cam Ranh or Cala Spa nearby, or Sen Spa in the city. City spas cost less than half the resort price.")}</p></section>
   <section class="card idea"><h3>{t("리조트 근처 해산물 저녁","Seafood dinner near the resort")}</h3>
     <div class="meta"><span class="chip">{t("저녁","Evening")}</span><span class="chip">{t("차로 10~20분","10 to 20 min by car")}</span></div>
     <p>{t("몽억, 쏨비엔, 타오티엔. 픽업해 주는 곳이 많아 시내까지 안 나가도 됩니다. 타오티엔은 옆에 마트가 있어 장보기와 묶기 좋습니다.","Mong Uoc, Xom Bien, Thao Thien. Many offer pickup, so no trip into the city is needed. Thao Thien has a mart next door, handy for groceries.")}</p></section>
