@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-26",
+    "show": true,
+    "ko": "오늘 26일(토) 일정: 오후 3시 스파로 출발 → 5시 쏘아이 BBQ(Xoài BBQ)에서 저녁 식사 → 7시 꾸힌 성당 주일 미사 (미사에 안 가는 식구들은 식사 후 귀가)",
+    "en": "Today, Sat, Dec 26: 3 pm leave for the spa → 5 pm dinner at Xoai BBQ (Xoài BBQ) → 7 pm Sunday vigil Mass at Cu Hin Church (everyone else heads back to the resort after dinner)",
+    "detail": "12월 26일(토) 일정: 오후 3시(15:00) 스파로 출발, 오후 5시(17:00) 쏘아이 BBQ(Xoài BBQ, 구글맵 이름 '쏘아이 바베큐', Đinh Tiên Hoàng, Cam Lâm, 바비큐와 해산물, 10:00~22:30)에서 저녁 식사, 오후 7시(19:00) 꾸힌 성당(Nhà thờ Giáo xứ Cù Hin) 주일 미사(토요일 저녁 미사). 미사에 가지 않는 식구들은 저녁 식사 후 리조트로 귀가. 쏘아이 BBQ에서 성당까지는 직선으로 약 1.4km로 가까워요.",
+    "map": "https://www.google.com/maps/search/?api=1&query=Xo%C3%A0i%20BBQ%20Cam%20Ranh"
+  },
+  {
     "date": "2026-12-17",
     "show": false,
     "ko": "트래블월렛 현지 ATM 출금 방법 (메모)",
