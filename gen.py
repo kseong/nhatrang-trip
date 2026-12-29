@@ -305,9 +305,10 @@ days=[
  day("12/29","화","Tue",[li("plan","아침 식사 후 11:00 가족 사진","11:00 family photos, after breakfast"),
    li("plan","12:00 머드스파로 이동. 13:00부터 약 3시간. <a class='in' href='#mudspa'>머드스파 준비물 보기</a>","12:00 leave for the mud spa. From 13:00, about 3 hours. <a class='in' href='#mudspa'>What to bring</a>"),
    li("plan","리조트로 복귀. 18:00 La Baia에서 가족 식사","Back to the resort. 18:00 family dinner at La Baia")]),
- day("12/30","수","Wed",[li("ok","11:00 체크아웃, 짐은 리조트에 보관","11:00 check out, bags stay at the resort"),
+ day("12/30","수","Wed",[li("ok","12:00 체크아웃","12:00 check out"),
+   li("ok","리조트에서 쉬실 분은 빌려 둔 작은 원베드룸 빌라로 이동","If you would like to rest at the resort, move to the small one-bedroom villa we have rented"),
    li("idea","공항 안 식당들은 맛이 없으므로 리조트에서 이른 저녁 식사를 하고 공항으로 출발","The airport restaurants aren't good, so have an early dinner at the resort before leaving for the airport"),
-   li("open","19:30쯤 리조트 출발 → 공항 (차량 예약 필요)","Around 19:30 leave the resort → airport (ride still to be booked)"),
+   li("open","20:00 리조트에서 공항으로 출발 (차량 예약 필요)","20:00 leave the resort for the airport (ride still to be booked)"),
    li("ok","23:05 깜란 출발 (KE 468)","23:05 depart Cam Ranh (KE 468)")]),
 ]
 
@@ -429,14 +430,14 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
       <div><dt>{t("차량","Vehicle")}</dt><dd>{t("리조트 전용 29인승 1대. 10명에 큰 짐이 10~12개라 16인승 밴에는 다 실리지 않아 큰 차로 잡았습니다.","One private 29-seat resort bus. With ten people and 10 to 12 large bags, a 16-seat van would not fit everything, so we booked the bigger one.")}</dd></div>
       <div><dt>{t("만나는 곳","Where to meet")}</dt><dd>{t("도착 터미널 <b>밖</b> 출구. Mia 리조트 팻말을 든 직원을 찾으세요.","<b>Outside</b> the arrivals terminal exit. Look for staff holding a Mia Resort sign.")}</dd></div>
       <div><dt>{t("소요","Ride time")}</dt><dd>{t("공항과 리조트 사이 차로 약 20분","About 20 minutes between the airport and the resort")}</dd></div>
-      <div><dt>{t("돌아가는 날","Departure day")}</dt><dd>{t("12/30 수 19:30쯤 리조트 출발. 차량은 예약해야 합니다.","Wed Dec 30, leaving the resort around 19:30. The ride still needs to be booked.")}</dd></div>
+      <div><dt>{t("돌아가는 날","Departure day")}</dt><dd>{t("12/30 수 20:00 리조트 출발. 차량은 예약해야 합니다.","Wed Dec 30, leaving the resort at 20:00. The ride still needs to be booked.")}</dd></div>
     </dl>
   </section>
   <section class="card">
     <div class="head"><h3>{t("숙소 · Mia Resort Nha Trang","Resort · Mia Resort Nha Trang")}</h3><span class="pill ok">{t("예약됨","Booked")}</span></div>
     <dl class="kv">
       <div><dt>{t("기간","Dates")}</dt><dd>{t("12/23 ~ 12/30 (5베드룸 레지던스)","Dec 23 to Dec 30 (Five-Bedroom Residence)")}</dd></div>
-      <div><dt>{t("체크아웃","Check-out")}</dt><dd>{t("12/30 오전 11시. 이후 짐은 리셉션에 맡기고 시설 이용 가능","11:00 on Dec 30. After that, bags can stay at reception and we can keep using the facilities")}</dd></div>
+      <div><dt>{t("체크아웃","Check-out")}</dt><dd>{t("12/30 낮 12시. 이후 리조트에서 쉬실 분은 작은 원베드룸 빌라로 이동","12:00 noon on Dec 30. After that, anyone resting at the resort can move to the small one-bedroom villa")}</dd></div>
       <div><dt>{t("주소","Address")}</dt><dd>Bai Dong, Cam Lam, Khanh Hoa</dd></div>
       <div><dt>{t("리조트 전화","Resort phone")}</dt><dd>+84 258 3989 666<br>{t("핫라인 0941 800 888 (카카오톡 가능)","Hotline 0941 800 888 (KakaoTalk works too)")}</dd></div>
     </dl>
