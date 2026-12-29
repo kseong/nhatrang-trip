@@ -308,7 +308,7 @@ days=[
  day("12/30","수","Wed",[li("ok","12:00 체크아웃","12:00 check out"),
    li("ok","리조트에서 쉬실 분은 빌려 둔 작은 원베드룸 빌라로 이동","If you would like to rest at the resort, move to the small one-bedroom villa we have rented"),
    li("idea","공항 안 식당들은 맛이 없으므로 리조트에서 이른 저녁 식사를 하고 공항으로 출발","The airport restaurants aren't good, so have an early dinner at the resort before leaving for the airport"),
-   li("open","20:00 리조트에서 공항으로 출발 (차량 예약 필요)","20:00 leave the resort for the airport (ride still to be booked)"),
+   li("ok","20:00 리조트 차로 공항 출발","20:00 leave for the airport in the resort car"),
    li("ok","23:05 깜란 출발 (KE 468)","23:05 depart Cam Ranh (KE 468)")]),
 ]
 
@@ -430,7 +430,7 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
       <div><dt>{t("차량","Vehicle")}</dt><dd>{t("리조트 전용 29인승 1대. 10명에 큰 짐이 10~12개라 16인승 밴에는 다 실리지 않아 큰 차로 잡았습니다.","One private 29-seat resort bus. With ten people and 10 to 12 large bags, a 16-seat van would not fit everything, so we booked the bigger one.")}</dd></div>
       <div><dt>{t("만나는 곳","Where to meet")}</dt><dd>{t("도착 터미널 <b>밖</b> 출구. Mia 리조트 팻말을 든 직원을 찾으세요.","<b>Outside</b> the arrivals terminal exit. Look for staff holding a Mia Resort sign.")}</dd></div>
       <div><dt>{t("소요","Ride time")}</dt><dd>{t("공항과 리조트 사이 차로 약 20분","About 20 minutes between the airport and the resort")}</dd></div>
-      <div><dt>{t("돌아가는 날","Departure day")}</dt><dd>{t("12/30 수 20:00 리조트 출발. 차량은 예약해야 합니다.","Wed Dec 30, leaving the resort at 20:00. The ride still needs to be booked.")}</dd></div>
+      <div><dt>{t("돌아가는 날","Departure day")}</dt><dd>{t("12/30 수 20:00 리조트 차로 출발.","Wed Dec 30, leaving at 20:00 in the resort car.")}</dd></div>
     </dl>
   </section>
   <section class="card">
