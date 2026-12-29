@@ -302,7 +302,9 @@ days=[
  day("12/27","일","Sun",[li("plan","저녁 생신 파티. 빌라에서 In-Villa BBQ 저녁 식사로 시작하고, 식사 후 케이크 커팅과 소소한 가족 행사","Evening birthday party. It starts with an In-Villa BBQ dinner at the villa, then cake cutting and a small family program"),
    li("open","주일 미사는 토요일 17:00 특전미사와 일요일 09:50 영어 미사 중에서 정합니다.","Sunday Mass: to be chosen between the Saturday 17:00 vigil and the Sunday 09:50 English Mass.")]),
  day("12/28","월","Mon",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 쉬는 날 아이디어에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the rest-day ideas.")]),
- day("12/29","화","Tue",[li("free","정해진 일정 없음. 리조트에서 쉬어도 좋고, 쉬는 날 아이디어에서 골라도 됩니다.","Nothing fixed. Relax at the resort, or pick something from the rest-day ideas.")]),
+ day("12/29","화","Tue",[li("plan","아침 식사 후 11:00 가족 사진","11:00 family photos, after breakfast"),
+   li("plan","12:00 머드스파로 이동. 13:00부터 약 3시간. <a class='in' href='#mudspa'>머드스파 준비물 보기</a>","12:00 leave for the mud spa. From 13:00, about 3 hours. <a class='in' href='#mudspa'>What to bring</a>"),
+   li("plan","리조트로 복귀. 18:00 La Baia에서 가족 식사","Back to the resort. 18:00 family dinner at La Baia")]),
  day("12/30","수","Wed",[li("ok","11:00 체크아웃, 짐은 리조트에 보관","11:00 check out, bags stay at the resort"),
    li("idea","공항 안 식당들은 맛이 없으므로 리조트에서 이른 저녁 식사를 하고 공항으로 출발","The airport restaurants aren't good, so have an early dinner at the resort before leaving for the airport"),
    li("open","19:30쯤 리조트 출발 → 공항 (차량 예약 필요)","Around 19:30 leave the resort → airport (ride still to be booked)"),
@@ -525,6 +527,14 @@ nav.tabs a{{min-height:44px;display:flex;align-items:center;justify-content:cent
 <div class="legend">{pill("ok")}{pill("plan")}{pill("idea")}{pill("open")}{pill("free")}</div>
 <p class="muted" style="margin-bottom:12px">{t("'자유'인 날은 정해진 일정이 없습니다. 밑줄 친 글자를 누르면 설명으로 이동합니다.","Free days have nothing fixed. Tap any underlined word to jump to its details.")}</p>
 <section class="card">{"".join(days)}</section>
+<section class="card" id="mudspa" style="margin-top:12px"><h3><span aria-hidden="true">♨️</span> {t("29일 머드스파 준비물","What to bring to the mud spa (Dec 29)")}</h3>
+  {ul([("<b>어두운색 수영복</b>: 머드가 묻으면 잘 안 빨린다고 해요. 버려도 아깝지 않은 것이 좋아요.","<b>A dark swimsuit</b>: mud is said to be hard to wash out, so bring one you won't mind throwing away."),
+       ("<b>남자분들은 상의도</b>: 여자는 민소매와 반바지를, 남자는 바지만 준다고 해요. 어두운색에 버려도 아깝지 않은 상의를 챙기시면 좋아요.","<b>Men, a top too</b>: women are said to get a sleeveless top and shorts, men only shorts. A dark top you won't mind throwing away is a good idea."),
+       ("<b>비닐봉지</b>: 젖은 수영복 담을 것.","<b>A plastic bag</b> for the wet swimsuit."),
+       ("<b>수건</b>: 주기는 하는데 모자랄 수 있어요. 필요하신 분은 빌라에 있는 수영장 수건을 챙겨 주세요.","<b>A towel</b>: they provide some, but maybe not enough. If you need one, bring a pool towel from the villa."),
+       ("<b>샤워용품</b>: 없을 수도 있으니 씻을 것을 챙기시면 좋아요.","<b>Toiletries</b>: there may be none there, so bring your own.")])}
+  <p class="muted" style="margin-top:10px">{t("샤워 시설이 좋지는 않다고 해요. 거기서는 간단히 씻고, 숙소에 와서 제대로 씻는다고 생각하시면 편해요.","The showers are said to be basic. Plan on a quick rinse there and a proper shower back at the resort.")}</p>
+</section>
 
 <style>
 .idea h3{{margin-bottom:4px}}
